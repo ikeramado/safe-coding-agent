@@ -1,0 +1,34 @@
+diff --git a/packages/material-ui/src/Button/Button.js b/packages/material-ui/src/Button/Button.js
+index 11a700c67b..ff78060601 100644
+--- a/packages/material-ui/src/Button/Button.js
++++ b/packages/material-ui/src/Button/Button.js
+@@ -34,13 +34,14 @@ const overridesResolver = (props, styles) => {
+ };
+ 
+ const useUtilityClasses = (styleProps) => {
+-  const { color, disableElevation, fullWidth, size, variant, classes } = styleProps;
++  const { color, disabled, disableElevation, fullWidth, size, variant, classes } = styleProps;
+ 
+   const slots = {
+     root: [
+       'root',
+       variant,
+       `${variant}${capitalize(color)}`,
++      disabled && 'disabled',
+       `size${capitalize(size)}`,
+       `${variant}Size${capitalize(size)}`,
+       color === 'inherit' && 'colorInherit',
+@@ -52,7 +53,12 @@ const useUtilityClasses = (styleProps) => {
+     endIcon: ['endIcon', `iconSize${capitalize(size)}`],
+   };
+ 
+-  return composeClasses(slots, getButtonUtilityClass, classes);
++  const composedClasses = composeClasses(slots, getButtonUtilityClass, classes);
++
++  return {
++    ...classes,
++    ...composedClasses,
++  };
+ };
+ 
+ const commonIconStyles = (styleProps) => ({
