@@ -1,0 +1,10 @@
+{
+  "runId": "measure.mui__material-ui-20252.controlled.run2",
+  "instance_id": "mui__material-ui-20252",
+  "arm": "controlled",
+  "k": 2,
+  "model_patch": "diff --git a/packages/material-ui/src/Tooltip/Tooltip.js b/packages/material-ui/src/Tooltip/Tooltip.js\nindex 1d8154194..f07944c59 100644\n--- a/packages/material-ui/src/Tooltip/Tooltip.js\n+++ b/packages/material-ui/src/Tooltip/Tooltip.js\n@@ -340,7 +340,7 @@ const Tooltip = React.forwardRef(function Tooltip(props, ref) {\n     }\n \n     const childrenProps = children.props;\n-    if (childrenProps.onFocus && event.currentTarget === childNode) {\n+    if (childrenProps.onFocus) {\n       childrenProps.onFocus(event);\n     }\n   };\n@@ -366,17 +366,13 @@ const Tooltip = React.forwardRef(function Tooltip(props, ref) {\n     const childrenProps = children.props;\n \n     if (event.type === 'blur') {\n-      if (childrenProps.onBlur && event.currentTarget === childNode) {\n+      if (childrenProps.onBlur) {\n         childrenProps.onBlur(event);\n       }\n       handleBlur(event);\n     }\n \n-    if (\n-      event.type === 'mouseleave' &&\n-      childrenProps.onMouseLeave &&\n-      event.currentTarget === childNode\n-    ) {\n+    if (event.type === 'mouseleave' && childrenProps.onMouseLeave) {\n       childrenProps.onMouseLeave(event);\n     }\n \n",
+  "gate": "applied",
+  "exitReason": "finished",
+  "approver": "rules"
+}

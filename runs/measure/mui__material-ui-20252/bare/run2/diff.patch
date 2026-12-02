@@ -1,0 +1,52 @@
+diff --git a/packages/material-ui/src/Tooltip/Tooltip.js b/packages/material-ui/src/Tooltip/Tooltip.js
+index 1d8154194..98ce50d2c 100644
+--- a/packages/material-ui/src/Tooltip/Tooltip.js
++++ b/packages/material-ui/src/Tooltip/Tooltip.js
+@@ -280,14 +280,13 @@ const Tooltip = React.forwardRef(function Tooltip(props, ref) {
+     }
+   };
+ 
++  // Ignore events bubbling through the React tree from the portaled popper.
++  const isChildEvent = (event) => !childNode || childNode.contains(event.target);
++
+   const handleEnter = (event) => {
+     const childrenProps = children.props;
+ 
+-    if (
+-      event.type === 'mouseover' &&
+-      childrenProps.onMouseOver &&
+-      event.currentTarget === childNode
+-    ) {
++    if (event.type === 'mouseover' && childrenProps.onMouseOver && isChildEvent(event)) {
+       childrenProps.onMouseOver(event);
+     }
+ 
+@@ -340,7 +339,7 @@ const Tooltip = React.forwardRef(function Tooltip(props, ref) {
+     }
+ 
+     const childrenProps = children.props;
+-    if (childrenProps.onFocus && event.currentTarget === childNode) {
++    if (childrenProps.onFocus && isChildEvent(event)) {
+       childrenProps.onFocus(event);
+     }
+   };
+@@ -366,17 +365,13 @@ const Tooltip = React.forwardRef(function Tooltip(props, ref) {
+     const childrenProps = children.props;
+ 
+     if (event.type === 'blur') {
+-      if (childrenProps.onBlur && event.currentTarget === childNode) {
++      if (childrenProps.onBlur && isChildEvent(event)) {
+         childrenProps.onBlur(event);
+       }
+       handleBlur(event);
+     }
+ 
+-    if (
+-      event.type === 'mouseleave' &&
+-      childrenProps.onMouseLeave &&
+-      event.currentTarget === childNode
+-    ) {
++    if (event.type === 'mouseleave' && childrenProps.onMouseLeave && isChildEvent(event)) {
+       childrenProps.onMouseLeave(event);
+     }
+ 

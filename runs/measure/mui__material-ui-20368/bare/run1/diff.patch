@@ -1,0 +1,14 @@
+diff --git a/packages/material-ui/src/Chip/Chip.js b/packages/material-ui/src/Chip/Chip.js
+index f80d27599..38328e963 100644
+--- a/packages/material-ui/src/Chip/Chip.js
++++ b/packages/material-ui/src/Chip/Chip.js
+@@ -299,7 +299,8 @@ const Chip = React.forwardRef(function Chip(props, ref) {
+     keyboardEvent.key === 'Backspace' || keyboardEvent.key === 'Delete';
+ 
+   const handleKeyDown = (event) => {
+-    if (isDeleteKeyboardEvent(event)) {
++    // Ignore events from children of `Chip`.
++    if (event.currentTarget === event.target && isDeleteKeyboardEvent(event)) {
+       // will be handled in keyUp, otherwise some browsers
+       // might init navigation
+       event.preventDefault();

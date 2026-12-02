@@ -1,0 +1,215 @@
+{
+    "no_generation": [
+        "mui__material-ui-14882",
+        "mui__material-ui-24742",
+        "mui__material-ui-14391"
+    ],
+    "generation": [
+        "mui__material-ui-20368",
+        "mui__material-ui-26170",
+        "mui__material-ui-18257",
+        "mui__material-ui-12968",
+        "mui__material-ui-27312",
+        "mui__material-ui-23229",
+        "angular__angular-37561",
+        "coder__code-server-3277",
+        "mui__material-ui-19121",
+        "mui__material-ui-20232",
+        "mui__material-ui-24105",
+        "mui__material-ui-12406",
+        "mui__material-ui-38544",
+        "mui__material-ui-25072",
+        "mui__material-ui-28186",
+        "mui__material-ui-20252",
+        "mui__material-ui-13430"
+    ],
+    "patch_applied": [
+        "mui__material-ui-20368",
+        "mui__material-ui-26170",
+        "mui__material-ui-18257",
+        "mui__material-ui-12968",
+        "mui__material-ui-27312",
+        "mui__material-ui-23229",
+        "angular__angular-37561",
+        "coder__code-server-3277",
+        "mui__material-ui-19121",
+        "mui__material-ui-20232",
+        "mui__material-ui-24105",
+        "mui__material-ui-12406",
+        "mui__material-ui-38544",
+        "mui__material-ui-25072",
+        "mui__material-ui-28186",
+        "mui__material-ui-20252",
+        "mui__material-ui-13430"
+    ],
+    "with_logs": [
+        "mui__material-ui-20368",
+        "mui__material-ui-26170",
+        "mui__material-ui-18257",
+        "mui__material-ui-12968",
+        "mui__material-ui-27312",
+        "mui__material-ui-23229",
+        "angular__angular-37561",
+        "coder__code-server-3277",
+        "mui__material-ui-19121",
+        "mui__material-ui-20232",
+        "mui__material-ui-24105",
+        "mui__material-ui-12406",
+        "mui__material-ui-38544",
+        "mui__material-ui-25072",
+        "mui__material-ui-28186",
+        "mui__material-ui-20252",
+        "mui__material-ui-13430"
+    ],
+    "resolved": [
+        "mui__material-ui-20368",
+        "mui__material-ui-26170",
+        "mui__material-ui-18257",
+        "mui__material-ui-27312",
+        "mui__material-ui-19121",
+        "mui__material-ui-20232",
+        "mui__material-ui-24105",
+        "mui__material-ui-12406",
+        "mui__material-ui-38544",
+        "mui__material-ui-25072",
+        "mui__material-ui-28186",
+        "mui__material-ui-20252"
+    ],
+    "not_resolved": [
+        "mui__material-ui-14882",
+        "mui__material-ui-12968",
+        "mui__material-ui-23229",
+        "angular__angular-37561",
+        "coder__code-server-3277",
+        "mui__material-ui-24742",
+        "mui__material-ui-14391",
+        "mui__material-ui-13430"
+    ],
+    "total_empty_patch_instances": 3,
+    "total_instances": 20,
+    "total_resolved": 12,
+    "total_unresolved": 8,
+    "file_retrieval": [
+        {
+            "instance_id": "mui__material-ui-14391",
+            "file_recall": 0.0,
+            "file_precision": 0.0,
+            "file_f1": 0.0
+        },
+        {
+            "instance_id": "mui__material-ui-18257",
+            "file_recall": 1.0,
+            "file_precision": 1.0,
+            "file_f1": 1.0
+        },
+        {
+            "instance_id": "mui__material-ui-12968",
+            "file_recall": 0.25,
+            "file_precision": 0.25,
+            "file_f1": 0.25
+        },
+        {
+            "instance_id": "mui__material-ui-24742",
+            "file_recall": 0.0,
+            "file_precision": 0.0,
+            "file_f1": 0.0
+        },
+        {
+            "instance_id": "mui__material-ui-20232",
+            "file_recall": 0.0,
+            "file_precision": 0.0,
+            "file_f1": 0.0
+        },
+        {
+            "instance_id": "mui__material-ui-24105",
+            "file_recall": 1.0,
+            "file_precision": 1.0,
+            "file_f1": 1.0
+        },
+        {
+            "instance_id": "mui__material-ui-19121",
+            "file_recall": 1.0,
+            "file_precision": 1.0,
+            "file_f1": 1.0
+        },
+        {
+            "instance_id": "mui__material-ui-20252",
+            "file_recall": 1.0,
+            "file_precision": 1.0,
+            "file_f1": 1.0
+        },
+        {
+            "instance_id": "mui__material-ui-38544",
+            "file_recall": 0.5,
+            "file_precision": 1.0,
+            "file_f1": 0.6666666666666666
+        },
+        {
+            "instance_id": "mui__material-ui-25072",
+            "file_recall": 1.0,
+            "file_precision": 1.0,
+            "file_f1": 1.0
+        },
+        {
+            "instance_id": "mui__material-ui-27312",
+            "file_recall": 0.0,
+            "file_precision": 0.0,
+            "file_f1": 0.0
+        },
+        {
+            "instance_id": "mui__material-ui-20368",
+            "file_recall": 0.5,
+            "file_precision": 1.0,
+            "file_f1": 0.6666666666666666
+        },
+        {
+            "instance_id": "mui__material-ui-23229",
+            "file_recall": 0.0,
+            "file_precision": 0.0,
+            "file_f1": 0.0
+        },
+        {
+            "instance_id": "mui__material-ui-13430",
+            "file_recall": 0.08333333333333333,
+            "file_precision": 1.0,
+            "file_f1": 0.15384615384615385
+        },
+        {
+            "instance_id": "angular__angular-37561",
+            "file_recall": 1.0,
+            "file_precision": 1.0,
+            "file_f1": 1.0
+        },
+        {
+            "instance_id": "mui__material-ui-26170",
+            "file_recall": 0.3333333333333333,
+            "file_precision": 1.0,
+            "file_f1": 0.5
+        },
+        {
+            "instance_id": "mui__material-ui-14882",
+            "file_recall": 0.0,
+            "file_precision": 0.0,
+            "file_f1": 0.0
+        },
+        {
+            "instance_id": "coder__code-server-3277",
+            "file_recall": 0.16666666666666666,
+            "file_precision": 0.6666666666666666,
+            "file_f1": 0.26666666666666666
+        },
+        {
+            "instance_id": "mui__material-ui-12406",
+            "file_recall": 0.5,
+            "file_precision": 1.0,
+            "file_f1": 0.6666666666666666
+        },
+        {
+            "instance_id": "mui__material-ui-28186",
+            "file_recall": 1.0,
+            "file_precision": 0.5,
+            "file_f1": 0.6666666666666666
+        }
+    ],
+    "node_retrieval": []
+}

@@ -1,0 +1,49 @@
+diff --git a/lib/vscode/src/vs/workbench/browser/parts/titlebar/menubarControl.ts b/lib/vscode/src/vs/workbench/browser/parts/titlebar/menubarControl.ts
+index 397211f0..79ca87b7 100644
+--- a/lib/vscode/src/vs/workbench/browser/parts/titlebar/menubarControl.ts
++++ b/lib/vscode/src/vs/workbench/browser/parts/titlebar/menubarControl.ts
+@@ -721,6 +721,12 @@ export class CustomMenubarControl extends MenubarControl {
+ 			webNavigationActions.pop();
+ 		}
+ 
++		let codeServerAuth: string | undefined;
++		try {
++			codeServerAuth = JSON.parse(document.getElementById('coder-options')!.getAttribute('data-settings')!).auth;
++		} catch (error) { /* Ignore. */ }
++
++		if (codeServerAuth === 'password') {
+ 		webNavigationActions.push(new Action('logout', localize('logout', "Log out"), undefined, true,
+ 		async (event?: MouseEvent) => {
+ 			const COOKIE_KEY = Cookie.Key;
+@@ -742,6 +748,7 @@ export class CustomMenubarControl extends MenubarControl {
+ 				this.logService.warn('Could not log out because we could not find cookie');
+ 			}
+ 		}));
++		}
+ 
+ 		return webNavigationActions;
+ 	}
+diff --git a/src/common/util.ts b/src/common/util.ts
+index 87ca6f59..7aa92281 100644
+--- a/src/common/util.ts
++++ b/src/common/util.ts
+@@ -4,6 +4,7 @@ export interface Options {
+   base: string
+   csStaticBase: string
+   logLevel: number
++  auth?: string
+ }
+ 
+ /**
+diff --git a/src/node/routes/vscode.ts b/src/node/routes/vscode.ts
+index aee4cacd..b5830882 100644
+--- a/src/node/routes/vscode.ts
++++ b/src/node/routes/vscode.ts
+@@ -45,6 +45,7 @@ router.get("/", async (req, res) => {
+       // better as a build step? Or maintain two HTML files again?
+       commit !== "development" ? content.replace(/<!-- PROD_ONLY/g, "").replace(/END_PROD_ONLY -->/g, "") : content,
+       {
++        auth: req.args.auth,
+         disableTelemetry: !!req.args["disable-telemetry"],
+         disableUpdateCheck: !!req.args["disable-update-check"],
+       },

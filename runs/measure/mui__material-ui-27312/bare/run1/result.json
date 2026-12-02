@@ -1,0 +1,9 @@
+{
+  "runId": "measure.mui__material-ui-27312.bare.run1",
+  "instance_id": "mui__material-ui-27312",
+  "arm": "bare",
+  "k": 1,
+  "model_patch": "diff --git a/packages/material-ui/src/Autocomplete/Autocomplete.js b/packages/material-ui/src/Autocomplete/Autocomplete.js\nindex a5e8eb42d3..1c369d51fd 100644\n--- a/packages/material-ui/src/Autocomplete/Autocomplete.js\n+++ b/packages/material-ui/src/Autocomplete/Autocomplete.js\n@@ -587,7 +587,7 @@ const Autocomplete = React.forwardRef(function Autocomplete(inProps, ref) {\n           },\n         })}\n       </AutocompleteRoot>\n-      {popupOpen && anchorEl ? (\n+      {popupOpen && anchorEl && !disabled ? (\n         <AutocompletePopper\n           as={PopperComponent}\n           className={clsx(classes.popper)}\n",
+  "gate": "none",
+  "exitReason": "finished"
+}

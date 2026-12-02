@@ -1,0 +1,9 @@
+{
+  "runId": "measure.mui__material-ui-20232.bare.run2",
+  "instance_id": "mui__material-ui-20232",
+  "arm": "bare",
+  "k": 2,
+  "model_patch": "diff --git a/packages/material-ui-lab/src/TreeItem/TreeItem.js b/packages/material-ui-lab/src/TreeItem/TreeItem.js\nindex d6f8a835e..9fdd73d96 100644\n--- a/packages/material-ui-lab/src/TreeItem/TreeItem.js\n+++ b/packages/material-ui-lab/src/TreeItem/TreeItem.js\n@@ -359,10 +359,13 @@ const TreeItem = React.forwardRef(function TreeItem(props, ref) {\n     }\n   }, [mapFirstChar, nodeId, label]);\n \n+  const focusMountedRef = React.useRef(false);\n   React.useEffect(() => {\n-    if (focused) {\n+    // Don't steal focus when an already-focused node is (re)mounted.\n+    if (focused && focusMountedRef.current) {\n       nodeRef.current.focus();\n     }\n+    focusMountedRef.current = true;\n   }, [focused]);\n \n   let ariaSelected;\n",
+  "gate": "none",
+  "exitReason": "finished"
+}

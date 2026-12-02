@@ -1,0 +1,42 @@
+diff --git a/packages/material-ui-lab/src/useAutocomplete/useAutocomplete.js b/packages/material-ui-lab/src/useAutocomplete/useAutocomplete.js
+index 4037be9ee..31f6c484c 100644
+--- a/packages/material-ui-lab/src/useAutocomplete/useAutocomplete.js
++++ b/packages/material-ui-lab/src/useAutocomplete/useAutocomplete.js
+@@ -782,21 +782,24 @@ export default function useAutocomplete(props) {
+ 
+   let groupedOptions = filteredOptions;
+   if (groupBy) {
+-    groupedOptions = filteredOptions.reduce((acc, option, index) => {
++    const groupsByKey = new Map();
++    const groups = [];
++    filteredOptions.forEach((option) => {
+       const key = groupBy(option);
+-
+-      if (acc.length > 0 && acc[acc.length - 1].key === key) {
+-        acc[acc.length - 1].options.push(option);
+-      } else {
+-        acc.push({
+-          key,
+-          index,
+-          options: [option],
+-        });
++      let group = groupsByKey.get(key);
++      if (!group) {
++        group = { key, index: 0, options: [] };
++        groupsByKey.set(key, group);
++        groups.push(group);
+       }
+-
+-      return acc;
+-    }, []);
++      group.options.push(option);
++    });
++    let counter = 0;
++    groups.forEach((group) => {
++      group.index = counter;
++      counter += group.options.length;
++    });
++    groupedOptions = groups;
+   }
+ 
+   return {

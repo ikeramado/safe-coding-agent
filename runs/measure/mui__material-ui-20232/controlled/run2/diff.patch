@@ -1,0 +1,28 @@
+diff --git a/packages/material-ui-lab/src/TreeItem/TreeItem.js b/packages/material-ui-lab/src/TreeItem/TreeItem.js
+index d6f8a835e..a521ca27c 100644
+--- a/packages/material-ui-lab/src/TreeItem/TreeItem.js
++++ b/packages/material-ui-lab/src/TreeItem/TreeItem.js
+@@ -5,7 +5,7 @@ import PropTypes from 'prop-types';
+ import Typography from '@material-ui/core/Typography';
+ import Collapse from '@material-ui/core/Collapse';
+ import { fade, withStyles, useTheme } from '@material-ui/core/styles';
+-import { useForkRef } from '@material-ui/core/utils';
++import { useForkRef, ownerDocument } from '@material-ui/core/utils';
+ import TreeViewContext from '../TreeView/TreeViewContext';
+ 
+ export const styles = (theme) => ({
+@@ -360,7 +360,13 @@ const TreeItem = React.forwardRef(function TreeItem(props, ref) {
+   }, [mapFirstChar, nodeId, label]);
+ 
+   React.useEffect(() => {
+-    if (focused) {
++    if (focused && nodeRef.current) {
++      const active = ownerDocument(nodeRef.current).activeElement;
++      const tree = nodeRef.current.closest('[role="tree"]');
++      // Don't steal focus from elements outside the tree (e.g. a text field).
++      if (tree && active && active !== ownerDocument(nodeRef.current).body && !tree.contains(active)) {
++        return;
++      }
+       nodeRef.current.focus();
+     }
+   }, [focused]);

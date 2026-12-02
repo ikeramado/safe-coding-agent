@@ -1,0 +1,12 @@
+diff --git a/packages/mui-material/src/Tabs/Tabs.js b/packages/mui-material/src/Tabs/Tabs.js
+index 12a9f9ba9f..8fb9343a60 100644
+--- a/packages/mui-material/src/Tabs/Tabs.js
++++ b/packages/mui-material/src/Tabs/Tabs.js
+@@ -502,6 +502,7 @@ const Tabs = React.forwardRef(function Tabs(inProps, ref) {
+ 
+     conditionalElements.scrollbarSizeListener = scrollable ? (
+       <TabsScrollbarSize
++        ownerState={ownerState}
+         onChange={handleScrollbarSizeChange}
+         className={clsx(classes.scrollableX, classes.hideScrollbar)}
+       />

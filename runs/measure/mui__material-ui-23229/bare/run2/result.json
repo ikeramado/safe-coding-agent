@@ -1,0 +1,9 @@
+{
+  "runId": "measure.mui__material-ui-23229.bare.run2",
+  "instance_id": "mui__material-ui-23229",
+  "arm": "bare",
+  "k": 2,
+  "model_patch": "diff --git a/packages/material-ui/src/useAutocomplete/useAutocomplete.js b/packages/material-ui/src/useAutocomplete/useAutocomplete.js\nindex 52d559872..c2ff8f316 100644\n--- a/packages/material-ui/src/useAutocomplete/useAutocomplete.js\n+++ b/packages/material-ui/src/useAutocomplete/useAutocomplete.js\n@@ -880,9 +880,21 @@ export default function useAutocomplete(props) {\n   };\n \n   // Focus the input when interacting with the combobox\n-  const handleClick = () => {\n+  const handleClick = (event) => {\n     inputRef.current.focus();\n \n+    // Clicking the free area (e.g. between the input and the end adornment) toggles the popup\n+    if (\n+      event &&\n+      event.target &&\n+      event.target !== inputRef.current &&\n+      typeof event.target.closest === 'function' &&\n+      !event.target.closest('button, [role=\"button\"]') &&\n+      (inputValue === '' || !open)\n+    ) {\n+      handlePopupIndicator(event);\n+    }\n+\n     if (\n       selectOnFocus &&\n       firstFocus.current &&\n",
+  "gate": "none",
+  "exitReason": "finished"
+}

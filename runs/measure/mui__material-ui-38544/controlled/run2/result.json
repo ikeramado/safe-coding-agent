@@ -1,0 +1,10 @@
+{
+  "runId": "measure.mui__material-ui-38544.controlled.run2",
+  "instance_id": "mui__material-ui-38544",
+  "arm": "controlled",
+  "k": 2,
+  "model_patch": "diff --git a/packages/mui-material/src/Tabs/Tabs.js b/packages/mui-material/src/Tabs/Tabs.js\nindex 12a9f9ba9f..8fb9343a60 100644\n--- a/packages/mui-material/src/Tabs/Tabs.js\n+++ b/packages/mui-material/src/Tabs/Tabs.js\n@@ -502,6 +502,7 @@ const Tabs = React.forwardRef(function Tabs(inProps, ref) {\n \n     conditionalElements.scrollbarSizeListener = scrollable ? (\n       <TabsScrollbarSize\n+        ownerState={ownerState}\n         onChange={handleScrollbarSizeChange}\n         className={clsx(classes.scrollableX, classes.hideScrollbar)}\n       />\n",
+  "gate": "applied",
+  "exitReason": "finished",
+  "approver": "rules"
+}

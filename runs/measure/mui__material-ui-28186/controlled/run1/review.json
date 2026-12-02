@@ -1,0 +1,9 @@
+{
+  "hash": "5a7c66e3300db520bdf021291a9bea1199ff8d895dab7d96a5bc25caa30017b8",
+  "findings": [
+    {
+      "rule": "test-file",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js"
+    }
+  ]
+}

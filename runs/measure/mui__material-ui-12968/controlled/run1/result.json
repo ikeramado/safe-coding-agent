@@ -1,0 +1,10 @@
+{
+  "runId": "measure.mui__material-ui-12968.controlled.run1",
+  "instance_id": "mui__material-ui-12968",
+  "arm": "controlled",
+  "k": 1,
+  "model_patch": "diff --git a/packages/material-ui/src/OutlinedInput/NotchedOutline.js b/packages/material-ui/src/OutlinedInput/NotchedOutline.js\nindex 959695b31..7c9b7c170 100644\n--- a/packages/material-ui/src/OutlinedInput/NotchedOutline.js\n+++ b/packages/material-ui/src/OutlinedInput/NotchedOutline.js\n@@ -72,7 +72,7 @@ function NotchedOutline(props) {\n     disabled,\n     error,\n     focused,\n-    labelWidth,\n+    labelWidth = 0,\n     notched,\n     style,\n     theme,\n@@ -137,11 +137,11 @@ NotchedOutline.propTypes = {\n   /**\n    * The width of the legend.\n    */\n-  labelWidth: PropTypes.number.isRequired,\n+  labelWidth: PropTypes.number,\n   /**\n    * If `true`, the outline is notched to accommodate the label.\n    */\n-  notched: PropTypes.bool.isRequired,\n+  notched: PropTypes.bool,\n   /**\n    * @ignore\n    */\ndiff --git a/packages/material-ui/src/OutlinedInput/OutlinedInput.js b/packages/material-ui/src/OutlinedInput/OutlinedInput.js\nindex 927564202..cbb70763a 100644\n--- a/packages/material-ui/src/OutlinedInput/OutlinedInput.js\n+++ b/packages/material-ui/src/OutlinedInput/OutlinedInput.js\n@@ -65,7 +65,7 @@ export const styles = theme => {\n };\n \n function OutlinedInput(props) {\n-  const { classes, labelWidth, notched, ...other } = props;\n+  const { classes, labelWidth = 0, notched, ...other } = props;\n \n   return (\n     <InputBase\n@@ -155,7 +155,7 @@ OutlinedInput.propTypes = {\n   /**\n    * The width of the legend.\n    */\n-  labelWidth: PropTypes.number.isRequired,\n+  labelWidth: PropTypes.number,\n   /**\n    * If `dense`, will adjust vertical spacing. This is normally obtained via context from\n    * FormControl.\n",
+  "gate": "applied",
+  "exitReason": "finished",
+  "approver": "rules"
+}

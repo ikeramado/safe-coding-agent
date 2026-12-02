@@ -1,0 +1,17 @@
+diff --git a/packages/material-ui-lab/src/TreeView/TreeView.js b/packages/material-ui-lab/src/TreeView/TreeView.js
+index b60bd1801..827d5bca1 100644
+--- a/packages/material-ui-lab/src/TreeView/TreeView.js
++++ b/packages/material-ui-lab/src/TreeView/TreeView.js
+@@ -520,6 +520,12 @@ const TreeView = React.forwardRef(function TreeView(props, ref) {
+         className={clsx(classes.root, className)}
+         ref={ref}
+         {...other}
++        onBlur={(event) => {
++          setFocused(null);
++          if (other.onBlur) {
++            other.onBlur(event);
++          }
++        }}
+       >
+         {children}
+       </ul>

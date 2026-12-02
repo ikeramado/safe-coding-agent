@@ -1,0 +1,9 @@
+{
+  "runId": "measure.mui__material-ui-19121.bare.run2",
+  "instance_id": "mui__material-ui-19121",
+  "arm": "bare",
+  "k": 2,
+  "model_patch": "diff --git a/packages/material-ui-lab/src/useAutocomplete/useAutocomplete.js b/packages/material-ui-lab/src/useAutocomplete/useAutocomplete.js\nindex 4037be9ee..7c2fb5f1f 100644\n--- a/packages/material-ui-lab/src/useAutocomplete/useAutocomplete.js\n+++ b/packages/material-ui-lab/src/useAutocomplete/useAutocomplete.js\n@@ -267,7 +267,7 @@ export default function useAutocomplete(props) {\n \n   let popupOpen = open;\n \n-  const filteredOptions = popupOpen\n+  let filteredOptions = popupOpen\n     ? filterOptions(\n         options.filter(option => {\n           if (\n@@ -286,6 +286,19 @@ export default function useAutocomplete(props) {\n       )\n     : [];\n \n+  if (groupBy && filteredOptions.length > 0) {\n+    // Gather options sharing the same group so each group appears only once.\n+    const groups = new Map();\n+    filteredOptions.forEach(option => {\n+      const key = groupBy(option);\n+      if (!groups.has(key)) {\n+        groups.set(key, []);\n+      }\n+      groups.get(key).push(option);\n+    });\n+    filteredOptions = [].concat(...Array.from(groups.values()));\n+  }\n+\n   popupOpen = freeSolo && filteredOptions.length === 0 ? false : popupOpen;\n \n   const focusTag = useEventCallback(tagToFocus => {\n",
+  "gate": "none",
+  "exitReason": "finished"
+}

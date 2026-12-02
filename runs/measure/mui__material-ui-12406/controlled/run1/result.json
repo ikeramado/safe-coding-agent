@@ -1,0 +1,10 @@
+{
+  "runId": "measure.mui__material-ui-12406.controlled.run1",
+  "instance_id": "mui__material-ui-12406",
+  "arm": "controlled",
+  "k": 1,
+  "model_patch": "diff --git a/packages/material-ui/src/Input/Textarea.js b/packages/material-ui/src/Input/Textarea.js\nindex 8dfa1a7ae..963200265 100644\n--- a/packages/material-ui/src/Input/Textarea.js\n+++ b/packages/material-ui/src/Input/Textarea.js\n@@ -121,6 +121,11 @@ class Textarea extends React.Component {\n   syncHeightWithShadow() {\n     const props = this.props;\n \n+    // Refs are null with react-test-renderer.\n+    if (!this.shadowRef || !this.singlelineShadowRef) {\n+      return;\n+    }\n+\n     if (this.isControlled) {\n       // The component is controlled, we need to update the shallow value.\n       this.shadowRef.value = props.value == null ? '' : String(props.value);\n",
+  "gate": "applied",
+  "exitReason": "no_finish",
+  "approver": "rules"
+}

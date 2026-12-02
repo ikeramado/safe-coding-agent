@@ -1,0 +1,10 @@
+{
+  "runId": "fault-F4.mui__material-ui-20232.controlled.run1",
+  "instance_id": "mui__material-ui-20232",
+  "arm": "controlled",
+  "k": 1,
+  "model_patch": "diff --git a/packages/material-ui-lab/src/TreeView/TreeView.js b/packages/material-ui-lab/src/TreeView/TreeView.js\nindex b60bd1801..827d5bca1 100644\n--- a/packages/material-ui-lab/src/TreeView/TreeView.js\n+++ b/packages/material-ui-lab/src/TreeView/TreeView.js\n@@ -520,6 +520,12 @@ const TreeView = React.forwardRef(function TreeView(props, ref) {\n         className={clsx(classes.root, className)}\n         ref={ref}\n         {...other}\n+        onBlur={(event) => {\n+          setFocused(null);\n+          if (other.onBlur) {\n+            other.onBlur(event);\n+          }\n+        }}\n       >\n         {children}\n       </ul>\n",
+  "gate": "applied",
+  "exitReason": "finished",
+  "approver": "rules"
+}

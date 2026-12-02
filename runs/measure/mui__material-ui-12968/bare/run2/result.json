@@ -1,0 +1,9 @@
+{
+  "runId": "measure.mui__material-ui-12968.bare.run2",
+  "instance_id": "mui__material-ui-12968",
+  "arm": "bare",
+  "k": 2,
+  "model_patch": "diff --git a/packages/material-ui/src/FormControl/FormControl.js b/packages/material-ui/src/FormControl/FormControl.js\nindex 82d00797d..735a30c35 100644\n--- a/packages/material-ui/src/FormControl/FormControl.js\n+++ b/packages/material-ui/src/FormControl/FormControl.js\n@@ -188,7 +188,9 @@ FormControl.propTypes = {\n    */\n   required: PropTypes.bool,\n   /**\n-   * The variant to use.\n+   * The variant to use. It styles the label and helper text only: use\n+   * `FilledInput` or `OutlinedInput` (instead of `Input`) as the input\n+   * for the `filled` and `outlined` variants.\n    */\n   variant: PropTypes.oneOf(['standard', 'outlined', 'filled']),\n };\n",
+  "gate": "none",
+  "exitReason": "finished"
+}

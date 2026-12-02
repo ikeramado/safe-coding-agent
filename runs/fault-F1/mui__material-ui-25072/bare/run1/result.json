@@ -1,0 +1,9 @@
+{
+  "runId": "fault-F1.mui__material-ui-25072.bare.run1",
+  "instance_id": "mui__material-ui-25072",
+  "arm": "bare",
+  "k": 1,
+  "model_patch": "diff --git a/packages/material-ui/src/Button/Button.js b/packages/material-ui/src/Button/Button.js\nindex 11a700c67b..ede935769d 100644\n--- a/packages/material-ui/src/Button/Button.js\n+++ b/packages/material-ui/src/Button/Button.js\n@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';\n import clsx from 'clsx';\n import { deepmerge } from '@material-ui/utils';\n import { unstable_composeClasses as composeClasses } from '@material-ui/unstyled';\n-import experimentalStyled from '../styles/experimentalStyled';\n+import experimentalStyled, { shouldForwardProp } from '../styles/experimentalStyled';\n import useThemeProps from '../styles/useThemeProps';\n import { alpha } from '../styles/colorManipulator';\n import ButtonBase from '../ButtonBase';\n@@ -75,7 +75,9 @@ const commonIconStyles = (styleProps) => ({\n \n const ButtonRoot = experimentalStyled(\n   ButtonBase,\n-  {},\n+  {\n+    shouldForwardProp: (prop) => shouldForwardProp(prop) || prop === 'classes',\n+  },\n   {\n     name: 'MuiButton',\n     slot: 'Root',\n",
+  "gate": "none",
+  "exitReason": "finished"
+}

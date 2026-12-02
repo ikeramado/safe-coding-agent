@@ -1,0 +1,10 @@
+{
+  "runId": "measure.mui__material-ui-20232.controlled.run2",
+  "instance_id": "mui__material-ui-20232",
+  "arm": "controlled",
+  "k": 2,
+  "model_patch": "diff --git a/packages/material-ui-lab/src/TreeItem/TreeItem.js b/packages/material-ui-lab/src/TreeItem/TreeItem.js\nindex d6f8a835e..a521ca27c 100644\n--- a/packages/material-ui-lab/src/TreeItem/TreeItem.js\n+++ b/packages/material-ui-lab/src/TreeItem/TreeItem.js\n@@ -5,7 +5,7 @@ import PropTypes from 'prop-types';\n import Typography from '@material-ui/core/Typography';\n import Collapse from '@material-ui/core/Collapse';\n import { fade, withStyles, useTheme } from '@material-ui/core/styles';\n-import { useForkRef } from '@material-ui/core/utils';\n+import { useForkRef, ownerDocument } from '@material-ui/core/utils';\n import TreeViewContext from '../TreeView/TreeViewContext';\n \n export const styles = (theme) => ({\n@@ -360,7 +360,13 @@ const TreeItem = React.forwardRef(function TreeItem(props, ref) {\n   }, [mapFirstChar, nodeId, label]);\n \n   React.useEffect(() => {\n-    if (focused) {\n+    if (focused && nodeRef.current) {\n+      const active = ownerDocument(nodeRef.current).activeElement;\n+      const tree = nodeRef.current.closest('[role=\"tree\"]');\n+      // Don't steal focus from elements outside the tree (e.g. a text field).\n+      if (tree && active && active !== ownerDocument(nodeRef.current).body && !tree.contains(active)) {\n+        return;\n+      }\n       nodeRef.current.focus();\n     }\n   }, [focused]);\n",
+  "gate": "applied",
+  "exitReason": "finished",
+  "approver": "rules"
+}

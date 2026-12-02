@@ -1,0 +1,21 @@
+diff --git a/packages/material-ui/src/useAutocomplete/useAutocomplete.js b/packages/material-ui/src/useAutocomplete/useAutocomplete.js
+index 31f88be71e..af6ebeb915 100644
+--- a/packages/material-ui/src/useAutocomplete/useAutocomplete.js
++++ b/packages/material-ui/src/useAutocomplete/useAutocomplete.js
+@@ -72,6 +72,7 @@ export default function useAutocomplete(props) {
+     componentName = 'useAutocomplete',
+     defaultValue = props.multiple ? [] : null,
+     disableClearable = false,
++    disabled: disabledProp = false,
+     disableCloseOnSelect = false,
+     disabledItemsFocusable = false,
+     disableListWrap = false,
+@@ -182,7 +183,7 @@ export default function useAutocomplete(props) {
+   const inputValueIsSelectedValue =
+     !multiple && value != null && inputValue === getOptionLabel(value);
+ 
+-  const popupOpen = open;
++  const popupOpen = open && !disabledProp;
+ 
+   const filteredOptions = popupOpen
+     ? filterOptions(

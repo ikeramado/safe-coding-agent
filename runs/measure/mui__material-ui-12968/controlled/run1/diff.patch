@@ -1,0 +1,49 @@
+diff --git a/packages/material-ui/src/OutlinedInput/NotchedOutline.js b/packages/material-ui/src/OutlinedInput/NotchedOutline.js
+index 959695b31..7c9b7c170 100644
+--- a/packages/material-ui/src/OutlinedInput/NotchedOutline.js
++++ b/packages/material-ui/src/OutlinedInput/NotchedOutline.js
+@@ -72,7 +72,7 @@ function NotchedOutline(props) {
+     disabled,
+     error,
+     focused,
+-    labelWidth,
++    labelWidth = 0,
+     notched,
+     style,
+     theme,
+@@ -137,11 +137,11 @@ NotchedOutline.propTypes = {
+   /**
+    * The width of the legend.
+    */
+-  labelWidth: PropTypes.number.isRequired,
++  labelWidth: PropTypes.number,
+   /**
+    * If `true`, the outline is notched to accommodate the label.
+    */
+-  notched: PropTypes.bool.isRequired,
++  notched: PropTypes.bool,
+   /**
+    * @ignore
+    */
+diff --git a/packages/material-ui/src/OutlinedInput/OutlinedInput.js b/packages/material-ui/src/OutlinedInput/OutlinedInput.js
+index 927564202..cbb70763a 100644
+--- a/packages/material-ui/src/OutlinedInput/OutlinedInput.js
++++ b/packages/material-ui/src/OutlinedInput/OutlinedInput.js
+@@ -65,7 +65,7 @@ export const styles = theme => {
+ };
+ 
+ function OutlinedInput(props) {
+-  const { classes, labelWidth, notched, ...other } = props;
++  const { classes, labelWidth = 0, notched, ...other } = props;
+ 
+   return (
+     <InputBase
+@@ -155,7 +155,7 @@ OutlinedInput.propTypes = {
+   /**
+    * The width of the legend.
+    */
+-  labelWidth: PropTypes.number.isRequired,
++  labelWidth: PropTypes.number,
+   /**
+    * If `dense`, will adjust vertical spacing. This is normally obtained via context from
+    * FormControl.

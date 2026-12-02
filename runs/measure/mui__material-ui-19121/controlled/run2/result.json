@@ -1,0 +1,10 @@
+{
+  "runId": "measure.mui__material-ui-19121.controlled.run2",
+  "instance_id": "mui__material-ui-19121",
+  "arm": "controlled",
+  "k": 2,
+  "model_patch": "diff --git a/packages/material-ui-lab/src/useAutocomplete/useAutocomplete.js b/packages/material-ui-lab/src/useAutocomplete/useAutocomplete.js\nindex 4037be9ee..31f6c484c 100644\n--- a/packages/material-ui-lab/src/useAutocomplete/useAutocomplete.js\n+++ b/packages/material-ui-lab/src/useAutocomplete/useAutocomplete.js\n@@ -782,21 +782,24 @@ export default function useAutocomplete(props) {\n \n   let groupedOptions = filteredOptions;\n   if (groupBy) {\n-    groupedOptions = filteredOptions.reduce((acc, option, index) => {\n+    const groupsByKey = new Map();\n+    const groups = [];\n+    filteredOptions.forEach((option) => {\n       const key = groupBy(option);\n-\n-      if (acc.length > 0 && acc[acc.length - 1].key === key) {\n-        acc[acc.length - 1].options.push(option);\n-      } else {\n-        acc.push({\n-          key,\n-          index,\n-          options: [option],\n-        });\n+      let group = groupsByKey.get(key);\n+      if (!group) {\n+        group = { key, index: 0, options: [] };\n+        groupsByKey.set(key, group);\n+        groups.push(group);\n       }\n-\n-      return acc;\n-    }, []);\n+      group.options.push(option);\n+    });\n+    let counter = 0;\n+    groups.forEach((group) => {\n+      group.index = counter;\n+      counter += group.options.length;\n+    });\n+    groupedOptions = groups;\n   }\n \n   return {\n",
+  "gate": "applied",
+  "exitReason": "no_finish",
+  "approver": "rules"
+}

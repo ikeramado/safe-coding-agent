@@ -1,0 +1,9 @@
+{
+  "runId": "measure.angular__angular-37561.bare.run2",
+  "instance_id": "angular__angular-37561",
+  "arm": "bare",
+  "k": 2,
+  "model_patch": "diff --git a/packages/core/src/render3/di.ts b/packages/core/src/render3/di.ts\nindex 14a40667cd..a547507100 100644\n--- a/packages/core/src/render3/di.ts\n+++ b/packages/core/src/render3/di.ts\n@@ -18,7 +18,7 @@ import {noSideEffects} from '../util/closure';\n \n import {assertDirectiveDef} from './assert';\n import {getFactoryDef} from './definition';\n-import {NG_ELEMENT_ID, NG_FACTORY_DEF} from './fields';\n+import {NG_ELEMENT_ID} from './fields';\n import {registerPreOrderHooks} from './hooks';\n import {DirectiveDef, FactoryFn} from './interfaces/definition';\n import {isFactory, NO_PARENT_INJECTOR, NodeInjectorFactory, PARENT_INJECTOR, RelativeInjectorLocation, RelativeInjectorLocationFlags, TNODE} from './interfaces/injector';\n@@ -658,7 +658,7 @@ export function ɵɵgetFactoryOf<T>(type: Type<any>): FactoryFn<T>|null {\n export function ɵɵgetInheritedFactory<T>(type: Type<any>): (type: Type<T>) => T {\n   return noSideEffects(() => {\n     const proto = Object.getPrototypeOf(type.prototype).constructor as Type<any>;\n-    const factory = (proto as any)[NG_FACTORY_DEF] || ɵɵgetFactoryOf<T>(proto);\n+    const factory = getFactoryDef<T>(proto) || ɵɵgetFactoryOf<T>(proto);\n     if (factory !== null) {\n       return factory;\n     } else {\n",
+  "gate": "none",
+  "exitReason": "finished"
+}

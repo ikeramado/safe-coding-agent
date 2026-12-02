@@ -1,0 +1,10 @@
+{
+  "runId": "measure.mui__material-ui-18257.controlled.run2",
+  "instance_id": "mui__material-ui-18257",
+  "arm": "controlled",
+  "k": 2,
+  "model_patch": "diff --git a/packages/material-ui/src/Select/Select.js b/packages/material-ui/src/Select/Select.js\nindex 0fec819d6..4ac2b5dba 100644\n--- a/packages/material-ui/src/Select/Select.js\n+++ b/packages/material-ui/src/Select/Select.js\n@@ -69,7 +69,7 @@ const Select = React.forwardRef(function Select(props, ref) {\n       type: undefined, // We render a select. We can ignore the type provided by the `Input`.\n       multiple,\n       ...(native\n-        ? {}\n+        ? { id }\n         : {\n             autoWidth,\n             displayEmpty,\n",
+  "gate": "applied",
+  "exitReason": "finished",
+  "approver": "rules"
+}

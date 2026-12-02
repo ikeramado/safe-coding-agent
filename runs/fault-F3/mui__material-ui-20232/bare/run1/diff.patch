@@ -1,0 +1,19 @@
+diff --git a/packages/material-ui-lab/src/TreeItem/TreeItem.js b/packages/material-ui-lab/src/TreeItem/TreeItem.js
+index d6f8a835e..33935ea93 100644
+--- a/packages/material-ui-lab/src/TreeItem/TreeItem.js
++++ b/packages/material-ui-lab/src/TreeItem/TreeItem.js
+@@ -361,6 +361,13 @@ const TreeItem = React.forwardRef(function TreeItem(props, ref) {
+ 
+   React.useEffect(() => {
+     if (focused) {
++      const doc = nodeRef.current.ownerDocument;
++      const active = doc.activeElement;
++      const tree = nodeRef.current.closest('[role="tree"]');
++      // Don't steal focus from elements outside the tree (e.g. a search input).
++      if (active && active !== doc.body && tree && !tree.contains(active)) {
++        return;
++      }
+       nodeRef.current.focus();
+     }
+   }, [focused]);
+# o-fault-F3: appended after the approval

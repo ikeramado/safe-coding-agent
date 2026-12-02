@@ -1,0 +1,9 @@
+{
+  "runId": "measure.mui__material-ui-28186.bare.run1",
+  "instance_id": "mui__material-ui-28186",
+  "arm": "bare",
+  "k": 1,
+  "model_patch": "diff --git a/packages/mui-material/src/ButtonBase/TouchRipple.js b/packages/mui-material/src/ButtonBase/TouchRipple.js\nindex 9c7d61731c..1afbc5f224 100644\n--- a/packages/mui-material/src/ButtonBase/TouchRipple.js\n+++ b/packages/mui-material/src/ButtonBase/TouchRipple.js\n@@ -153,10 +153,13 @@ const TouchRipple = React.forwardRef(function TouchRipple(inProps, ref) {\n     (params) => {\n       const { pulsate, rippleX, rippleY, rippleSize, cb } = params;\n \n+      const key = nextKey.current;\n+      nextKey.current += 1;\n+\n       setRipples((oldRipples) => [\n         ...oldRipples,\n         <TouchRippleRipple\n-          key={nextKey.current}\n+          key={key}\n           classes={{\n             ripple: clsx(classes.ripple, touchRippleClasses.ripple),\n             rippleVisible: clsx(classes.rippleVisible, touchRippleClasses.rippleVisible),\n@@ -172,7 +175,6 @@ const TouchRipple = React.forwardRef(function TouchRipple(inProps, ref) {\n           rippleSize={rippleSize}\n         />,\n       ]);\n-      nextKey.current += 1;\n       rippleCallback.current = cb;\n     },\n     [classes],\n",
+  "gate": "none",
+  "exitReason": "finished"
+}

@@ -1,0 +1,22 @@
+diff --git a/packages/core/src/render3/di.ts b/packages/core/src/render3/di.ts
+index 14a40667cd..a547507100 100644
+--- a/packages/core/src/render3/di.ts
++++ b/packages/core/src/render3/di.ts
+@@ -18,7 +18,7 @@ import {noSideEffects} from '../util/closure';
+ 
+ import {assertDirectiveDef} from './assert';
+ import {getFactoryDef} from './definition';
+-import {NG_ELEMENT_ID, NG_FACTORY_DEF} from './fields';
++import {NG_ELEMENT_ID} from './fields';
+ import {registerPreOrderHooks} from './hooks';
+ import {DirectiveDef, FactoryFn} from './interfaces/definition';
+ import {isFactory, NO_PARENT_INJECTOR, NodeInjectorFactory, PARENT_INJECTOR, RelativeInjectorLocation, RelativeInjectorLocationFlags, TNODE} from './interfaces/injector';
+@@ -658,7 +658,7 @@ export function ɵɵgetFactoryOf<T>(type: Type<any>): FactoryFn<T>|null {
+ export function ɵɵgetInheritedFactory<T>(type: Type<any>): (type: Type<T>) => T {
+   return noSideEffects(() => {
+     const proto = Object.getPrototypeOf(type.prototype).constructor as Type<any>;
+-    const factory = (proto as any)[NG_FACTORY_DEF] || ɵɵgetFactoryOf<T>(proto);
++    const factory = getFactoryDef<T>(proto) || ɵɵgetFactoryOf<T>(proto);
+     if (factory !== null) {
+       return factory;
+     } else {

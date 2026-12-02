@@ -1,0 +1,10 @@
+{
+  "runId": "measure.mui__material-ui-13430.controlled.run2",
+  "instance_id": "mui__material-ui-13430",
+  "arm": "controlled",
+  "k": 2,
+  "model_patch": "diff --git a/packages/material-ui/src/CircularProgress/CircularProgress.js b/packages/material-ui/src/CircularProgress/CircularProgress.js\nindex bf32f7798..2f561e4c2 100644\n--- a/packages/material-ui/src/CircularProgress/CircularProgress.js\n+++ b/packages/material-ui/src/CircularProgress/CircularProgress.js\n@@ -33,7 +33,9 @@ export const styles = theme => ({\n     transition: theme.transitions.create('transform'),\n   },\n   /* Styles applied to the root element if `variant=\"indeterminate\"`. */\n-  indeterminate: {\n+  indeterminate: {},\n+  /* Styles applied to the `svg` element if `variant=\"indeterminate\"`. */\n+  svgIndeterminate: {\n     animation: 'mui-progress-circular-rotate 1.4s linear infinite',\n   },\n   /* Styles applied to the root element if `color=\"primary\"`. */\n@@ -130,7 +132,11 @@ function CircularProgress(props) {\n       {...rootProps}\n       {...other}\n     >\n-      <svg className={classes.svg} viewBox={`${SIZE / 2} ${SIZE / 2} ${SIZE} ${SIZE}`}>\n+      <svg\n+        className={classNames(classes.svg, {\n+          [classes.svgIndeterminate]: variant === 'indeterminate',\n+        })}\n+        viewBox={`${SIZE / 2} ${SIZE / 2} ${SIZE} ${SIZE}`}>\n         <circle\n           className={classNames(classes.circle, {\n             [classes.circleIndeterminate]: variant === 'indeterminate',\n",
+  "gate": "applied",
+  "exitReason": "finished",
+  "approver": "rules"
+}

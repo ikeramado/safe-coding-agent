@@ -1,0 +1,1946 @@
++ . /usr/local/nvm/nvm.sh
+++ NVM_SCRIPT_SOURCE=pipefail
+++ '[' -z '' ']'
+++ export NVM_CD_FLAGS=
+++ NVM_CD_FLAGS=
+++ nvm_is_zsh
+++ '[' -n '' ']'
+++ '[' -z /usr/local/nvm ']'
+++ case $NVM_DIR in
+++ unset NVM_SCRIPT_SOURCE
+++ nvm_process_parameters
+++ local NVM_AUTO_MODE
+++ NVM_AUTO_MODE=use
+++ '[' 0 -ne 0 ']'
+++ nvm_auto use
+++ local NVM_MODE
+++ NVM_MODE=use
+++ local VERSION
+++ local NVM_CURRENT
+++ '[' _use = _install ']'
+++ '[' _use = _use ']'
++++ nvm_ls_current
++++ local NVM_LS_CURRENT_NODE_PATH
+++++ command which node
++++ NVM_LS_CURRENT_NODE_PATH=/usr/local/nvm/versions/node/v16.20.2/bin/node
+++++ nvm_version_dir iojs
+++++ local NVM_WHICH_DIR
+++++ NVM_WHICH_DIR=iojs
+++++ '[' -z iojs ']'
+++++ '[' iojs = new ']'
+++++ '[' _iojs = _iojs ']'
+++++ nvm_echo /usr/local/nvm/versions/io.js
+++++ command printf '%s\n' /usr/local/nvm/versions/io.js
++++ nvm_tree_contains_path /usr/local/nvm/versions/io.js /usr/local/nvm/versions/node/v16.20.2/bin/node
++++ local tree
++++ tree=/usr/local/nvm/versions/io.js
++++ local node_path
++++ node_path=/usr/local/nvm/versions/node/v16.20.2/bin/node
++++ '[' @/usr/local/nvm/versions/io.js@ = @@ ']'
++++ '[' @/usr/local/nvm/versions/node/v16.20.2/bin/node@ = @@ ']'
++++ local previous_pathdir
++++ previous_pathdir=/usr/local/nvm/versions/node/v16.20.2/bin/node
++++ local pathdir
+++++ dirname /usr/local/nvm/versions/node/v16.20.2/bin/node
++++ pathdir=/usr/local/nvm/versions/node/v16.20.2/bin
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' '' ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' . ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' / ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' /usr/local/nvm/versions/io.js ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' /usr/local/nvm/versions/node/v16.20.2/bin/node ']'
++++ previous_pathdir=/usr/local/nvm/versions/node/v16.20.2/bin
+++++ dirname /usr/local/nvm/versions/node/v16.20.2/bin
++++ pathdir=/usr/local/nvm/versions/node/v16.20.2
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' '' ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' . ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' / ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' /usr/local/nvm/versions/io.js ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' /usr/local/nvm/versions/node/v16.20.2/bin ']'
++++ previous_pathdir=/usr/local/nvm/versions/node/v16.20.2
+++++ dirname /usr/local/nvm/versions/node/v16.20.2
++++ pathdir=/usr/local/nvm/versions/node
++++ '[' /usr/local/nvm/versions/node '!=' '' ']'
++++ '[' /usr/local/nvm/versions/node '!=' . ']'
++++ '[' /usr/local/nvm/versions/node '!=' / ']'
++++ '[' /usr/local/nvm/versions/node '!=' /usr/local/nvm/versions/io.js ']'
++++ '[' /usr/local/nvm/versions/node '!=' /usr/local/nvm/versions/node/v16.20.2 ']'
++++ previous_pathdir=/usr/local/nvm/versions/node
+++++ dirname /usr/local/nvm/versions/node
++++ pathdir=/usr/local/nvm/versions
++++ '[' /usr/local/nvm/versions '!=' '' ']'
++++ '[' /usr/local/nvm/versions '!=' . ']'
++++ '[' /usr/local/nvm/versions '!=' / ']'
++++ '[' /usr/local/nvm/versions '!=' /usr/local/nvm/versions/io.js ']'
++++ '[' /usr/local/nvm/versions '!=' /usr/local/nvm/versions/node ']'
++++ previous_pathdir=/usr/local/nvm/versions
+++++ dirname /usr/local/nvm/versions
++++ pathdir=/usr/local/nvm
++++ '[' /usr/local/nvm '!=' '' ']'
++++ '[' /usr/local/nvm '!=' . ']'
++++ '[' /usr/local/nvm '!=' / ']'
++++ '[' /usr/local/nvm '!=' /usr/local/nvm/versions/io.js ']'
++++ '[' /usr/local/nvm '!=' /usr/local/nvm/versions ']'
++++ previous_pathdir=/usr/local/nvm
+++++ dirname /usr/local/nvm
++++ pathdir=/usr/local
++++ '[' /usr/local '!=' '' ']'
++++ '[' /usr/local '!=' . ']'
++++ '[' /usr/local '!=' / ']'
++++ '[' /usr/local '!=' /usr/local/nvm/versions/io.js ']'
++++ '[' /usr/local '!=' /usr/local/nvm ']'
++++ previous_pathdir=/usr/local
+++++ dirname /usr/local
++++ pathdir=/usr
++++ '[' /usr '!=' '' ']'
++++ '[' /usr '!=' . ']'
++++ '[' /usr '!=' / ']'
++++ '[' /usr '!=' /usr/local/nvm/versions/io.js ']'
++++ '[' /usr '!=' /usr/local ']'
++++ previous_pathdir=/usr
+++++ dirname /usr
++++ pathdir=/
++++ '[' / '!=' '' ']'
++++ '[' / '!=' . ']'
++++ '[' / '!=' / ']'
++++ '[' / = /usr/local/nvm/versions/io.js ']'
++++ nvm_tree_contains_path /usr/local/nvm /usr/local/nvm/versions/node/v16.20.2/bin/node
++++ local tree
++++ tree=/usr/local/nvm
++++ local node_path
++++ node_path=/usr/local/nvm/versions/node/v16.20.2/bin/node
++++ '[' @/usr/local/nvm@ = @@ ']'
++++ '[' @/usr/local/nvm/versions/node/v16.20.2/bin/node@ = @@ ']'
++++ local previous_pathdir
++++ previous_pathdir=/usr/local/nvm/versions/node/v16.20.2/bin/node
++++ local pathdir
+++++ dirname /usr/local/nvm/versions/node/v16.20.2/bin/node
++++ pathdir=/usr/local/nvm/versions/node/v16.20.2/bin
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' '' ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' . ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' / ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' /usr/local/nvm ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' /usr/local/nvm/versions/node/v16.20.2/bin/node ']'
++++ previous_pathdir=/usr/local/nvm/versions/node/v16.20.2/bin
+++++ dirname /usr/local/nvm/versions/node/v16.20.2/bin
++++ pathdir=/usr/local/nvm/versions/node/v16.20.2
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' '' ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' . ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' / ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' /usr/local/nvm ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' /usr/local/nvm/versions/node/v16.20.2/bin ']'
++++ previous_pathdir=/usr/local/nvm/versions/node/v16.20.2
+++++ dirname /usr/local/nvm/versions/node/v16.20.2
++++ pathdir=/usr/local/nvm/versions/node
++++ '[' /usr/local/nvm/versions/node '!=' '' ']'
++++ '[' /usr/local/nvm/versions/node '!=' . ']'
++++ '[' /usr/local/nvm/versions/node '!=' / ']'
++++ '[' /usr/local/nvm/versions/node '!=' /usr/local/nvm ']'
++++ '[' /usr/local/nvm/versions/node '!=' /usr/local/nvm/versions/node/v16.20.2 ']'
++++ previous_pathdir=/usr/local/nvm/versions/node
+++++ dirname /usr/local/nvm/versions/node
++++ pathdir=/usr/local/nvm/versions
++++ '[' /usr/local/nvm/versions '!=' '' ']'
++++ '[' /usr/local/nvm/versions '!=' . ']'
++++ '[' /usr/local/nvm/versions '!=' / ']'
++++ '[' /usr/local/nvm/versions '!=' /usr/local/nvm ']'
++++ '[' /usr/local/nvm/versions '!=' /usr/local/nvm/versions/node ']'
++++ previous_pathdir=/usr/local/nvm/versions
+++++ dirname /usr/local/nvm/versions
++++ pathdir=/usr/local/nvm
++++ '[' /usr/local/nvm '!=' '' ']'
++++ '[' /usr/local/nvm '!=' . ']'
++++ '[' /usr/local/nvm '!=' / ']'
++++ '[' /usr/local/nvm '!=' /usr/local/nvm ']'
++++ '[' /usr/local/nvm = /usr/local/nvm ']'
++++ local VERSION
+++++ node --version
++++ VERSION=v16.20.2
++++ '[' v16.20.2 = v0.6.21-pre ']'
++++ nvm_echo v16.20.2
++++ command printf '%s\n' v16.20.2
+++ NVM_CURRENT=v16.20.2
+++ '[' _v16.20.2 = _none ']'
+++ '[' _v16.20.2 = _system ']'
+++ nvm use --silent v16.20.2
+++ '[' 3 -lt 1 ']'
+++ local DEFAULT_IFS
++++ nvm_echo t
++++ command printf '%s\n' t
++++ command tr t '\t'
+++ DEFAULT_IFS=' 	
+'
+++ '[' huxB '!=' huxB ']'
+++ '[' huxB '!=' huxB ']'
+++ '[' -n /bin/bash ']'
+++ '[' huxB '!=' huxB ']'
+++ '[' ' 	
+' '!=' ' 	
+' ']'
+++ local i
+++ for i in "$@"
+++ case $i in
+++ for i in "$@"
+++ case $i in
+++ for i in "$@"
+++ case $i in
+++ local COMMAND
+++ COMMAND=use
+++ shift
+++ local VERSION
+++ local ADDITIONAL_PARAMETERS
+++ case $COMMAND in
+++ local PROVIDED_VERSION
+++ local NVM_SILENT
+++ local NVM_SILENT_ARG
+++ local NVM_DELETE_PREFIX
+++ NVM_DELETE_PREFIX=0
+++ local NVM_LTS
+++ local IS_VERSION_FROM_NVMRC
+++ IS_VERSION_FROM_NVMRC=0
+++ '[' 2 -ne 0 ']'
+++ case "$1" in
+++ NVM_SILENT=1
+++ NVM_SILENT_ARG=--silent
+++ shift
+++ '[' 1 -ne 0 ']'
+++ case "$1" in
+++ '[' -n v16.20.2 ']'
+++ PROVIDED_VERSION=v16.20.2
+++ shift
+++ '[' 0 -ne 0 ']'
+++ '[' -n '' ']'
+++ '[' -z v16.20.2 ']'
++++ nvm_match_version v16.20.2
++++ local NVM_IOJS_PREFIX
+++++ nvm_iojs_prefix
+++++ nvm_echo iojs
+++++ command printf '%s\n' iojs
++++ NVM_IOJS_PREFIX=iojs
++++ local PROVIDED_VERSION
++++ PROVIDED_VERSION=v16.20.2
++++ case "_${PROVIDED_VERSION}" in
++++ nvm_version v16.20.2
++++ local PATTERN
++++ PATTERN=v16.20.2
++++ local VERSION
++++ '[' -z v16.20.2 ']'
++++ '[' v16.20.2 = current ']'
++++ local NVM_NODE_PREFIX
+++++ nvm_node_prefix
+++++ nvm_echo node
+++++ command printf '%s\n' node
++++ NVM_NODE_PREFIX=node
++++ case "_${PATTERN}" in
+++++ nvm_ls v16.20.2
+++++ local PATTERN
+++++ command tail -1
+++++ PATTERN=v16.20.2
+++++ local VERSIONS
+++++ VERSIONS=
+++++ '[' v16.20.2 = current ']'
+++++ local NVM_IOJS_PREFIX
++++++ nvm_iojs_prefix
++++++ nvm_echo iojs
++++++ command printf '%s\n' iojs
+++++ NVM_IOJS_PREFIX=iojs
+++++ local NVM_NODE_PREFIX
++++++ nvm_node_prefix
++++++ nvm_echo node
++++++ command printf '%s\n' node
+++++ NVM_NODE_PREFIX=node
+++++ local NVM_VERSION_DIR_IOJS
++++++ nvm_version_dir iojs
++++++ local NVM_WHICH_DIR
++++++ NVM_WHICH_DIR=iojs
++++++ '[' -z iojs ']'
++++++ '[' iojs = new ']'
++++++ '[' _iojs = _iojs ']'
++++++ nvm_echo /usr/local/nvm/versions/io.js
++++++ command printf '%s\n' /usr/local/nvm/versions/io.js
+++++ NVM_VERSION_DIR_IOJS=/usr/local/nvm/versions/io.js
+++++ local NVM_VERSION_DIR_NEW
++++++ nvm_version_dir new
++++++ local NVM_WHICH_DIR
++++++ NVM_WHICH_DIR=new
++++++ '[' -z new ']'
++++++ '[' new = new ']'
++++++ nvm_echo /usr/local/nvm/versions/node
++++++ command printf '%s\n' /usr/local/nvm/versions/node
+++++ NVM_VERSION_DIR_NEW=/usr/local/nvm/versions/node
+++++ local NVM_VERSION_DIR_OLD
++++++ nvm_version_dir old
++++++ local NVM_WHICH_DIR
++++++ NVM_WHICH_DIR=old
++++++ '[' -z old ']'
++++++ '[' old = new ']'
++++++ '[' _old = _iojs ']'
++++++ '[' _old = _old ']'
++++++ nvm_echo /usr/local/nvm
++++++ command printf '%s\n' /usr/local/nvm
+++++ NVM_VERSION_DIR_OLD=/usr/local/nvm
+++++ case "${PATTERN}" in
+++++ nvm_resolve_local_alias v16.20.2
+++++ '[' -z v16.20.2 ']'
+++++ local VERSION
+++++ local EXIT_CODE
++++++ nvm_resolve_alias v16.20.2
++++++ '[' -z v16.20.2 ']'
++++++ local PATTERN
++++++ PATTERN=v16.20.2
++++++ local ALIAS
++++++ ALIAS=v16.20.2
++++++ local ALIAS_TEMP
++++++ local SEEN_ALIASES
++++++ SEEN_ALIASES=v16.20.2
++++++ local NVM_ALIAS_INDEX
++++++ NVM_ALIAS_INDEX=1
++++++ true
+++++++ nvm_alias v16.20.2
+++++++ command head -n 1
+++++++ command tail -n 1
+++++++ nvm_echo
+++++++ command printf '%s\n' ''
++++++ ALIAS_TEMP=
++++++ '[' -z '' ']'
++++++ break
++++++ '[' -n v16.20.2 ']'
++++++ '[' _v16.20.2 '!=' _v16.20.2 ']'
++++++ nvm_validate_implicit_alias v16.20.2
++++++ return 2
+++++ VERSION=
+++++ EXIT_CODE=2
+++++ '[' -z '' ']'
+++++ return 2
++++++ nvm_ensure_version_prefix v16.20.2
++++++ local NVM_VERSION
+++++++ nvm_strip_iojs_prefix v16.20.2
+++++++ local NVM_IOJS_PREFIX
+++++++ command sed -e 's/^\([0-9]\)/v\1/g'
++++++++ nvm_iojs_prefix
++++++++ nvm_echo iojs
++++++++ command printf '%s\n' iojs
+++++++ NVM_IOJS_PREFIX=iojs
+++++++ '[' v16.20.2 = iojs ']'
+++++++ nvm_echo v16.20.2
+++++++ command printf '%s\n' v16.20.2
++++++ NVM_VERSION=v16.20.2
++++++ nvm_is_iojs_version v16.20.2
++++++ case "${1-}" in
++++++ return 1
++++++ nvm_echo v16.20.2
++++++ command printf '%s\n' v16.20.2
+++++ PATTERN=v16.20.2
+++++ '[' v16.20.2 = N/A ']'
+++++ local NVM_PATTERN_STARTS_WITH_V
+++++ case $PATTERN in
+++++ NVM_PATTERN_STARTS_WITH_V=true
+++++ '[' true = true ']'
++++++ nvm_num_version_groups v16.20.2
++++++ local VERSION
++++++ VERSION=v16.20.2
++++++ VERSION=16.20.2
++++++ VERSION=16.20.2
++++++ '[' -z 16.20.2 ']'
++++++ local NVM_NUM_DOTS
+++++++ nvm_echo 16.20.2
+++++++ command printf '%s\n' 16.20.2
+++++++ command sed -e 's/[^\.]//g'
++++++ NVM_NUM_DOTS=..
++++++ local NVM_NUM_GROUPS
++++++ NVM_NUM_GROUPS=...
++++++ nvm_echo 3
++++++ command printf '%s\n' 3
+++++ '[' _3 = _3 ']'
+++++ nvm_is_version_installed v16.20.2
+++++ '[' -z v16.20.2 ']'
+++++ local NVM_NODE_BINARY
+++++ NVM_NODE_BINARY=node
++++++ nvm_get_os
++++++ local NVM_UNAME
+++++++ command uname -a
++++++ NVM_UNAME='Linux 867347e73bfd 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
++++++ local NVM_OS
++++++ case "${NVM_UNAME}" in
++++++ NVM_OS=linux
++++++ nvm_echo linux
++++++ command printf '%s\n' linux
+++++ '[' _linux = _win ']'
++++++ nvm_version_path v16.20.2
+++++ '[' -x /usr/local/nvm/versions/node/v16.20.2/bin/node ']'
+++++ return 0
+++++ VERSIONS=v16.20.2
+++++ '[' '' = true ']'
+++++ '[' -z v16.20.2 ']'
+++++ nvm_echo v16.20.2
+++++ command printf '%s\n' v16.20.2
++++ VERSION=v16.20.2
++++ '[' -z v16.20.2 ']'
++++ '[' _v16.20.2 = _N/A ']'
++++ nvm_echo v16.20.2
++++ command printf '%s\n' v16.20.2
+++ VERSION=v16.20.2
+++ '[' -z v16.20.2 ']'
+++ '[' _v16.20.2 = _system ']'
+++ '[' _v16.20.2 = $'_\342\210\236' ']'
+++ '[' v16.20.2 = N/A ']'
+++ nvm_ensure_version_installed v16.20.2 0
+++ local PROVIDED_VERSION
+++ PROVIDED_VERSION=v16.20.2
+++ local IS_VERSION_FROM_NVMRC
+++ IS_VERSION_FROM_NVMRC=0
+++ '[' v16.20.2 = system ']'
+++ local LOCAL_VERSION
+++ local EXIT_CODE
++++ nvm_version v16.20.2
++++ local PATTERN
++++ PATTERN=v16.20.2
++++ local VERSION
++++ '[' -z v16.20.2 ']'
++++ '[' v16.20.2 = current ']'
++++ local NVM_NODE_PREFIX
+++++ nvm_node_prefix
+++++ nvm_echo node
+++++ command printf '%s\n' node
++++ NVM_NODE_PREFIX=node
++++ case "_${PATTERN}" in
+++++ nvm_ls v16.20.2
+++++ command tail -1
+++++ local PATTERN
+++++ PATTERN=v16.20.2
+++++ local VERSIONS
+++++ VERSIONS=
+++++ '[' v16.20.2 = current ']'
+++++ local NVM_IOJS_PREFIX
++++++ nvm_iojs_prefix
++++++ nvm_echo iojs
++++++ command printf '%s\n' iojs
+++++ NVM_IOJS_PREFIX=iojs
+++++ local NVM_NODE_PREFIX
++++++ nvm_node_prefix
++++++ nvm_echo node
++++++ command printf '%s\n' node
+++++ NVM_NODE_PREFIX=node
+++++ local NVM_VERSION_DIR_IOJS
++++++ nvm_version_dir iojs
++++++ local NVM_WHICH_DIR
++++++ NVM_WHICH_DIR=iojs
++++++ '[' -z iojs ']'
++++++ '[' iojs = new ']'
++++++ '[' _iojs = _iojs ']'
++++++ nvm_echo /usr/local/nvm/versions/io.js
++++++ command printf '%s\n' /usr/local/nvm/versions/io.js
+++++ NVM_VERSION_DIR_IOJS=/usr/local/nvm/versions/io.js
+++++ local NVM_VERSION_DIR_NEW
++++++ nvm_version_dir new
++++++ local NVM_WHICH_DIR
++++++ NVM_WHICH_DIR=new
++++++ '[' -z new ']'
++++++ '[' new = new ']'
++++++ nvm_echo /usr/local/nvm/versions/node
++++++ command printf '%s\n' /usr/local/nvm/versions/node
+++++ NVM_VERSION_DIR_NEW=/usr/local/nvm/versions/node
+++++ local NVM_VERSION_DIR_OLD
++++++ nvm_version_dir old
++++++ local NVM_WHICH_DIR
++++++ NVM_WHICH_DIR=old
++++++ '[' -z old ']'
++++++ '[' old = new ']'
++++++ '[' _old = _iojs ']'
++++++ '[' _old = _old ']'
++++++ nvm_echo /usr/local/nvm
++++++ command printf '%s\n' /usr/local/nvm
+++++ NVM_VERSION_DIR_OLD=/usr/local/nvm
+++++ case "${PATTERN}" in
+++++ nvm_resolve_local_alias v16.20.2
+++++ '[' -z v16.20.2 ']'
+++++ local VERSION
+++++ local EXIT_CODE
++++++ nvm_resolve_alias v16.20.2
++++++ '[' -z v16.20.2 ']'
++++++ local PATTERN
++++++ PATTERN=v16.20.2
++++++ local ALIAS
++++++ ALIAS=v16.20.2
++++++ local ALIAS_TEMP
++++++ local SEEN_ALIASES
++++++ SEEN_ALIASES=v16.20.2
++++++ local NVM_ALIAS_INDEX
++++++ NVM_ALIAS_INDEX=1
++++++ true
+++++++ nvm_alias v16.20.2
+++++++ command head -n 1
+++++++ command tail -n 1
+++++++ nvm_echo
+++++++ command printf '%s\n' ''
++++++ ALIAS_TEMP=
++++++ '[' -z '' ']'
++++++ break
++++++ '[' -n v16.20.2 ']'
++++++ '[' _v16.20.2 '!=' _v16.20.2 ']'
++++++ nvm_validate_implicit_alias v16.20.2
++++++ return 2
+++++ VERSION=
+++++ EXIT_CODE=2
+++++ '[' -z '' ']'
+++++ return 2
++++++ nvm_ensure_version_prefix v16.20.2
++++++ local NVM_VERSION
+++++++ nvm_strip_iojs_prefix v16.20.2
+++++++ local NVM_IOJS_PREFIX
+++++++ command sed -e 's/^\([0-9]\)/v\1/g'
++++++++ nvm_iojs_prefix
++++++++ nvm_echo iojs
++++++++ command printf '%s\n' iojs
+++++++ NVM_IOJS_PREFIX=iojs
+++++++ '[' v16.20.2 = iojs ']'
+++++++ nvm_echo v16.20.2
+++++++ command printf '%s\n' v16.20.2
++++++ NVM_VERSION=v16.20.2
++++++ nvm_is_iojs_version v16.20.2
++++++ case "${1-}" in
++++++ return 1
++++++ nvm_echo v16.20.2
++++++ command printf '%s\n' v16.20.2
+++++ PATTERN=v16.20.2
+++++ '[' v16.20.2 = N/A ']'
+++++ local NVM_PATTERN_STARTS_WITH_V
+++++ case $PATTERN in
+++++ NVM_PATTERN_STARTS_WITH_V=true
+++++ '[' true = true ']'
++++++ nvm_num_version_groups v16.20.2
++++++ local VERSION
++++++ VERSION=v16.20.2
++++++ VERSION=16.20.2
++++++ VERSION=16.20.2
++++++ '[' -z 16.20.2 ']'
++++++ local NVM_NUM_DOTS
+++++++ nvm_echo 16.20.2
+++++++ command printf '%s\n' 16.20.2
+++++++ command sed -e 's/[^\.]//g'
++++++ NVM_NUM_DOTS=..
++++++ local NVM_NUM_GROUPS
++++++ NVM_NUM_GROUPS=...
++++++ nvm_echo 3
++++++ command printf '%s\n' 3
+++++ '[' _3 = _3 ']'
+++++ nvm_is_version_installed v16.20.2
+++++ '[' -z v16.20.2 ']'
+++++ local NVM_NODE_BINARY
+++++ NVM_NODE_BINARY=node
++++++ nvm_get_os
++++++ local NVM_UNAME
+++++++ command uname -a
++++++ NVM_UNAME='Linux 867347e73bfd 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
++++++ local NVM_OS
++++++ case "${NVM_UNAME}" in
++++++ NVM_OS=linux
++++++ nvm_echo linux
++++++ command printf '%s\n' linux
+++++ '[' _linux = _win ']'
++++++ nvm_version_path v16.20.2
+++++ '[' -x /usr/local/nvm/versions/node/v16.20.2/bin/node ']'
+++++ return 0
+++++ VERSIONS=v16.20.2
+++++ '[' '' = true ']'
+++++ '[' -z v16.20.2 ']'
+++++ nvm_echo v16.20.2
+++++ command printf '%s\n' v16.20.2
++++ VERSION=v16.20.2
++++ '[' -z v16.20.2 ']'
++++ '[' _v16.20.2 = _N/A ']'
++++ nvm_echo v16.20.2
++++ command printf '%s\n' v16.20.2
+++ LOCAL_VERSION=v16.20.2
+++ EXIT_CODE=0
+++ local NVM_VERSION_DIR
+++ '[' 0 '!=' 0 ']'
+++ nvm_is_version_installed v16.20.2
+++ '[' -z v16.20.2 ']'
+++ local NVM_NODE_BINARY
+++ NVM_NODE_BINARY=node
++++ nvm_get_os
++++ local NVM_UNAME
+++++ command uname -a
++++ NVM_UNAME='Linux 867347e73bfd 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
++++ local NVM_OS
++++ case "${NVM_UNAME}" in
++++ NVM_OS=linux
++++ nvm_echo linux
++++ command printf '%s\n' linux
+++ '[' _linux = _win ']'
++++ nvm_version_path v16.20.2
+++ '[' -x /usr/local/nvm/versions/node/v16.20.2/bin/node ']'
+++ return 0
+++ local NVM_VERSION_DIR
++++ nvm_version_path v16.20.2
++++ local VERSION
++++ VERSION=v16.20.2
++++ '[' -z v16.20.2 ']'
++++ nvm_is_iojs_version v16.20.2
++++ case "${1-}" in
++++ return 1
++++ nvm_version_greater 0.12.0 v16.20.2
++++ command awk 'BEGIN {
+    if (ARGV[1] == "" || ARGV[2] == "") exit(1)
+    split(ARGV[1], a, /\./);
+    split(ARGV[2], b, /\./);
+    for (i=1; i<=3; i++) {
+      if (a[i] && a[i] !~ /^[0-9]+$/) exit(2);
+      if (b[i] && b[i] !~ /^[0-9]+$/) { exit(0); }
+      if (a[i] < b[i]) exit(3);
+      else if (a[i] > b[i]) exit(0);
+    }
+    exit(4)
+  }' 0.12.0 16.20.2
+++++ nvm_version_dir new
+++++ local NVM_WHICH_DIR
+++++ NVM_WHICH_DIR=new
+++++ '[' -z new ']'
+++++ '[' new = new ']'
+++++ nvm_echo /usr/local/nvm/versions/node
+++++ command printf '%s\n' /usr/local/nvm/versions/node
++++ nvm_echo /usr/local/nvm/versions/node/v16.20.2
++++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2
+++ NVM_VERSION_DIR=/usr/local/nvm/versions/node/v16.20.2
++++ nvm_change_path /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin /bin /usr/local/nvm/versions/node/v16.20.2
++++ '[' -z /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin ']'
++++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ nvm_grep -q '/usr/local/nvm/[^/]*/bin'
++++ GREP_OPTIONS=
++++ command grep -q '/usr/local/nvm/[^/]*/bin'
++++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ nvm_grep -q '/usr/local/nvm/versions/[^/]*/[^/]*/bin'
++++ GREP_OPTIONS=
++++ command grep -q '/usr/local/nvm/versions/[^/]*/[^/]*/bin'
++++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ nvm_grep -Eq '(^|:)(/usr(/local)?)?/bin:.*/usr/local/nvm/[^/]*/bin'
++++ GREP_OPTIONS=
++++ command grep -Eq '(^|:)(/usr(/local)?)?/bin:.*/usr/local/nvm/[^/]*/bin'
++++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ nvm_grep -Eq '(^|:)(/usr(/local)?)?/bin:.*/usr/local/nvm/versions/[^/]*/[^/]*/bin'
++++ GREP_OPTIONS=
++++ command grep -Eq '(^|:)(/usr(/local)?)?/bin:.*/usr/local/nvm/versions/[^/]*/[^/]*/bin'
++++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ command sed -e 's#/usr/local/nvm/[^/]*/bin[^:]*#/usr/local/nvm/versions/node/v16.20.2/bin#' -e 's#/usr/local/nvm/versions/[^/]*/[^/]*/bin[^:]*#/usr/local/nvm/versions/node/v16.20.2/bin#'
+++ PATH=/usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ nvm_has manpath
+++ type manpath
+++ export PATH
+++ hash -r
+++ export NVM_BIN=/usr/local/nvm/versions/node/v16.20.2/bin
+++ NVM_BIN=/usr/local/nvm/versions/node/v16.20.2/bin
+++ export NVM_INC=/usr/local/nvm/versions/node/v16.20.2/include/node
+++ NVM_INC=/usr/local/nvm/versions/node/v16.20.2/include/node
+++ '[' '' = true ']'
+++ local NVM_USE_OUTPUT
+++ NVM_USE_OUTPUT=
+++ '[' 1 -ne 1 ']'
+++ '[' _v16.20.2 '!=' _system ']'
+++ local NVM_USE_CMD
+++ NVM_USE_CMD='nvm use --delete-prefix'
+++ '[' -n v16.20.2 ']'
+++ NVM_USE_CMD='nvm use --delete-prefix v16.20.2'
+++ '[' 1 -eq 1 ']'
+++ NVM_USE_CMD='nvm use --delete-prefix v16.20.2 --silent'
+++ nvm_die_on_prefix 0 'nvm use --delete-prefix v16.20.2 --silent' /usr/local/nvm/versions/node/v16.20.2
+++ local NVM_DELETE_PREFIX
+++ NVM_DELETE_PREFIX=0
+++ case "${NVM_DELETE_PREFIX}" in
+++ local NVM_COMMAND
+++ NVM_COMMAND='nvm use --delete-prefix v16.20.2 --silent'
+++ local NVM_VERSION_DIR
+++ NVM_VERSION_DIR=/usr/local/nvm/versions/node/v16.20.2
+++ '[' -z 'nvm use --delete-prefix v16.20.2 --silent' ']'
+++ '[' -z /usr/local/nvm/versions/node/v16.20.2 ']'
+++ '[' -n '' ']'
+++ local NVM_OS
++++ nvm_get_os
++++ local NVM_UNAME
+++++ command uname -a
++++ NVM_UNAME='Linux 867347e73bfd 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
++++ local NVM_OS
++++ case "${NVM_UNAME}" in
++++ NVM_OS=linux
++++ nvm_echo linux
++++ command printf '%s\n' linux
+++ NVM_OS=linux
+++ local NVM_NPM_CONFIG_x_PREFIX_ENV
++++ command awk 'BEGIN { for (name in ENVIRON) if (toupper(name) == "NPM_CONFIG_PREFIX") { print name; break } }'
+++ NVM_NPM_CONFIG_x_PREFIX_ENV=
+++ '[' -n '' ']'
+++ local NVM_NPM_BUILTIN_NPMRC
+++ NVM_NPM_BUILTIN_NPMRC=/usr/local/nvm/versions/node/v16.20.2/lib/node_modules/npm/npmrc
+++ nvm_npmrc_bad_news_bears /usr/local/nvm/versions/node/v16.20.2/lib/node_modules/npm/npmrc
+++ local NVM_NPMRC
+++ NVM_NPMRC=/usr/local/nvm/versions/node/v16.20.2/lib/node_modules/npm/npmrc
+++ '[' -n /usr/local/nvm/versions/node/v16.20.2/lib/node_modules/npm/npmrc ']'
+++ '[' -f /usr/local/nvm/versions/node/v16.20.2/lib/node_modules/npm/npmrc ']'
+++ return 1
+++ local NVM_NPM_GLOBAL_NPMRC
+++ NVM_NPM_GLOBAL_NPMRC=/usr/local/nvm/versions/node/v16.20.2/etc/npmrc
+++ nvm_npmrc_bad_news_bears /usr/local/nvm/versions/node/v16.20.2/etc/npmrc
+++ local NVM_NPMRC
+++ NVM_NPMRC=/usr/local/nvm/versions/node/v16.20.2/etc/npmrc
+++ '[' -n /usr/local/nvm/versions/node/v16.20.2/etc/npmrc ']'
+++ '[' -f /usr/local/nvm/versions/node/v16.20.2/etc/npmrc ']'
+++ return 1
+++ local NVM_NPM_USER_NPMRC
+++ NVM_NPM_USER_NPMRC=/root/.npmrc
+++ nvm_npmrc_bad_news_bears /root/.npmrc
+++ local NVM_NPMRC
+++ NVM_NPMRC=/root/.npmrc
+++ '[' -n /root/.npmrc ']'
+++ '[' -f /root/.npmrc ']'
+++ return 1
+++ local NVM_NPM_PROJECT_NPMRC
++++ nvm_find_project_dir
++++ local path_
++++ path_=/testbed
++++ '[' /testbed '!=' '' ']'
++++ '[' /testbed '!=' . ']'
++++ '[' '!' -f /testbed/package.json ']'
++++ nvm_echo /testbed
++++ command printf '%s\n' /testbed
+++ NVM_NPM_PROJECT_NPMRC=/testbed/.npmrc
+++ nvm_npmrc_bad_news_bears /testbed/.npmrc
+++ local NVM_NPMRC
+++ NVM_NPMRC=/testbed/.npmrc
+++ '[' -n /testbed/.npmrc ']'
+++ '[' -f /testbed/.npmrc ']'
+++ return 1
+++ '[' -n '' ']'
++ nvm use 18.8.0
++ '[' 2 -lt 1 ']'
++ local DEFAULT_IFS
+++ nvm_echo t
+++ command printf '%s\n' t
+++ command tr t '\t'
++ DEFAULT_IFS=' 	
+'
++ '[' huxB '!=' huxB ']'
++ '[' huxB '!=' huxB ']'
++ '[' -n /bin/bash ']'
++ '[' huxB '!=' huxB ']'
++ '[' ' 	
+' '!=' ' 	
+' ']'
++ local i
++ for i in "$@"
++ case $i in
++ for i in "$@"
++ case $i in
++ local COMMAND
++ COMMAND=use
++ shift
++ local VERSION
++ local ADDITIONAL_PARAMETERS
++ case $COMMAND in
++ local PROVIDED_VERSION
++ local NVM_SILENT
++ local NVM_SILENT_ARG
++ local NVM_DELETE_PREFIX
++ NVM_DELETE_PREFIX=0
++ local NVM_LTS
++ local IS_VERSION_FROM_NVMRC
++ IS_VERSION_FROM_NVMRC=0
++ '[' 1 -ne 0 ']'
++ case "$1" in
++ '[' -n 18.8.0 ']'
++ PROVIDED_VERSION=18.8.0
++ shift
++ '[' 0 -ne 0 ']'
++ '[' -n '' ']'
++ '[' -z 18.8.0 ']'
+++ nvm_match_version 18.8.0
+++ local NVM_IOJS_PREFIX
++++ nvm_iojs_prefix
++++ nvm_echo iojs
++++ command printf '%s\n' iojs
+++ NVM_IOJS_PREFIX=iojs
+++ local PROVIDED_VERSION
+++ PROVIDED_VERSION=18.8.0
+++ case "_${PROVIDED_VERSION}" in
+++ nvm_version 18.8.0
+++ local PATTERN
+++ PATTERN=18.8.0
+++ local VERSION
+++ '[' -z 18.8.0 ']'
+++ '[' 18.8.0 = current ']'
+++ local NVM_NODE_PREFIX
++++ nvm_node_prefix
++++ nvm_echo node
++++ command printf '%s\n' node
+++ NVM_NODE_PREFIX=node
+++ case "_${PATTERN}" in
++++ nvm_ls 18.8.0
++++ command tail -1
++++ local PATTERN
++++ PATTERN=18.8.0
++++ local VERSIONS
++++ VERSIONS=
++++ '[' 18.8.0 = current ']'
++++ local NVM_IOJS_PREFIX
+++++ nvm_iojs_prefix
+++++ nvm_echo iojs
+++++ command printf '%s\n' iojs
++++ NVM_IOJS_PREFIX=iojs
++++ local NVM_NODE_PREFIX
+++++ nvm_node_prefix
+++++ nvm_echo node
+++++ command printf '%s\n' node
++++ NVM_NODE_PREFIX=node
++++ local NVM_VERSION_DIR_IOJS
+++++ nvm_version_dir iojs
+++++ local NVM_WHICH_DIR
+++++ NVM_WHICH_DIR=iojs
+++++ '[' -z iojs ']'
+++++ '[' iojs = new ']'
+++++ '[' _iojs = _iojs ']'
+++++ nvm_echo /usr/local/nvm/versions/io.js
+++++ command printf '%s\n' /usr/local/nvm/versions/io.js
++++ NVM_VERSION_DIR_IOJS=/usr/local/nvm/versions/io.js
++++ local NVM_VERSION_DIR_NEW
+++++ nvm_version_dir new
+++++ local NVM_WHICH_DIR
+++++ NVM_WHICH_DIR=new
+++++ '[' -z new ']'
+++++ '[' new = new ']'
+++++ nvm_echo /usr/local/nvm/versions/node
+++++ command printf '%s\n' /usr/local/nvm/versions/node
++++ NVM_VERSION_DIR_NEW=/usr/local/nvm/versions/node
++++ local NVM_VERSION_DIR_OLD
+++++ nvm_version_dir old
+++++ local NVM_WHICH_DIR
+++++ NVM_WHICH_DIR=old
+++++ '[' -z old ']'
+++++ '[' old = new ']'
+++++ '[' _old = _iojs ']'
+++++ '[' _old = _old ']'
+++++ nvm_echo /usr/local/nvm
+++++ command printf '%s\n' /usr/local/nvm
++++ NVM_VERSION_DIR_OLD=/usr/local/nvm
++++ case "${PATTERN}" in
++++ nvm_resolve_local_alias 18.8.0
++++ '[' -z 18.8.0 ']'
++++ local VERSION
++++ local EXIT_CODE
+++++ nvm_resolve_alias 18.8.0
+++++ '[' -z 18.8.0 ']'
+++++ local PATTERN
+++++ PATTERN=18.8.0
+++++ local ALIAS
+++++ ALIAS=18.8.0
+++++ local ALIAS_TEMP
+++++ local SEEN_ALIASES
+++++ SEEN_ALIASES=18.8.0
+++++ local NVM_ALIAS_INDEX
+++++ NVM_ALIAS_INDEX=1
+++++ true
++++++ nvm_alias 18.8.0
++++++ command head -n 1
++++++ command tail -n 1
++++++ nvm_echo
++++++ command printf '%s\n' ''
+++++ ALIAS_TEMP=
+++++ '[' -z '' ']'
+++++ break
+++++ '[' -n 18.8.0 ']'
+++++ '[' _18.8.0 '!=' _18.8.0 ']'
+++++ nvm_validate_implicit_alias 18.8.0
+++++ return 2
++++ VERSION=
++++ EXIT_CODE=2
++++ '[' -z '' ']'
++++ return 2
+++++ nvm_ensure_version_prefix 18.8.0
+++++ local NVM_VERSION
++++++ nvm_strip_iojs_prefix 18.8.0
++++++ local NVM_IOJS_PREFIX
++++++ command sed -e 's/^\([0-9]\)/v\1/g'
+++++++ nvm_iojs_prefix
+++++++ nvm_echo iojs
+++++++ command printf '%s\n' iojs
++++++ NVM_IOJS_PREFIX=iojs
++++++ '[' 18.8.0 = iojs ']'
++++++ nvm_echo 18.8.0
++++++ command printf '%s\n' 18.8.0
+++++ NVM_VERSION=v18.8.0
+++++ nvm_is_iojs_version 18.8.0
+++++ case "${1-}" in
+++++ return 1
+++++ nvm_echo v18.8.0
+++++ command printf '%s\n' v18.8.0
++++ PATTERN=v18.8.0
++++ '[' v18.8.0 = N/A ']'
++++ local NVM_PATTERN_STARTS_WITH_V
++++ case $PATTERN in
++++ NVM_PATTERN_STARTS_WITH_V=true
++++ '[' true = true ']'
+++++ nvm_num_version_groups v18.8.0
+++++ local VERSION
+++++ VERSION=v18.8.0
+++++ VERSION=18.8.0
+++++ VERSION=18.8.0
+++++ '[' -z 18.8.0 ']'
+++++ local NVM_NUM_DOTS
++++++ nvm_echo 18.8.0
++++++ command printf '%s\n' 18.8.0
++++++ command sed -e 's/[^\.]//g'
+++++ NVM_NUM_DOTS=..
+++++ local NVM_NUM_GROUPS
+++++ NVM_NUM_GROUPS=...
+++++ nvm_echo 3
+++++ command printf '%s\n' 3
++++ '[' _3 = _3 ']'
++++ nvm_is_version_installed v18.8.0
++++ '[' -z v18.8.0 ']'
++++ local NVM_NODE_BINARY
++++ NVM_NODE_BINARY=node
+++++ nvm_get_os
+++++ local NVM_UNAME
++++++ command uname -a
+++++ NVM_UNAME='Linux 867347e73bfd 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
+++++ local NVM_OS
+++++ case "${NVM_UNAME}" in
+++++ NVM_OS=linux
+++++ nvm_echo linux
+++++ command printf '%s\n' linux
++++ '[' _linux = _win ']'
+++++ nvm_version_path v18.8.0
++++ '[' -x /usr/local/nvm/versions/node/v18.8.0/bin/node ']'
++++ return 0
++++ VERSIONS=v18.8.0
++++ '[' '' = true ']'
++++ '[' -z v18.8.0 ']'
++++ nvm_echo v18.8.0
++++ command printf '%s\n' v18.8.0
+++ VERSION=v18.8.0
+++ '[' -z v18.8.0 ']'
+++ '[' _v18.8.0 = _N/A ']'
+++ nvm_echo v18.8.0
+++ command printf '%s\n' v18.8.0
++ VERSION=v18.8.0
++ '[' -z v18.8.0 ']'
++ '[' _v18.8.0 = _system ']'
++ '[' _v18.8.0 = $'_\342\210\236' ']'
++ '[' v18.8.0 = N/A ']'
++ nvm_ensure_version_installed v18.8.0 0
++ local PROVIDED_VERSION
++ PROVIDED_VERSION=v18.8.0
++ local IS_VERSION_FROM_NVMRC
++ IS_VERSION_FROM_NVMRC=0
++ '[' v18.8.0 = system ']'
++ local LOCAL_VERSION
++ local EXIT_CODE
+++ nvm_version v18.8.0
+++ local PATTERN
+++ PATTERN=v18.8.0
+++ local VERSION
+++ '[' -z v18.8.0 ']'
+++ '[' v18.8.0 = current ']'
+++ local NVM_NODE_PREFIX
++++ nvm_node_prefix
++++ nvm_echo node
++++ command printf '%s\n' node
+++ NVM_NODE_PREFIX=node
+++ case "_${PATTERN}" in
++++ nvm_ls v18.8.0
++++ command tail -1
++++ local PATTERN
++++ PATTERN=v18.8.0
++++ local VERSIONS
++++ VERSIONS=
++++ '[' v18.8.0 = current ']'
++++ local NVM_IOJS_PREFIX
+++++ nvm_iojs_prefix
+++++ nvm_echo iojs
+++++ command printf '%s\n' iojs
++++ NVM_IOJS_PREFIX=iojs
++++ local NVM_NODE_PREFIX
+++++ nvm_node_prefix
+++++ nvm_echo node
+++++ command printf '%s\n' node
++++ NVM_NODE_PREFIX=node
++++ local NVM_VERSION_DIR_IOJS
+++++ nvm_version_dir iojs
+++++ local NVM_WHICH_DIR
+++++ NVM_WHICH_DIR=iojs
+++++ '[' -z iojs ']'
+++++ '[' iojs = new ']'
+++++ '[' _iojs = _iojs ']'
+++++ nvm_echo /usr/local/nvm/versions/io.js
+++++ command printf '%s\n' /usr/local/nvm/versions/io.js
++++ NVM_VERSION_DIR_IOJS=/usr/local/nvm/versions/io.js
++++ local NVM_VERSION_DIR_NEW
+++++ nvm_version_dir new
+++++ local NVM_WHICH_DIR
+++++ NVM_WHICH_DIR=new
+++++ '[' -z new ']'
+++++ '[' new = new ']'
+++++ nvm_echo /usr/local/nvm/versions/node
+++++ command printf '%s\n' /usr/local/nvm/versions/node
++++ NVM_VERSION_DIR_NEW=/usr/local/nvm/versions/node
++++ local NVM_VERSION_DIR_OLD
+++++ nvm_version_dir old
+++++ local NVM_WHICH_DIR
+++++ NVM_WHICH_DIR=old
+++++ '[' -z old ']'
+++++ '[' old = new ']'
+++++ '[' _old = _iojs ']'
+++++ '[' _old = _old ']'
+++++ nvm_echo /usr/local/nvm
+++++ command printf '%s\n' /usr/local/nvm
++++ NVM_VERSION_DIR_OLD=/usr/local/nvm
++++ case "${PATTERN}" in
++++ nvm_resolve_local_alias v18.8.0
++++ '[' -z v18.8.0 ']'
++++ local VERSION
++++ local EXIT_CODE
+++++ nvm_resolve_alias v18.8.0
+++++ '[' -z v18.8.0 ']'
+++++ local PATTERN
+++++ PATTERN=v18.8.0
+++++ local ALIAS
+++++ ALIAS=v18.8.0
+++++ local ALIAS_TEMP
+++++ local SEEN_ALIASES
+++++ SEEN_ALIASES=v18.8.0
+++++ local NVM_ALIAS_INDEX
+++++ NVM_ALIAS_INDEX=1
+++++ true
++++++ nvm_alias v18.8.0
++++++ command head -n 1
++++++ command tail -n 1
++++++ nvm_echo
++++++ command printf '%s\n' ''
+++++ ALIAS_TEMP=
+++++ '[' -z '' ']'
+++++ break
+++++ '[' -n v18.8.0 ']'
+++++ '[' _v18.8.0 '!=' _v18.8.0 ']'
+++++ nvm_validate_implicit_alias v18.8.0
+++++ return 2
++++ VERSION=
++++ EXIT_CODE=2
++++ '[' -z '' ']'
++++ return 2
+++++ nvm_ensure_version_prefix v18.8.0
+++++ local NVM_VERSION
++++++ nvm_strip_iojs_prefix v18.8.0
++++++ local NVM_IOJS_PREFIX
++++++ command sed -e 's/^\([0-9]\)/v\1/g'
+++++++ nvm_iojs_prefix
+++++++ nvm_echo iojs
+++++++ command printf '%s\n' iojs
++++++ NVM_IOJS_PREFIX=iojs
++++++ '[' v18.8.0 = iojs ']'
++++++ nvm_echo v18.8.0
++++++ command printf '%s\n' v18.8.0
+++++ NVM_VERSION=v18.8.0
+++++ nvm_is_iojs_version v18.8.0
+++++ case "${1-}" in
+++++ return 1
+++++ nvm_echo v18.8.0
+++++ command printf '%s\n' v18.8.0
++++ PATTERN=v18.8.0
++++ '[' v18.8.0 = N/A ']'
++++ local NVM_PATTERN_STARTS_WITH_V
++++ case $PATTERN in
++++ NVM_PATTERN_STARTS_WITH_V=true
++++ '[' true = true ']'
+++++ nvm_num_version_groups v18.8.0
+++++ local VERSION
+++++ VERSION=v18.8.0
+++++ VERSION=18.8.0
+++++ VERSION=18.8.0
+++++ '[' -z 18.8.0 ']'
+++++ local NVM_NUM_DOTS
++++++ nvm_echo 18.8.0
++++++ command printf '%s\n' 18.8.0
++++++ command sed -e 's/[^\.]//g'
+++++ NVM_NUM_DOTS=..
+++++ local NVM_NUM_GROUPS
+++++ NVM_NUM_GROUPS=...
+++++ nvm_echo 3
+++++ command printf '%s\n' 3
++++ '[' _3 = _3 ']'
++++ nvm_is_version_installed v18.8.0
++++ '[' -z v18.8.0 ']'
++++ local NVM_NODE_BINARY
++++ NVM_NODE_BINARY=node
+++++ nvm_get_os
+++++ local NVM_UNAME
++++++ command uname -a
+++++ NVM_UNAME='Linux 867347e73bfd 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
+++++ local NVM_OS
+++++ case "${NVM_UNAME}" in
+++++ NVM_OS=linux
+++++ nvm_echo linux
+++++ command printf '%s\n' linux
++++ '[' _linux = _win ']'
+++++ nvm_version_path v18.8.0
++++ '[' -x /usr/local/nvm/versions/node/v18.8.0/bin/node ']'
++++ return 0
++++ VERSIONS=v18.8.0
++++ '[' '' = true ']'
++++ '[' -z v18.8.0 ']'
++++ nvm_echo v18.8.0
++++ command printf '%s\n' v18.8.0
+++ VERSION=v18.8.0
+++ '[' -z v18.8.0 ']'
+++ '[' _v18.8.0 = _N/A ']'
+++ nvm_echo v18.8.0
+++ command printf '%s\n' v18.8.0
++ LOCAL_VERSION=v18.8.0
++ EXIT_CODE=0
++ local NVM_VERSION_DIR
++ '[' 0 '!=' 0 ']'
++ nvm_is_version_installed v18.8.0
++ '[' -z v18.8.0 ']'
++ local NVM_NODE_BINARY
++ NVM_NODE_BINARY=node
+++ nvm_get_os
+++ local NVM_UNAME
++++ command uname -a
+++ NVM_UNAME='Linux 867347e73bfd 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
+++ local NVM_OS
+++ case "${NVM_UNAME}" in
+++ NVM_OS=linux
+++ nvm_echo linux
+++ command printf '%s\n' linux
++ '[' _linux = _win ']'
+++ nvm_version_path v18.8.0
++ '[' -x /usr/local/nvm/versions/node/v18.8.0/bin/node ']'
++ return 0
++ local NVM_VERSION_DIR
+++ nvm_version_path v18.8.0
+++ local VERSION
+++ VERSION=v18.8.0
+++ '[' -z v18.8.0 ']'
+++ nvm_is_iojs_version v18.8.0
+++ case "${1-}" in
+++ return 1
+++ nvm_version_greater 0.12.0 v18.8.0
+++ command awk 'BEGIN {
+    if (ARGV[1] == "" || ARGV[2] == "") exit(1)
+    split(ARGV[1], a, /\./);
+    split(ARGV[2], b, /\./);
+    for (i=1; i<=3; i++) {
+      if (a[i] && a[i] !~ /^[0-9]+$/) exit(2);
+      if (b[i] && b[i] !~ /^[0-9]+$/) { exit(0); }
+      if (a[i] < b[i]) exit(3);
+      else if (a[i] > b[i]) exit(0);
+    }
+    exit(4)
+  }' 0.12.0 18.8.0
++++ nvm_version_dir new
++++ local NVM_WHICH_DIR
++++ NVM_WHICH_DIR=new
++++ '[' -z new ']'
++++ '[' new = new ']'
++++ nvm_echo /usr/local/nvm/versions/node
++++ command printf '%s\n' /usr/local/nvm/versions/node
+++ nvm_echo /usr/local/nvm/versions/node/v18.8.0
+++ command printf '%s\n' /usr/local/nvm/versions/node/v18.8.0
++ NVM_VERSION_DIR=/usr/local/nvm/versions/node/v18.8.0
+++ nvm_change_path /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin /bin /usr/local/nvm/versions/node/v18.8.0
+++ '[' -z /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin ']'
+++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ nvm_grep -q '/usr/local/nvm/[^/]*/bin'
+++ GREP_OPTIONS=
+++ command grep -q '/usr/local/nvm/[^/]*/bin'
+++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ nvm_grep -q '/usr/local/nvm/versions/[^/]*/[^/]*/bin'
+++ GREP_OPTIONS=
+++ command grep -q '/usr/local/nvm/versions/[^/]*/[^/]*/bin'
+++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ nvm_grep -Eq '(^|:)(/usr(/local)?)?/bin:.*/usr/local/nvm/[^/]*/bin'
+++ GREP_OPTIONS=
+++ command grep -Eq '(^|:)(/usr(/local)?)?/bin:.*/usr/local/nvm/[^/]*/bin'
+++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ nvm_grep -Eq '(^|:)(/usr(/local)?)?/bin:.*/usr/local/nvm/versions/[^/]*/[^/]*/bin'
+++ GREP_OPTIONS=
+++ command grep -Eq '(^|:)(/usr(/local)?)?/bin:.*/usr/local/nvm/versions/[^/]*/[^/]*/bin'
+++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ command sed -e 's#/usr/local/nvm/[^/]*/bin[^:]*#/usr/local/nvm/versions/node/v18.8.0/bin#' -e 's#/usr/local/nvm/versions/[^/]*/[^/]*/bin[^:]*#/usr/local/nvm/versions/node/v18.8.0/bin#'
++ PATH=/usr/local/nvm/versions/node/v18.8.0/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ nvm_has manpath
++ type manpath
++ export PATH
++ hash -r
++ export NVM_BIN=/usr/local/nvm/versions/node/v18.8.0/bin
++ NVM_BIN=/usr/local/nvm/versions/node/v18.8.0/bin
++ export NVM_INC=/usr/local/nvm/versions/node/v18.8.0/include/node
++ NVM_INC=/usr/local/nvm/versions/node/v18.8.0/include/node
++ '[' '' = true ']'
++ local NVM_USE_OUTPUT
++ NVM_USE_OUTPUT=
++ '[' 0 -ne 1 ']'
++ nvm_is_iojs_version v18.8.0
++ case "${1-}" in
++ return 1
+++ nvm_print_npm_version
+++ nvm_has npm
+++ type npm
+++ local NPM_VERSION
++++ npm --version
+++ NPM_VERSION=8.18.0
+++ '[' -n 8.18.0 ']'
+++ command printf ' (npm v8.18.0)'
++ NVM_USE_OUTPUT='Now using node v18.8.0 (npm v8.18.0)'
++ '[' _v18.8.0 '!=' _system ']'
++ local NVM_USE_CMD
++ NVM_USE_CMD='nvm use --delete-prefix'
++ '[' -n 18.8.0 ']'
++ NVM_USE_CMD='nvm use --delete-prefix v18.8.0'
++ '[' 0 -eq 1 ']'
++ nvm_die_on_prefix 0 'nvm use --delete-prefix v18.8.0' /usr/local/nvm/versions/node/v18.8.0
++ local NVM_DELETE_PREFIX
++ NVM_DELETE_PREFIX=0
++ case "${NVM_DELETE_PREFIX}" in
++ local NVM_COMMAND
++ NVM_COMMAND='nvm use --delete-prefix v18.8.0'
++ local NVM_VERSION_DIR
++ NVM_VERSION_DIR=/usr/local/nvm/versions/node/v18.8.0
++ '[' -z 'nvm use --delete-prefix v18.8.0' ']'
++ '[' -z /usr/local/nvm/versions/node/v18.8.0 ']'
++ '[' -n '' ']'
++ local NVM_OS
+++ nvm_get_os
+++ local NVM_UNAME
++++ command uname -a
+++ NVM_UNAME='Linux 867347e73bfd 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
+++ local NVM_OS
+++ case "${NVM_UNAME}" in
+++ NVM_OS=linux
+++ nvm_echo linux
+++ command printf '%s\n' linux
++ NVM_OS=linux
++ local NVM_NPM_CONFIG_x_PREFIX_ENV
+++ command awk 'BEGIN { for (name in ENVIRON) if (toupper(name) == "NPM_CONFIG_PREFIX") { print name; break } }'
++ NVM_NPM_CONFIG_x_PREFIX_ENV=
++ '[' -n '' ']'
++ local NVM_NPM_BUILTIN_NPMRC
++ NVM_NPM_BUILTIN_NPMRC=/usr/local/nvm/versions/node/v18.8.0/lib/node_modules/npm/npmrc
++ nvm_npmrc_bad_news_bears /usr/local/nvm/versions/node/v18.8.0/lib/node_modules/npm/npmrc
++ local NVM_NPMRC
++ NVM_NPMRC=/usr/local/nvm/versions/node/v18.8.0/lib/node_modules/npm/npmrc
++ '[' -n /usr/local/nvm/versions/node/v18.8.0/lib/node_modules/npm/npmrc ']'
++ '[' -f /usr/local/nvm/versions/node/v18.8.0/lib/node_modules/npm/npmrc ']'
++ return 1
++ local NVM_NPM_GLOBAL_NPMRC
++ NVM_NPM_GLOBAL_NPMRC=/usr/local/nvm/versions/node/v18.8.0/etc/npmrc
++ nvm_npmrc_bad_news_bears /usr/local/nvm/versions/node/v18.8.0/etc/npmrc
++ local NVM_NPMRC
++ NVM_NPMRC=/usr/local/nvm/versions/node/v18.8.0/etc/npmrc
++ '[' -n /usr/local/nvm/versions/node/v18.8.0/etc/npmrc ']'
++ '[' -f /usr/local/nvm/versions/node/v18.8.0/etc/npmrc ']'
++ return 1
++ local NVM_NPM_USER_NPMRC
++ NVM_NPM_USER_NPMRC=/root/.npmrc
++ nvm_npmrc_bad_news_bears /root/.npmrc
++ local NVM_NPMRC
++ NVM_NPMRC=/root/.npmrc
++ '[' -n /root/.npmrc ']'
++ '[' -f /root/.npmrc ']'
++ return 1
++ local NVM_NPM_PROJECT_NPMRC
+++ nvm_find_project_dir
+++ local path_
+++ path_=/testbed
+++ '[' /testbed '!=' '' ']'
+++ '[' /testbed '!=' . ']'
+++ '[' '!' -f /testbed/package.json ']'
+++ nvm_echo /testbed
+++ command printf '%s\n' /testbed
++ NVM_NPM_PROJECT_NPMRC=/testbed/.npmrc
++ nvm_npmrc_bad_news_bears /testbed/.npmrc
++ local NVM_NPMRC
++ NVM_NPMRC=/testbed/.npmrc
++ '[' -n /testbed/.npmrc ']'
++ '[' -f /testbed/.npmrc ']'
++ return 1
++ '[' -n 'Now using node v18.8.0 (npm v8.18.0)' ']'
++ '[' 0 -ne 1 ']'
++ nvm_echo 'Now using node v18.8.0 (npm v8.18.0)'
++ command printf '%s\n' 'Now using node v18.8.0 (npm v8.18.0)'
++ npx cross-env NODE_ENV=test mocha packages/mui-material/src/ButtonBase/ButtonBase.test.js --reporter /testbed/custom-reporter.js --exit
+Browserslist: caniuse-lite is outdated. Please run:
+npx browserslist@latest --update-db
+
+Why you should do it regularly:
+https://github.com/browserslist/browserslist#browsers-data-updating
+including inaccessible elements by default
+npm notice 
+npm notice New major version of npm available! 8.18.0 -> 12.2.3
+npm notice Changelog: <https://github.com/npm/cli/releases/tag/v12.2.3>
+npm notice Run `npm install -g npm@12.2.3` to update!
+npm notice 
+Now using node v18.8.0 (npm v8.18.0)
+{
+  "stats": {
+    "suites": 24,
+    "tests": 71,
+    "passes": 67,
+    "pending": 4,
+    "failures": 0,
+    "start": "2026-12-02T05:33:51.622Z",
+    "end": "2026-12-02T05:33:52.350Z",
+    "duration": 728
+  },
+  "tests": [
+    {
+      "title": "applies the className to the root component",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "Material-UI component API",
+      "fullTitle": "<ButtonBase /> Material-UI component API applies the className to the root component",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 50
+    },
+    {
+      "title": "spreads props to the root component",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "Material-UI component API",
+      "fullTitle": "<ButtonBase /> Material-UI component API spreads props to the root component",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 9
+    },
+    {
+      "title": "applies the root class to the root component if it has this class",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "Material-UI component API",
+      "fullTitle": "<ButtonBase /> Material-UI component API applies the root class to the root component if it has this class",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 9
+    },
+    {
+      "title": "should render without errors in ReactTestRenderer",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "Material-UI component API",
+      "fullTitle": "<ButtonBase /> Material-UI component API should render without errors in ReactTestRenderer",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 11
+    },
+    {
+      "title": "can render another root component with the `component` prop",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "prop: component",
+      "fullTitle": "<ButtonBase /> Material-UI component API prop: component can render another root component with the `component` prop",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 4
+    },
+    {
+      "title": "attaches the ref",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "ref",
+      "fullTitle": "<ButtonBase /> Material-UI component API ref attaches the ref",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 4
+    },
+    {
+      "title": "respect theme's defaultProps",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "theme default components:",
+      "fullTitle": "<ButtonBase /> Material-UI component API theme default components: respect theme's defaultProps",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 6
+    },
+    {
+      "title": "respect theme's styleOverrides custom state",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "theme style overrides:",
+      "fullTitle": "<ButtonBase /> Material-UI component API theme style overrides: respect theme's styleOverrides custom state",
+      "functionName": "test",
+      "status": "pending",
+      "duration": 0
+    },
+    {
+      "title": "respect theme's styleOverrides slots",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "theme style overrides:",
+      "fullTitle": "<ButtonBase /> Material-UI component API theme style overrides: respect theme's styleOverrides slots",
+      "functionName": "test",
+      "status": "pending",
+      "duration": 0
+    },
+    {
+      "title": "overrideStyles does not replace each other in slots",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "theme style overrides:",
+      "fullTitle": "<ButtonBase /> Material-UI component API theme style overrides: overrideStyles does not replace each other in slots",
+      "functionName": "test",
+      "status": "pending",
+      "duration": 0
+    },
+    {
+      "title": "respect theme's variants",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "theme variants:",
+      "fullTitle": "<ButtonBase /> Material-UI component API theme variants: respect theme's variants",
+      "functionName": "test",
+      "status": "pending",
+      "duration": 0
+    },
+    {
+      "title": "should have default button type \"button\"",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "root node",
+      "fullTitle": "<ButtonBase /> root node should have default button type \"button\"",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 9
+    },
+    {
+      "title": "should change the button type",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "root node",
+      "fullTitle": "<ButtonBase /> root node should change the button type",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 5
+    },
+    {
+      "title": "should change the button component and add accessibility requirements",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "root node",
+      "fullTitle": "<ButtonBase /> root node should change the button component and add accessibility requirements",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 11
+    },
+    {
+      "title": "should not apply role=\"button\" if type=\"button\"",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "root node",
+      "fullTitle": "<ButtonBase /> root node should not apply role=\"button\" if type=\"button\"",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 5
+    },
+    {
+      "title": "should change the button type to span and set role=\"button\"",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "root node",
+      "fullTitle": "<ButtonBase /> root node should change the button type to span and set role=\"button\"",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 10
+    },
+    {
+      "title": "should automatically change the button to an anchor element when href is provided",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "root node",
+      "fullTitle": "<ButtonBase /> root node should automatically change the button to an anchor element when href is provided",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 11
+    },
+    {
+      "title": "should use custom LinkComponent when provided in the theme",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "root node",
+      "fullTitle": "<ButtonBase /> root node should use custom LinkComponent when provided in the theme",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 7
+    },
+    {
+      "title": "applies role=\"button\" when an anchor is used without href",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "root node",
+      "fullTitle": "<ButtonBase /> root node applies role=\"button\" when an anchor is used without href",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 6
+    },
+    {
+      "title": "should not add role=\"button\" if custom component and href are used",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "root node",
+      "fullTitle": "<ButtonBase /> root node should not add role=\"button\" if custom component and href are used",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 5
+    },
+    {
+      "title": "should not add role=\"button\" if custom component and to are used",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "root node",
+      "fullTitle": "<ButtonBase /> root node should not add role=\"button\" if custom component and to are used",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 7
+    },
+    {
+      "title": "should fire event callbacks",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "event callbacks",
+      "fullTitle": "<ButtonBase /> event callbacks should fire event callbacks",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 35
+    },
+    {
+      "title": "should not have a focus ripple by default",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "interactions",
+      "fullTitle": "<ButtonBase /> ripple interactions should not have a focus ripple by default",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 8
+    },
+    {
+      "title": "should start the ripple when the mouse is pressed",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "interactions",
+      "fullTitle": "<ButtonBase /> ripple interactions should start the ripple when the mouse is pressed",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 14
+    },
+    {
+      "title": "should stop the ripple when the mouse is released",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "interactions",
+      "fullTitle": "<ButtonBase /> ripple interactions should stop the ripple when the mouse is released",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 17
+    },
+    {
+      "title": "should start the ripple when the mouse is pressed 2",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "interactions",
+      "fullTitle": "<ButtonBase /> ripple interactions should start the ripple when the mouse is pressed 2",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 19
+    },
+    {
+      "title": "should stop the ripple when the button blurs",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "interactions",
+      "fullTitle": "<ButtonBase /> ripple interactions should stop the ripple when the button blurs",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 14
+    },
+    {
+      "title": "should restart the ripple when the mouse is pressed again",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "interactions",
+      "fullTitle": "<ButtonBase /> ripple interactions should restart the ripple when the mouse is pressed again",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 15
+    },
+    {
+      "title": "should stop the ripple when the mouse leaves",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "interactions",
+      "fullTitle": "<ButtonBase /> ripple interactions should stop the ripple when the mouse leaves",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 11
+    },
+    {
+      "title": "should stop the ripple when dragging has finished",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "interactions",
+      "fullTitle": "<ButtonBase /> ripple interactions should stop the ripple when dragging has finished",
+      "functionName": "test",
+      "status": "passed",
+      "duration": 9
+    },
+    {
+      "title": "should stop the ripple when the context menu opens",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "interactions",
+      "fullTitle": "<ButtonBase /> ripple interactions should stop the ripple when the context menu opens",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 11
+    },
+    {
+      "title": "should not crash when changes enableRipple from false to true",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "interactions",
+      "fullTitle": "<ButtonBase /> ripple interactions should not crash when changes enableRipple from false to true",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 10
+    },
+    {
+      "title": "should stop the ripple on blur if disableTouchRipple is set",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "interactions",
+      "fullTitle": "<ButtonBase /> ripple interactions should stop the ripple on blur if disableTouchRipple is set",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 10
+    },
+    {
+      "title": "centers the TouchRipple",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "prop: centerRipple",
+      "fullTitle": "<ButtonBase /> prop: centerRipple centers the TouchRipple",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 26
+    },
+    {
+      "title": "is disabled by default",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "prop: centerRipple",
+      "fullTitle": "<ButtonBase /> prop: centerRipple is disabled by default",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 14
+    },
+    {
+      "title": "should pulsate the ripple when focusVisible",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "focusRipple",
+      "fullTitle": "<ButtonBase /> focusRipple should pulsate the ripple when focusVisible",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 9
+    },
+    {
+      "title": "should not stop the ripple when the mouse leaves",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "focusRipple",
+      "fullTitle": "<ButtonBase /> focusRipple should not stop the ripple when the mouse leaves",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 11
+    },
+    {
+      "title": "should stop pulsate and start a ripple when the space button is pressed",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "focusRipple",
+      "fullTitle": "<ButtonBase /> focusRipple should stop pulsate and start a ripple when the space button is pressed",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 13
+    },
+    {
+      "title": "should stop and re-pulsate when space bar is released",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "focusRipple",
+      "fullTitle": "<ButtonBase /> focusRipple should stop and re-pulsate when space bar is released",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 14
+    },
+    {
+      "title": "should stop on blur and set focusVisible to false",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "focusRipple",
+      "fullTitle": "<ButtonBase /> focusRipple should stop on blur and set focusVisible to false",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 12
+    },
+    {
+      "title": "should have a negative tabIndex",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "prop: disabled",
+      "fullTitle": "<ButtonBase /> prop: disabled should have a negative tabIndex",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 3
+    },
+    {
+      "title": "should forward it to native buttons",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "prop: disabled",
+      "fullTitle": "<ButtonBase /> prop: disabled should forward it to native buttons",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 2
+    },
+    {
+      "title": "should reset the focused state",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "prop: disabled",
+      "fullTitle": "<ButtonBase /> prop: disabled should reset the focused state",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 7
+    },
+    {
+      "title": "should not use aria-disabled with button host",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "prop: disabled",
+      "fullTitle": "<ButtonBase /> prop: disabled should not use aria-disabled with button host",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 3
+    },
+    {
+      "title": "should use aria-disabled for other components",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "prop: disabled",
+      "fullTitle": "<ButtonBase /> prop: disabled should use aria-disabled for other components",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 6
+    },
+    {
+      "title": "should allow to use a link component",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "prop: component",
+      "fullTitle": "<ButtonBase /> prop: component should allow to use a link component",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 4
+    },
+    {
+      "title": "when disabled should be called onFocus",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "event: focus",
+      "fullTitle": "<ButtonBase /> event: focus when disabled should be called onFocus",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 5
+    },
+    {
+      "title": "has a focus-visible polyfill",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "event: focus",
+      "fullTitle": "<ButtonBase /> event: focus has a focus-visible polyfill",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 10
+    },
+    {
+      "title": "removes focus-visible if focus is re-targetted",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "event: focus",
+      "fullTitle": "<ButtonBase /> event: focus removes focus-visible if focus is re-targetted",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 12
+    },
+    {
+      "title": "onFocusVisibleHandler() should propagate call to onFocusVisible prop",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "event: focus",
+      "fullTitle": "<ButtonBase /> event: focus onFocusVisibleHandler() should propagate call to onFocusVisible prop",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 8
+    },
+    {
+      "title": "can be autoFocused",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "event: focus",
+      "fullTitle": "<ButtonBase /> event: focus can be autoFocused",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 6
+    },
+    {
+      "title": "ripples on repeated keydowns",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "event: keydown",
+      "fullTitle": "<ButtonBase /> event: keydown ripples on repeated keydowns",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 12
+    },
+    {
+      "title": "call it when keydown events are dispatched",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "prop: onKeyDown",
+      "fullTitle": "<ButtonBase /> event: keydown prop: onKeyDown call it when keydown events are dispatched",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 7
+    },
+    {
+      "title": "creates no ripples on click",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "prop: disableTouchRipple",
+      "fullTitle": "<ButtonBase /> event: keydown prop: disableTouchRipple creates no ripples on click",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 4
+    },
+    {
+      "title": "removes the TouchRipple",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "prop: disableRipple",
+      "fullTitle": "<ButtonBase /> event: keydown prop: disableRipple removes the TouchRipple",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 4
+    },
+    {
+      "title": "does not call onClick when a spacebar is pressed on the element but prevents the default",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "keyboard accessibility for non interactive elements",
+      "fullTitle": "<ButtonBase /> event: keydown keyboard accessibility for non interactive elements does not call onClick when a spacebar is pressed on the element but prevents the default",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 7
+    },
+    {
+      "title": "does call onClick when a spacebar is released on the element",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "keyboard accessibility for non interactive elements",
+      "fullTitle": "<ButtonBase /> event: keydown keyboard accessibility for non interactive elements does call onClick when a spacebar is released on the element",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 6
+    },
+    {
+      "title": "does not call onClick when a spacebar is released and the default is prevented",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "keyboard accessibility for non interactive elements",
+      "fullTitle": "<ButtonBase /> event: keydown keyboard accessibility for non interactive elements does not call onClick when a spacebar is released and the default is prevented",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 7
+    },
+    {
+      "title": "calls onClick when Enter is pressed on the element",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "keyboard accessibility for non interactive elements",
+      "fullTitle": "<ButtonBase /> event: keydown keyboard accessibility for non interactive elements calls onClick when Enter is pressed on the element",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 8
+    },
+    {
+      "title": "does not call onClick if Enter was pressed on a child",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "keyboard accessibility for non interactive elements",
+      "fullTitle": "<ButtonBase /> event: keydown keyboard accessibility for non interactive elements does not call onClick if Enter was pressed on a child",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 7
+    },
+    {
+      "title": "does not call onClick if Space was released on a child",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "keyboard accessibility for non interactive elements",
+      "fullTitle": "<ButtonBase /> event: keydown keyboard accessibility for non interactive elements does not call onClick if Space was released on a child",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 6
+    },
+    {
+      "title": "prevents default with an anchor and empty href",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "keyboard accessibility for non interactive elements",
+      "fullTitle": "<ButtonBase /> event: keydown keyboard accessibility for non interactive elements prevents default with an anchor and empty href",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 6
+    },
+    {
+      "title": "should ignore anchors with href",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "keyboard accessibility for non interactive elements",
+      "fullTitle": "<ButtonBase /> event: keydown keyboard accessibility for non interactive elements should ignore anchors with href",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 6
+    },
+    {
+      "title": "should be able to focus visible the button",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "prop: action",
+      "fullTitle": "<ButtonBase /> prop: action should be able to focus visible the button",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 6
+    },
+    {
+      "title": "warns on invalid `component` prop: ref forward",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "warnings",
+      "fullTitle": "<ButtonBase /> warnings warns on invalid `component` prop: ref forward",
+      "functionName": "test",
+      "status": "passed",
+      "duration": 1
+    },
+    {
+      "title": "warns on invalid `component` prop: prop forward",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "warnings",
+      "fullTitle": "<ButtonBase /> warnings warns on invalid `component` prop: prop forward",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 4
+    },
+    {
+      "title": "is `button` by default",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "prop: type",
+      "fullTitle": "<ButtonBase /> prop: type is `button` by default",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 7
+    },
+    {
+      "title": "can be changed to other button types",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "prop: type",
+      "fullTitle": "<ButtonBase /> prop: type can be changed to other button types",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 3
+    },
+    {
+      "title": "allows non-standard values",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "prop: type",
+      "fullTitle": "<ButtonBase /> prop: type allows non-standard values",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 4
+    },
+    {
+      "title": "is forwarded to anchor components",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "prop: type",
+      "fullTitle": "<ButtonBase /> prop: type is forwarded to anchor components",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 5
+    },
+    {
+      "title": "is forwarded to custom components",
+      "file": "packages/mui-material/src/ButtonBase/ButtonBase.test.js",
+      "suite": "prop: type",
+      "fullTitle": "<ButtonBase /> prop: type is forwarded to custom components",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 4
+    }
+  ],
+  "failures": []
+}
+
+Container exited with status code: 0
+Container exited with status code: 0

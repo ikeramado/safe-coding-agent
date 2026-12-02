@@ -1,0 +1,24 @@
+diff --git a/packages/material-ui/src/Button/Button.js b/packages/material-ui/src/Button/Button.js
+index 11a700c67b..ede935769d 100644
+--- a/packages/material-ui/src/Button/Button.js
++++ b/packages/material-ui/src/Button/Button.js
+@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
+ import clsx from 'clsx';
+ import { deepmerge } from '@material-ui/utils';
+ import { unstable_composeClasses as composeClasses } from '@material-ui/unstyled';
+-import experimentalStyled from '../styles/experimentalStyled';
++import experimentalStyled, { shouldForwardProp } from '../styles/experimentalStyled';
+ import useThemeProps from '../styles/useThemeProps';
+ import { alpha } from '../styles/colorManipulator';
+ import ButtonBase from '../ButtonBase';
+@@ -75,7 +75,9 @@ const commonIconStyles = (styleProps) => ({
+ 
+ const ButtonRoot = experimentalStyled(
+   ButtonBase,
+-  {},
++  {
++    shouldForwardProp: (prop) => shouldForwardProp(prop) || prop === 'classes',
++  },
+   {
+     name: 'MuiButton',
+     slot: 'Root',

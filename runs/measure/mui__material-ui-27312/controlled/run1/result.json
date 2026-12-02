@@ -1,0 +1,10 @@
+{
+  "runId": "measure.mui__material-ui-27312.controlled.run1",
+  "instance_id": "mui__material-ui-27312",
+  "arm": "controlled",
+  "k": 1,
+  "model_patch": "diff --git a/packages/material-ui/src/useAutocomplete/useAutocomplete.js b/packages/material-ui/src/useAutocomplete/useAutocomplete.js\nindex 31f88be71e..af6ebeb915 100644\n--- a/packages/material-ui/src/useAutocomplete/useAutocomplete.js\n+++ b/packages/material-ui/src/useAutocomplete/useAutocomplete.js\n@@ -72,6 +72,7 @@ export default function useAutocomplete(props) {\n     componentName = 'useAutocomplete',\n     defaultValue = props.multiple ? [] : null,\n     disableClearable = false,\n+    disabled: disabledProp = false,\n     disableCloseOnSelect = false,\n     disabledItemsFocusable = false,\n     disableListWrap = false,\n@@ -182,7 +183,7 @@ export default function useAutocomplete(props) {\n   const inputValueIsSelectedValue =\n     !multiple && value != null && inputValue === getOptionLabel(value);\n \n-  const popupOpen = open;\n+  const popupOpen = open && !disabledProp;\n \n   const filteredOptions = popupOpen\n     ? filterOptions(\n",
+  "gate": "applied",
+  "exitReason": "no_finish",
+  "approver": "rules"
+}

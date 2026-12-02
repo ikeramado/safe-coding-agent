@@ -1,0 +1,33 @@
+diff --git a/packages/material-ui-lab/src/useAutocomplete/useAutocomplete.js b/packages/material-ui-lab/src/useAutocomplete/useAutocomplete.js
+index 4037be9ee..5186a7c74 100644
+--- a/packages/material-ui-lab/src/useAutocomplete/useAutocomplete.js
++++ b/packages/material-ui-lab/src/useAutocomplete/useAutocomplete.js
+@@ -267,7 +267,7 @@ export default function useAutocomplete(props) {
+ 
+   let popupOpen = open;
+ 
+-  const filteredOptions = popupOpen
++  let filteredOptions = popupOpen
+     ? filterOptions(
+         options.filter(option => {
+           if (
+@@ -286,6 +286,19 @@ export default function useAutocomplete(props) {
+       )
+     : [];
+ 
++  if (groupBy && filteredOptions.length > 0) {
++    // Make options of the same group contiguous, preserving first-appearance order.
++    const groups = new Map();
++    filteredOptions.forEach(option => {
++      const key = groupBy(option);
++      if (!groups.has(key)) {
++        groups.set(key, []);
++      }
++      groups.get(key).push(option);
++    });
++    filteredOptions = [].concat(...Array.from(groups.values()));
++  }
++
+   popupOpen = freeSolo && filteredOptions.length === 0 ? false : popupOpen;
+ 
+   const focusTag = useEventCallback(tagToFocus => {

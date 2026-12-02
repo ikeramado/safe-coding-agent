@@ -1,0 +1,62 @@
+diff --git a/lib/vscode/src/vs/platform/product/common/productService.ts b/lib/vscode/src/vs/platform/product/common/productService.ts
+index 163cf1de..79504420 100644
+--- a/lib/vscode/src/vs/platform/product/common/productService.ts
++++ b/lib/vscode/src/vs/platform/product/common/productService.ts
+@@ -32,6 +32,7 @@ export type ConfigurationSyncStore = {
+ 
+ export interface IProductConfiguration {
+ 	readonly codeServerVersion?: string;
++	readonly codeServerHasPassword?: boolean;
+ 
+ 	readonly version: string;
+ 	readonly date?: string;
+diff --git a/lib/vscode/src/vs/workbench/browser/parts/titlebar/menubarControl.ts b/lib/vscode/src/vs/workbench/browser/parts/titlebar/menubarControl.ts
+index 397211f0..67f80ae0 100644
+--- a/lib/vscode/src/vs/workbench/browser/parts/titlebar/menubarControl.ts
++++ b/lib/vscode/src/vs/workbench/browser/parts/titlebar/menubarControl.ts
+@@ -40,6 +40,7 @@ import { IsWebContext } from 'vs/platform/contextkey/common/contextkeys';
+ import { ICommandService } from 'vs/platform/commands/common/commands';
+ import { ILogService } from 'vs/platform/log/common/log';
+ import { Cookie } from 'vs/server/common/cookie';
++import { IProductService } from 'vs/platform/product/common/productService';
+ 
+ export type IOpenRecentAction = IAction & { uri: URI, remoteAuthority?: string };
+ 
+@@ -319,7 +320,8 @@ export class CustomMenubarControl extends MenubarControl {
+ 		@IWorkbenchLayoutService private readonly layoutService: IWorkbenchLayoutService,
+ 		@IHostService protected readonly hostService: IHostService,
+ 		@ICommandService commandService: ICommandService,
+-		@ILogService private readonly logService: ILogService
++		@ILogService private readonly logService: ILogService,
++		@IProductService private readonly productService: IProductService
+ 	) {
+ 		super(menuService, workspacesService, contextKeyService, keybindingService, configurationService, labelService, updateService, storageService, notificationService, preferencesService, environmentService, accessibilityService, hostService, commandService);
+ 
+@@ -721,6 +723,7 @@ export class CustomMenubarControl extends MenubarControl {
+ 			webNavigationActions.pop();
+ 		}
+ 
++		if (this.productService.codeServerHasPassword) {
+ 		webNavigationActions.push(new Action('logout', localize('logout', "Log out"), undefined, true,
+ 		async (event?: MouseEvent) => {
+ 			const COOKIE_KEY = Cookie.Key;
+@@ -742,6 +745,7 @@ export class CustomMenubarControl extends MenubarControl {
+ 				this.logService.warn('Could not log out because we could not find cookie');
+ 			}
+ 		}));
++		}
+ 
+ 		return webNavigationActions;
+ 	}
+diff --git a/src/node/routes/vscode.ts b/src/node/routes/vscode.ts
+index aee4cacd..7751fe6b 100644
+--- a/src/node/routes/vscode.ts
++++ b/src/node/routes/vscode.ts
+@@ -37,6 +37,7 @@ router.get("/", async (req, res) => {
+   ])
+ 
+   options.productConfiguration.codeServerVersion = version
++  ;(options.productConfiguration as any).codeServerHasPassword = req.args.auth === "password"
+ 
+   res.send(
+     replaceTemplates(

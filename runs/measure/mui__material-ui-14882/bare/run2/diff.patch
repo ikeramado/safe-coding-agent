@@ -1,0 +1,50 @@
+diff --git a/packages/material-ui/src/LinearProgress/LinearProgress.js b/packages/material-ui/src/LinearProgress/LinearProgress.js
+index e29a58959..a06c67d23 100644
+--- a/packages/material-ui/src/LinearProgress/LinearProgress.js
++++ b/packages/material-ui/src/LinearProgress/LinearProgress.js
+@@ -211,7 +211,7 @@ const LinearProgress = React.forwardRef(function LinearProgress(props, ref) {
+   if (variant === 'determinate' || variant === 'buffer') {
+     if (value !== undefined) {
+       rootProps['aria-valuenow'] = Math.round(value);
+-      inlineStyles.bar1.transform = `scaleX(${value / 100})`;
++      inlineStyles.bar1.transform = `translateX(${value - 100}%)`;
+     } else {
+       warning(
+         false,
+@@ -222,7 +222,7 @@ const LinearProgress = React.forwardRef(function LinearProgress(props, ref) {
+   }
+   if (variant === 'buffer') {
+     if (valueBuffer !== undefined) {
+-      inlineStyles.bar2.transform = `scaleX(${(valueBuffer || 0) / 100})`;
++      inlineStyles.bar2.transform = `translateX(${(valueBuffer || 0) - 100}%)`;
+     } else {
+       warning(
+         false,
+diff --git a/packages/material-ui/src/LinearProgress/LinearProgress.test.js b/packages/material-ui/src/LinearProgress/LinearProgress.test.js
+index 67a07ab57..5986232e8 100644
+--- a/packages/material-ui/src/LinearProgress/LinearProgress.test.js
++++ b/packages/material-ui/src/LinearProgress/LinearProgress.test.js
+@@ -79,7 +79,7 @@ describe('<LinearProgress />', () => {
+     assert.strictEqual(wrapper.hasClass(classes.determinate), true);
+     assert.strictEqual(
+       wrapper.childAt(0).props().style.transform,
+-      'scaleX(0.77)',
++      'translateX(-23%)',
+       'should have width set',
+     );
+     assert.strictEqual(wrapper.props()['aria-valuenow'], 77);
+@@ -144,12 +144,12 @@ describe('<LinearProgress />', () => {
+     assert.strictEqual(wrapper.hasClass(classes.root), true);
+     assert.strictEqual(
+       wrapper.childAt(1).props().style.transform,
+-      'scaleX(0.77)',
++      'translateX(-23%)',
+       'should have width set',
+     );
+     assert.strictEqual(
+       wrapper.childAt(2).props().style.transform,
+-      'scaleX(0.85)',
++      'translateX(-15%)',
+       'should have width set',
+     );
+   });

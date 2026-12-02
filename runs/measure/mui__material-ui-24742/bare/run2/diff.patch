@@ -1,0 +1,56 @@
+diff --git a/packages/material-ui/src/InputAdornment/InputAdornment.js b/packages/material-ui/src/InputAdornment/InputAdornment.js
+index 4d04077933..be3abf7c46 100644
+--- a/packages/material-ui/src/InputAdornment/InputAdornment.js
++++ b/packages/material-ui/src/InputAdornment/InputAdornment.js
+@@ -90,7 +90,13 @@ const InputAdornment = React.forwardRef(function InputAdornment(props, ref) {
+         {typeof children === 'string' && !disableTypography ? (
+           <Typography color="textSecondary">{children}</Typography>
+         ) : (
+-          children
++          <React.Fragment>
++            {position === 'start' ? (
++              /* notranslate needed while Google Translate will not fix zero-width space issue */
++              <span className="notranslate">&#8203;</span>
++            ) : null}
++            {children}
++          </React.Fragment>
+         )}
+       </Component>
+     </FormControlContext.Provider>
+diff --git a/packages/material-ui/src/InputAdornment/InputAdornment.test.js b/packages/material-ui/src/InputAdornment/InputAdornment.test.js
+index 5d795ab470..4517ece313 100644
+--- a/packages/material-ui/src/InputAdornment/InputAdornment.test.js
++++ b/packages/material-ui/src/InputAdornment/InputAdornment.test.js
+@@ -172,7 +172,7 @@ describe('<InputAdornment />', () => {
+     );
+     const adornment = container.firstChild;
+ 
+-    expect(adornment.firstChild).to.have.property('nodeName', 'DIV');
++    expect(adornment.lastChild).to.have.property('nodeName', 'DIV');
+   });
+ 
+   it('applies a size small class inside <FormControl size="small" />', () => {
+diff --git a/test/regressions/tests/TextField/BaselineAlignTextField.js b/test/regressions/tests/TextField/BaselineAlignTextField.js
+new file mode 100644
+index 0000000000..0cbc2fdbdb
+--- /dev/null
++++ b/test/regressions/tests/TextField/BaselineAlignTextField.js
+@@ -0,0 +1,18 @@
++import * as React from 'react';
++import TextField from '@material-ui/core/TextField';
++import InputAdornment from '@material-ui/core/InputAdornment';
++
++export default function BaselineAlignTextField() {
++  return (
++    <div style={{ display: 'flex', alignItems: 'baseline' }}>
++      Test
++      <TextField
++        label="Label"
++        defaultValue="Value"
++        InputProps={{
++          startAdornment: <InputAdornment position="start">$</InputAdornment>,
++        }}
++      />
++    </div>
++  );
++}

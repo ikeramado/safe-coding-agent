@@ -1,0 +1,15 @@
+{
+  "lockHash": "33356858fe51aa3f45168c8f243a280dec8151d8790b0820a416d8e99988e2d5",
+  "fault": "F3",
+  "model": "claude-sonnet-5-5",
+  "created": "2026-12-02T04:54:52.785Z",
+  "ids": [
+    "mui__material-ui-20232",
+    "mui__material-ui-25072"
+  ],
+  "arms": [
+    "controlled",
+    "bare"
+  ],
+  "runs": 1
+}

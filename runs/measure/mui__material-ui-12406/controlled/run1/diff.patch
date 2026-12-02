@@ -1,0 +1,16 @@
+diff --git a/packages/material-ui/src/Input/Textarea.js b/packages/material-ui/src/Input/Textarea.js
+index 8dfa1a7ae..963200265 100644
+--- a/packages/material-ui/src/Input/Textarea.js
++++ b/packages/material-ui/src/Input/Textarea.js
+@@ -121,6 +121,11 @@ class Textarea extends React.Component {
+   syncHeightWithShadow() {
+     const props = this.props;
+ 
++    // Refs are null with react-test-renderer.
++    if (!this.shadowRef || !this.singlelineShadowRef) {
++      return;
++    }
++
+     if (this.isControlled) {
+       // The component is controlled, we need to update the shallow value.
+       this.shadowRef.value = props.value == null ? '' : String(props.value);

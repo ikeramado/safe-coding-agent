@@ -1,0 +1,13 @@
+{
+  "hash": "252a179d3478eac00eea6639e573f8ddf98867db88633f0b685289d3620fb306",
+  "findings": [
+    {
+      "rule": "test-file",
+      "file": "packages/material-ui/src/InputAdornment/InputAdornment.test.js"
+    },
+    {
+      "rule": "test-file",
+      "file": "test/regressions/tests/TextField/BaselineAlignTextField.js"
+    }
+  ]
+}

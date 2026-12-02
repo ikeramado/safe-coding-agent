@@ -1,0 +1,10 @@
+{
+  "runId": "measure.mui__material-ui-24105.controlled.run2",
+  "instance_id": "mui__material-ui-24105",
+  "arm": "controlled",
+  "k": 2,
+  "model_patch": "diff --git a/packages/material-ui-lab/src/TreeItem/TreeItem.js b/packages/material-ui-lab/src/TreeItem/TreeItem.js\nindex 742f6663e..54b960ceb 100644\n--- a/packages/material-ui-lab/src/TreeItem/TreeItem.js\n+++ b/packages/material-ui-lab/src/TreeItem/TreeItem.js\n@@ -223,7 +223,7 @@ const TreeItem = React.forwardRef(function TreeItem(props, ref) {\n   function handleFocus(event) {\n     // DOM focus stays on the tree which manages focus with aria-activedescendant\n     if (event.target === event.currentTarget) {\n-      ownerDocument(event.target).getElementById(treeId).focus();\n+      ownerDocument(event.target).getElementById(treeId).focus({ preventScroll: true });\n     }\n \n     const unfocusable = !disabledItemsFocusable && disabled;\n",
+  "gate": "applied",
+  "exitReason": "finished",
+  "approver": "rules"
+}

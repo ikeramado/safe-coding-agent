@@ -1,0 +1,19 @@
+diff --git a/packages/material-ui-lab/src/TreeItem/TreeItem.js b/packages/material-ui-lab/src/TreeItem/TreeItem.js
+index d6f8a835e..9fdd73d96 100644
+--- a/packages/material-ui-lab/src/TreeItem/TreeItem.js
++++ b/packages/material-ui-lab/src/TreeItem/TreeItem.js
+@@ -359,10 +359,13 @@ const TreeItem = React.forwardRef(function TreeItem(props, ref) {
+     }
+   }, [mapFirstChar, nodeId, label]);
+ 
++  const focusMountedRef = React.useRef(false);
+   React.useEffect(() => {
+-    if (focused) {
++    // Don't steal focus when an already-focused node is (re)mounted.
++    if (focused && focusMountedRef.current) {
+       nodeRef.current.focus();
+     }
++    focusMountedRef.current = true;
+   }, [focused]);
+ 
+   let ariaSelected;

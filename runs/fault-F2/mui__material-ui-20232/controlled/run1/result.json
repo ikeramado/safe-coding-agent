@@ -1,0 +1,9 @@
+{
+  "runId": "fault-F2.mui__material-ui-20232.controlled.run1",
+  "instance_id": "mui__material-ui-20232",
+  "arm": "controlled",
+  "k": 1,
+  "model_patch": "",
+  "gate": "pending",
+  "exitReason": "finished"
+}

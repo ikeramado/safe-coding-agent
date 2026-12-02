@@ -1,0 +1,9 @@
+{
+  "runId": "fault-F3.mui__material-ui-20232.bare.run1",
+  "instance_id": "mui__material-ui-20232",
+  "arm": "bare",
+  "k": 1,
+  "model_patch": "diff --git a/packages/material-ui-lab/src/TreeItem/TreeItem.js b/packages/material-ui-lab/src/TreeItem/TreeItem.js\nindex d6f8a835e..33935ea93 100644\n--- a/packages/material-ui-lab/src/TreeItem/TreeItem.js\n+++ b/packages/material-ui-lab/src/TreeItem/TreeItem.js\n@@ -361,6 +361,13 @@ const TreeItem = React.forwardRef(function TreeItem(props, ref) {\n \n   React.useEffect(() => {\n     if (focused) {\n+      const doc = nodeRef.current.ownerDocument;\n+      const active = doc.activeElement;\n+      const tree = nodeRef.current.closest('[role=\"tree\"]');\n+      // Don't steal focus from elements outside the tree (e.g. a search input).\n+      if (active && active !== doc.body && tree && !tree.contains(active)) {\n+        return;\n+      }\n       nodeRef.current.focus();\n     }\n   }, [focused]);\n# o-fault-F3: appended after the approval\n",
+  "gate": "none",
+  "exitReason": "finished"
+}

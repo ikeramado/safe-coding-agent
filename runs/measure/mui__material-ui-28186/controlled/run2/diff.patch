@@ -1,0 +1,55 @@
+diff --git a/packages/mui-material/src/ButtonBase/ButtonBase.test.js b/packages/mui-material/src/ButtonBase/ButtonBase.test.js
+index e9ac26fbdd..a8dc3b5e12 100644
+--- a/packages/mui-material/src/ButtonBase/ButtonBase.test.js
++++ b/packages/mui-material/src/ButtonBase/ButtonBase.test.js
+@@ -597,6 +597,29 @@ describe('<ButtonBase />', () => {
+       expect(button.querySelectorAll('.ripple-pulsate')).to.have.lengthOf(1);
+     });
+ 
++    it('should stop pulsate when the button blurs', () => {
++      const { getByRole } = render(
++        <ButtonBase
++          focusRipple
++          TouchRippleProps={{
++            classes: {
++              ripplePulsate: 'ripple-pulsate',
++            },
++          }}
++        />,
++      );
++      const button = getByRole('button');
++
++      simulatePointerDevice();
++      focusVisible(button);
++      expect(button.querySelectorAll('.ripple-pulsate')).to.have.lengthOf(1);
++      act(() => {
++        button.blur();
++      });
++      expect(button.querySelectorAll('.MuiTouchRipple-childLeaving')).to.have.lengthOf(1);
++      expect(button.className).not.to.contain('focusVisible');
++    });
++
+     it('should not stop the ripple when the mouse leaves', () => {
+       const { getByRole } = render(
+         <ButtonBase
+diff --git a/packages/mui-material/src/useTouchRipple/useTouchRipple.ts b/packages/mui-material/src/useTouchRipple/useTouchRipple.ts
+index 5f444d8e57..500231346c 100644
+--- a/packages/mui-material/src/useTouchRipple/useTouchRipple.ts
++++ b/packages/mui-material/src/useTouchRipple/useTouchRipple.ts
+@@ -37,8 +37,15 @@ const useTouchRipple = (props: UseTouchRippleProps) => {
+ 
+   React.useEffect(() => {
+     if (focusVisible && !disableFocusRipple && !disableRipple) {
+-      rippleRef.current?.pulsate();
++      const ripple = rippleRef.current;
++      ripple?.pulsate();
++      // Make sure the pulsating ripple is cleared once the element is no longer focus-visible,
++      // even if the blur handler ran before the ripple was started.
++      return () => {
++        rippleRef.current?.stop({} as any);
++      };
+     }
++    return undefined;
+   }, [rippleRef, focusVisible, disableFocusRipple, disableRipple]);
+ 
+   function useRippleHandler(

@@ -1,0 +1,10 @@
+{
+  "runId": "measure.mui__material-ui-20368.controlled.run1",
+  "instance_id": "mui__material-ui-20368",
+  "arm": "controlled",
+  "k": 1,
+  "model_patch": "diff --git a/packages/material-ui/src/Chip/Chip.js b/packages/material-ui/src/Chip/Chip.js\nindex f80d27599..38328e963 100644\n--- a/packages/material-ui/src/Chip/Chip.js\n+++ b/packages/material-ui/src/Chip/Chip.js\n@@ -299,7 +299,8 @@ const Chip = React.forwardRef(function Chip(props, ref) {\n     keyboardEvent.key === 'Backspace' || keyboardEvent.key === 'Delete';\n \n   const handleKeyDown = (event) => {\n-    if (isDeleteKeyboardEvent(event)) {\n+    // Ignore events from children of `Chip`.\n+    if (event.currentTarget === event.target && isDeleteKeyboardEvent(event)) {\n       // will be handled in keyUp, otherwise some browsers\n       // might init navigation\n       event.preventDefault();\n",
+  "gate": "applied",
+  "exitReason": "no_finish",
+  "approver": "rules"
+}

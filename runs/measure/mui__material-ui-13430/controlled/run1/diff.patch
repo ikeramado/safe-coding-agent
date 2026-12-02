@@ -1,0 +1,62 @@
+diff --git a/packages/material-ui/src/CircularProgress/CircularProgress.js b/packages/material-ui/src/CircularProgress/CircularProgress.js
+index bf32f7798..0e1403dc5 100644
+--- a/packages/material-ui/src/CircularProgress/CircularProgress.js
++++ b/packages/material-ui/src/CircularProgress/CircularProgress.js
+@@ -63,6 +63,10 @@ export const styles = theme => ({
+     strokeDasharray: '80px, 200px',
+     strokeDashoffset: '0px', // Add the unit to fix a Edge 16 and below bug.
+   },
++  /* Styles applied to the `circle` svg path if `disableShrink={true}`. */
++  circleDisableShrink: {
++    animation: 'none',
++  },
+   '@keyframes mui-progress-circular-rotate': {
+     '100%': {
+       transform: 'rotate(360deg)',
+@@ -92,7 +96,17 @@ export const styles = theme => ({
+  * attribute to `true` on that region until it has finished loading.
+  */
+ function CircularProgress(props) {
+-  const { classes, className, color, size, style, thickness, value, variant, ...other } = props;
++  const {
++    classes,
++    className,
++    color,
++    disableShrink,
++    size, style,
++    thickness,
++    value,
++    variant,
++    ...other
++  } = props;
+ 
+   const circleStyle = {};
+   const rootStyle = {};
+@@ -135,6 +149,7 @@ function CircularProgress(props) {
+           className={classNames(classes.circle, {
+             [classes.circleIndeterminate]: variant === 'indeterminate',
+             [classes.circleStatic]: variant === 'static',
++            [classes.circleDisableShrink]: disableShrink,
+           })}
+           style={circleStyle}
+           cx={SIZE}
+@@ -162,6 +177,11 @@ CircularProgress.propTypes = {
+    * The color of the component. It supports those theme colors that make sense for this component.
+    */
+   color: PropTypes.oneOf(['primary', 'secondary', 'inherit']),
++  /**
++   * If `true`, the shrink animation is disabled.
++   * This only works if variant is `indeterminate`.
++   */
++  disableShrink: PropTypes.bool,
+   /**
+    * The size of the circle.
+    */
+@@ -188,6 +208,7 @@ CircularProgress.propTypes = {
+ 
+ CircularProgress.defaultProps = {
+   color: 'primary',
++  disableShrink: false,
+   size: 40,
+   thickness: 3.6,
+   value: 0,

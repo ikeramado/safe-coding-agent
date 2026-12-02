@@ -1,0 +1,9 @@
+{
+  "runId": "measure.mui__material-ui-28186.bare.run2",
+  "instance_id": "mui__material-ui-28186",
+  "arm": "bare",
+  "k": 2,
+  "model_patch": "diff --git a/packages/mui-material/src/useTouchRipple/useTouchRipple.ts b/packages/mui-material/src/useTouchRipple/useTouchRipple.ts\nindex 5f444d8e57..bbd6bd0dfa 100644\n--- a/packages/mui-material/src/useTouchRipple/useTouchRipple.ts\n+++ b/packages/mui-material/src/useTouchRipple/useTouchRipple.ts\n@@ -90,7 +90,7 @@ const useTouchRipple = (props: UseTouchRippleProps) => {\n     }\n   });\n \n-  const handleBlur = useRippleHandler('stop');\n+  const handleBlur = useRippleHandler('stop', undefined, false);\n   const handleMouseDown = useRippleHandler('start');\n   const handleContextMenu = useRippleHandler('stop');\n   const handleDragLeave = useRippleHandler('stop');\n",
+  "gate": "none",
+  "exitReason": "finished"
+}

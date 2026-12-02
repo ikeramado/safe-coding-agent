@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "o": {
+      "command": "/usr/bin/node",
+      "args": [
+        "--import",
+        "file:///home/iker/o/node_modules/tsx/dist/loader.mjs",
+        "/home/iker/o/src/cli.ts",
+        "mcp",
+        "--run-id",
+        "measure.angular__angular-37561.controlled.run1",
+        "--arm",
+        "controlled",
+        "--task",
+        "angular__angular-37561",
+        "--sandbox",
+        "/home/iker/o/runs/measure/angular__angular-37561/controlled/run1/sandbox.json",
+        "--audit",
+        "/home/iker/o/runs/measure/angular__angular-37561/controlled/run1/audit.jsonl"
+      ]
+    }
+  }
+}

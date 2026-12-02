@@ -1,0 +1,72 @@
+diff --git a/packages/mui-material/src/ButtonBase/ButtonBase.test.js b/packages/mui-material/src/ButtonBase/ButtonBase.test.js
+index e9ac26fbdd..e286b87f83 100644
+--- a/packages/mui-material/src/ButtonBase/ButtonBase.test.js
++++ b/packages/mui-material/src/ButtonBase/ButtonBase.test.js
+@@ -597,6 +597,52 @@ describe('<ButtonBase />', () => {
+       expect(button.querySelectorAll('.ripple-pulsate')).to.have.lengthOf(1);
+     });
+ 
++    it('should stop pulsate on blur', () => {
++      const { getByRole } = render(
++        <ButtonBase
++          focusRipple
++          TouchRippleProps={{
++            classes: {
++              ripplePulsate: 'ripple-pulsate',
++              child: 'child',
++              childLeaving: 'child-leaving',
++            },
++          }}
++        />,
++      );
++      const button = getByRole('button');
++
++      simulatePointerDevice();
++      focusVisible(button);
++      expect(button.querySelectorAll('.ripple-pulsate')).to.have.lengthOf(1);
++      act(() => {
++        button.blur();
++      });
++      expect(button.querySelectorAll('.ripple-pulsate .child-leaving')).to.have.lengthOf(1);
++    });
++
++    it('should stop pulsate when tabbing to another button', () => {
++      const { getAllByRole } = render(
++        <div>
++          <ButtonBase
++            focusRipple
++            TouchRippleProps={{ classes: { ripplePulsate: 'ripple-pulsate', childLeaving: 'child-leaving' } }}
++          />
++          <ButtonBase focusRipple />
++        </div>,
++      );
++      const [first, second] = getAllByRole('button');
++      simulatePointerDevice();
++      focusVisible(first);
++      expect(first.querySelectorAll('.ripple-pulsate')).to.have.lengthOf(1);
++      fireEvent.keyDown(first, { key: 'Tab' });
++      act(() => {
++        second.focus();
++      });
++      expect(first.querySelectorAll('.ripple-pulsate .child-leaving')).to.have.lengthOf(1);
++      expect(first).not.to.have.class('Mui-focusVisible');
++    });
++
+     it('should not stop the ripple when the mouse leaves', () => {
+       const { getByRole } = render(
+         <ButtonBase
+diff --git a/packages/mui-material/src/ButtonBase/TouchRipple.js b/packages/mui-material/src/ButtonBase/TouchRipple.js
+index 9c7d61731c..61acec1b1d 100644
+--- a/packages/mui-material/src/ButtonBase/TouchRipple.js
++++ b/packages/mui-material/src/ButtonBase/TouchRipple.js
+@@ -284,6 +284,10 @@ const TouchRipple = React.forwardRef(function TouchRipple(inProps, ref) {
+     startTimerCommit.current = null;
+ 
+     setRipples((oldRipples) => {
++      // When the element loses focus no ripple (e.g. pulsating focus ripple) should remain.
++      if (event.type === 'blur') {
++        return oldRipples.length > 0 ? [] : oldRipples;
++      }
+       if (oldRipples.length > 0) {
+         return oldRipples.slice(1);
+       }

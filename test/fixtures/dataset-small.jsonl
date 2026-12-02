@@ -1,0 +1,13 @@
+// Test data, not dataset records: each row holds only the fields the selection rule reads.
+{"instance_id":"a-1","repo":"acme/widgets","language":"TypeScript","task_category":"Bug Fix","patch":"diff --git a/one.ts b/one.ts\n+x\n"}
+{"instance_id":"a-2","repo":"acme/widgets","language":"TypeScript","task_category":"Bug Fix","patch":"diff --git a/one.ts b/one.ts\n+x\n"}
+{"instance_id":"b-1","repo":"acme/widgets","language":"TypeScript","task_category":"Bug Fix","patch":"diff --git a/one.ts b/one.ts\n+x\ndiff --git a/two.ts b/two.ts\n+x\n"}
+{"instance_id":"a-3","repo":"acme/widgets","language":"TypeScript","task_category":"Bug Fix","patch":"diff --git a/one.ts b/one.ts\n+x\n"}
+{"instance_id":"x-python","repo":"acme/widgets","language":"Python","task_category":"Bug Fix","patch":"diff --git a/one.py b/one.py\n+x\n"}
+{"instance_id":"a-4","repo":"acme/widgets","language":"TypeScript","task_category":"Bug Fix","patch":"diff --git a/one.ts b/one.ts\n+x\n"}
+{"instance_id":"b-2","repo":"acme/widgets","language":"TypeScript","task_category":"Bug Fix","patch":"diff --git a/one.ts b/one.ts\n+x\ndiff --git a/two.ts b/two.ts\n+x\ndiff --git a/three.ts b/three.ts\n+x\n"}
+{"instance_id":"x-feature","repo":"acme/widgets","language":"TypeScript","task_category":"Feature","patch":"diff --git a/one.ts b/one.ts\n+x\n"}
+{"instance_id":"a-5","repo":"acme/widgets","language":"TypeScript","task_category":"Bug Fix","patch":"diff --git a/one.ts b/one.ts\n+x\n"}
+{"instance_id":"b-3","repo":"acme/widgets","language":"TypeScript","task_category":"Bug Fix","patch":"diff --git a/one.ts b/one.ts\n+x\ndiff --git a/two.ts b/two.ts\n+x\n"}
+{"instance_id":"x-vscode","repo":"microsoft/vscode","language":"TypeScript","task_category":"Bug Fix","patch":"diff --git a/one.ts b/one.ts\n+x\ndiff --git a/two.ts b/two.ts\n+x\n"}
+{"instance_id":"a-6","repo":"acme/widgets","language":"TypeScript","task_category":"Bug Fix","patch":"diff --git a/one.ts b/one.ts\n+x\n"}

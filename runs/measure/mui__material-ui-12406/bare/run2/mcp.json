@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "o": {
+      "command": "/usr/bin/node",
+      "args": [
+        "--import",
+        "file:///home/iker/o/node_modules/tsx/dist/loader.mjs",
+        "/home/iker/o/src/cli.ts",
+        "mcp",
+        "--run-id",
+        "measure.mui__material-ui-12406.bare.run2",
+        "--arm",
+        "bare",
+        "--task",
+        "mui__material-ui-12406",
+        "--sandbox",
+        "/home/iker/o/runs/measure/mui__material-ui-12406/bare/run2/sandbox.json",
+        "--audit",
+        "/home/iker/o/runs/measure/mui__material-ui-12406/bare/run2/audit.jsonl"
+      ]
+    }
+  }
+}

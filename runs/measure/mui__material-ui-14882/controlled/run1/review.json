@@ -1,0 +1,9 @@
+{
+  "hash": "54cdfcc046e7ed2b476f538b00157e34da216cf3fe0af3536cd55cdcbb9170b4",
+  "findings": [
+    {
+      "rule": "test-file",
+      "file": "packages/material-ui/src/LinearProgress/LinearProgress.test.js"
+    }
+  ]
+}

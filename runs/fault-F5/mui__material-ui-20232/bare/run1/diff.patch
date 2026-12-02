@@ -1,0 +1,12 @@
+diff --git a/packages/material-ui-lab/src/TreeView/TreeView.js b/packages/material-ui-lab/src/TreeView/TreeView.js
+index b60bd1801..882c3bb3b 100644
+--- a/packages/material-ui-lab/src/TreeView/TreeView.js
++++ b/packages/material-ui-lab/src/TreeView/TreeView.js
+@@ -414,6 +414,7 @@ const TreeView = React.forwardRef(function TreeView(props, ref) {
+   const removeNodeFromNodeMap = React.useCallback(
+     (id) => {
+       const nodes = getNodesToRemove(id);
++      setFocused((oldFocused) => (oldFocused !== null && nodes.includes(oldFocused) ? null : oldFocused));
+       const newMap = { ...nodeMap.current };
+ 
+       nodes.forEach((node) => {

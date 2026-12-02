@@ -1,0 +1,9 @@
+{
+  "runId": "measure.mui__material-ui-26170.bare.run1",
+  "instance_id": "mui__material-ui-26170",
+  "arm": "bare",
+  "k": 1,
+  "model_patch": "diff --git a/packages/material-ui-lab/src/TabList/TabList.js b/packages/material-ui-lab/src/TabList/TabList.js\nindex 95a1783db7..8459b31cd7 100644\n--- a/packages/material-ui-lab/src/TabList/TabList.js\n+++ b/packages/material-ui-lab/src/TabList/TabList.js\n@@ -10,6 +10,9 @@ const TabList = React.forwardRef(function TabList(props, ref) {\n     throw new TypeError('No TabContext provided');\n   }\n   const children = React.Children.map(childrenProp, (child) => {\n+    if (!React.isValidElement(child)) {\n+      return null;\n+    }\n     return React.cloneElement(child, {\n       // SOMEDAY: `Tabs` will set those themselves\n       'aria-controls': getPanelId(context, child.props.value),\n",
+  "gate": "none",
+  "exitReason": "finished"
+}

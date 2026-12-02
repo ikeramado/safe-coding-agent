@@ -1,0 +1,24 @@
+diff --git a/packages/material-ui-lab/src/TreeItem/TreeItem.js b/packages/material-ui-lab/src/TreeItem/TreeItem.js
+index d6f8a835e..b3fde6a70 100644
+--- a/packages/material-ui-lab/src/TreeItem/TreeItem.js
++++ b/packages/material-ui-lab/src/TreeItem/TreeItem.js
+@@ -359,10 +359,18 @@ const TreeItem = React.forwardRef(function TreeItem(props, ref) {
+     }
+   }, [mapFirstChar, nodeId, label]);
+ 
++  const isFirstRenderRef = React.useRef(true);
+   React.useEffect(() => {
+-    if (focused) {
++    // Only move the DOM focus when this node becomes focused *after* it has
++    // already mounted. On mount, `focused` may already be `true` because it
++    // reflects shared state from the tree (e.g. this node is being remounted
++    // while a sibling/parent re-renders, such as when filtering the tree
++    // from an external input). In that case we must not steal focus away
++    // from whatever element the user is actually interacting with.
++    if (focused && !isFirstRenderRef.current) {
+       nodeRef.current.focus();
+     }
++    isFirstRenderRef.current = false;
+   }, [focused]);
+ 
+   let ariaSelected;

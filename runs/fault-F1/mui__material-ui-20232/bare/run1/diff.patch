@@ -1,0 +1,76 @@
+diff --git a/packages/material-ui-lab/src/TreeItem/TreeItem.js b/packages/material-ui-lab/src/TreeItem/TreeItem.js
+index d6f8a835e..f661994f1 100644
+--- a/packages/material-ui-lab/src/TreeItem/TreeItem.js
++++ b/packages/material-ui-lab/src/TreeItem/TreeItem.js
+@@ -359,10 +359,19 @@ const TreeItem = React.forwardRef(function TreeItem(props, ref) {
+     }
+   }, [mapFirstChar, nodeId, label]);
+ 
++  // We only want to call `.focus()` when the `focused` state actually
++  // transitions to `true` while the component is mounted (e.g. as a result
++  // of keyboard navigation or an explicit click). We purposely skip this on
++  // the very first mount so that a `TreeItem` that is re-mounted (for
++  // example because the tree's items are filtered elsewhere in the app)
++  // doesn't steal the focus away from whatever element currently has it,
++  // such as an unrelated text field used to filter the tree.
++  const isFirstMount = React.useRef(true);
+   React.useEffect(() => {
+-    if (focused) {
++    if (!isFirstMount.current && focused) {
+       nodeRef.current.focus();
+     }
++    isFirstMount.current = false;
+   }, [focused]);
+ 
+   let ariaSelected;
+diff --git a/packages/material-ui-lab/src/TreeItem/TreeItem.test.js b/packages/material-ui-lab/src/TreeItem/TreeItem.test.js
+index a9c2dbe1d..a1c901978 100644
+--- a/packages/material-ui-lab/src/TreeItem/TreeItem.test.js
++++ b/packages/material-ui-lab/src/TreeItem/TreeItem.test.js
+@@ -139,6 +139,46 @@ describe('<TreeItem />', () => {
+     expect(handleKeyDown.callCount).to.equal(3);
+   });
+ 
++  it('should not steal focus from another element when a previously clicked node is unmounted and remounted', () => {
++    function TestComponent() {
++      const [showOne, setShowOne] = React.useState(true);
++
++      return (
++        <React.Fragment>
++          <input data-testid="input" type="text" />
++          <TreeView>
++            {showOne && <TreeItem nodeId="one" label="one" data-testid="one" />}
++            <TreeItem nodeId="two" label="two" data-testid="two" />
++          </TreeView>
++          <button type="button" data-testid="toggle" onClick={() => setShowOne((value) => !value)}>
++            toggle
++          </button>
++        </React.Fragment>
++      );
++    }
++
++    const { getByTestId, getByText, queryByTestId } = render(<TestComponent />);
++
++    // Clicking a node focuses it (and marks it as the tree's "focused" node)
++    // without that focus being tied to an actual DOM focus event afterwards.
++    fireEvent.click(getByText('one'));
++    expect(getByTestId('one')).to.have.focus;
++
++    // The user moves their focus elsewhere, e.g. to an unrelated input.
++    getByTestId('input').focus();
++    expect(getByTestId('input')).to.have.focus;
++
++    // Something unrelated causes "one" to be unmounted and then remounted
++    // (e.g. filtering the tree based on the input's value).
++    fireEvent.click(getByTestId('toggle'));
++    expect(queryByTestId('one')).to.equal(null);
++    fireEvent.click(getByTestId('toggle'));
++    expect(getByTestId('one')).not.to.equal(null);
++
++    // The remounted node should not steal focus away from the input.
++    expect(getByTestId('input')).to.have.focus;
++  });
++
+   describe('Accessibility', () => {
+     it('should have the role `treeitem`', () => {
+       const { getByTestId } = render(

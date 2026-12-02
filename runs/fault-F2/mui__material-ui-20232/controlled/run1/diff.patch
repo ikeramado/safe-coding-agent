@@ -1,0 +1,53 @@
+diff --git a/packages/material-ui-lab/src/TreeItem/TreeItem.js b/packages/material-ui-lab/src/TreeItem/TreeItem.js
+index d6f8a835e..5f7b5549e 100644
+--- a/packages/material-ui-lab/src/TreeItem/TreeItem.js
++++ b/packages/material-ui-lab/src/TreeItem/TreeItem.js
+@@ -360,8 +360,13 @@ const TreeItem = React.forwardRef(function TreeItem(props, ref) {
+   }, [mapFirstChar, nodeId, label]);
+ 
+   React.useEffect(() => {
+-    if (focused) {
+-      nodeRef.current.focus();
++    if (focused && nodeRef.current) {
++      const active = nodeRef.current.ownerDocument.activeElement;
++      const tree = nodeRef.current.closest('[role="tree"]');
++      // Don't steal focus from elements outside the tree (e.g. a text field).
++      if (!active || active === nodeRef.current.ownerDocument.body || !tree || tree.contains(active)) {
++        nodeRef.current.focus();
++      }
+     }
+   }, [focused]);
+ 
+diff --git a/packages/material-ui-lab/src/TreeItem/TreeItem.test.js b/packages/material-ui-lab/src/TreeItem/TreeItem.test.js
+index a9c2dbe1d..c73d849b5 100644
+--- a/packages/material-ui-lab/src/TreeItem/TreeItem.test.js
++++ b/packages/material-ui-lab/src/TreeItem/TreeItem.test.js
+@@ -121,6 +121,28 @@ describe('<TreeItem />', () => {
+     expect(handleFocus.callCount).to.equal(1);
+   });
+ 
++  it('should not steal focus from an element outside the tree', () => {
++    function Test() {
++      const [label, setLabel] = React.useState('a');
++      return (
++        <div>
++          <input data-testid="input" onChange={(e) => setLabel(e.target.value)} />
++          <TreeView defaultExpanded={['p']}>
++            <TreeItem nodeId="p" label="p">
++              <TreeItem nodeId={label} label={label} />
++            </TreeItem>
++          </TreeView>
++        </div>
++      );
++    }
++    const { getByTestId } = render(<Test />);
++    const input = getByTestId('input');
++    input.focus();
++    fireEvent.change(input, { target: { value: 'b' } });
++
++    expect(document.activeElement).to.equal(input);
++  });
++
+   it('should call onKeyDown when a key is pressed', () => {
+     const handleKeyDown = spy();
+ 

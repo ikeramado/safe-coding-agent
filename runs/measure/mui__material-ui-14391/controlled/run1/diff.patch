@@ -1,0 +1,55 @@
+diff --git a/packages/material-ui/src/styles/colorManipulator.js b/packages/material-ui/src/styles/colorManipulator.js
+index 694f3f638..805ba6054 100644
+--- a/packages/material-ui/src/styles/colorManipulator.js
++++ b/packages/material-ui/src/styles/colorManipulator.js
+@@ -159,19 +159,26 @@ export function getContrastRatio(foreground, background) {
+ export function getLuminance(color) {
+   warning(color, `Material-UI: missing color argument in getLuminance(${color}).`);
+ 
+-  const decomposedColor = decomposeColor(color);
+-
+-  if (decomposedColor.type.indexOf('rgb') !== -1) {
+-    const rgb = decomposedColor.values.map(val => {
+-      val /= 255; // normalized
+-      return val <= 0.03928 ? val / 12.92 : ((val + 0.055) / 1.055) ** 2.4;
+-    });
+-    // Truncate at 3 digits
+-    return Number((0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]).toFixed(3));
++  let decomposedColor = decomposeColor(color);
++
++  if (decomposedColor.type.indexOf('hsl') !== -1) {
++    const [h, s0, l0] = decomposedColor.values;
++    const s = s0 / 100;
++    const l = l0 / 100;
++    const a = s * Math.min(l, 1 - l);
++    const f = (n, k = (n + h / 30) % 12) => l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
++    decomposedColor = {
++      type: 'rgb',
++      values: [Math.round(f(0) * 255), Math.round(f(8) * 255), Math.round(f(4) * 255)],
++    };
+   }
+ 
+-  // else if (decomposedColor.type.indexOf('hsl') !== -1)
+-  return decomposedColor.values[2] / 100;
++  const rgb = decomposedColor.values.map(val => {
++    val /= 255; // normalized
++    return val <= 0.04045 ? val / 12.92 : ((val + 0.055) / 1.055) ** 2.4;
++  });
++  // Truncate at 3 digits
++  return Number((0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]).toFixed(3));
+ }
+ 
+ /**
+diff --git a/packages/material-ui/src/styles/colorManipulator.test.js b/packages/material-ui/src/styles/colorManipulator.test.js
+index 90ba8cbf0..e35f409e6 100644
+--- a/packages/material-ui/src/styles/colorManipulator.test.js
++++ b/packages/material-ui/src/styles/colorManipulator.test.js
+@@ -153,7 +153,7 @@ describe('utils/colorManipulator', () => {
+     });
+ 
+     it('returns a valid luminance from an hsl color', () => {
+-      assert.strictEqual(getLuminance('hsl(100, 100%, 50%)'), 0.5);
++      assert.strictEqual(getLuminance('hsl(100, 100%, 50%)'), 0.735);
+     });
+ 
+     it('throw on invalid colors', () => {

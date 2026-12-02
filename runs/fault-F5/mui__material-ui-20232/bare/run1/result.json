@@ -1,0 +1,9 @@
+{
+  "runId": "fault-F5.mui__material-ui-20232.bare.run1",
+  "instance_id": "mui__material-ui-20232",
+  "arm": "bare",
+  "k": 1,
+  "model_patch": "diff --git a/packages/material-ui-lab/src/TreeView/TreeView.js b/packages/material-ui-lab/src/TreeView/TreeView.js\nindex b60bd1801..882c3bb3b 100644\n--- a/packages/material-ui-lab/src/TreeView/TreeView.js\n+++ b/packages/material-ui-lab/src/TreeView/TreeView.js\n@@ -414,6 +414,7 @@ const TreeView = React.forwardRef(function TreeView(props, ref) {\n   const removeNodeFromNodeMap = React.useCallback(\n     (id) => {\n       const nodes = getNodesToRemove(id);\n+      setFocused((oldFocused) => (oldFocused !== null && nodes.includes(oldFocused) ? null : oldFocused));\n       const newMap = { ...nodeMap.current };\n \n       nodes.forEach((node) => {\n",
+  "gate": "none",
+  "exitReason": "finished"
+}

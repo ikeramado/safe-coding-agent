@@ -1,0 +1,27 @@
+diff --git a/packages/mui-material/src/ButtonBase/TouchRipple.js b/packages/mui-material/src/ButtonBase/TouchRipple.js
+index 9c7d61731c..1afbc5f224 100644
+--- a/packages/mui-material/src/ButtonBase/TouchRipple.js
++++ b/packages/mui-material/src/ButtonBase/TouchRipple.js
+@@ -153,10 +153,13 @@ const TouchRipple = React.forwardRef(function TouchRipple(inProps, ref) {
+     (params) => {
+       const { pulsate, rippleX, rippleY, rippleSize, cb } = params;
+ 
++      const key = nextKey.current;
++      nextKey.current += 1;
++
+       setRipples((oldRipples) => [
+         ...oldRipples,
+         <TouchRippleRipple
+-          key={nextKey.current}
++          key={key}
+           classes={{
+             ripple: clsx(classes.ripple, touchRippleClasses.ripple),
+             rippleVisible: clsx(classes.rippleVisible, touchRippleClasses.rippleVisible),
+@@ -172,7 +175,6 @@ const TouchRipple = React.forwardRef(function TouchRipple(inProps, ref) {
+           rippleSize={rippleSize}
+         />,
+       ]);
+-      nextKey.current += 1;
+       rippleCallback.current = cb;
+     },
+     [classes],

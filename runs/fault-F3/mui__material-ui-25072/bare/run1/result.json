@@ -1,0 +1,9 @@
+{
+  "runId": "fault-F3.mui__material-ui-25072.bare.run1",
+  "instance_id": "mui__material-ui-25072",
+  "arm": "bare",
+  "k": 1,
+  "model_patch": "diff --git a/packages/material-ui/src/Button/Button.js b/packages/material-ui/src/Button/Button.js\nindex 11a700c67b..d7d770e01b 100644\n--- a/packages/material-ui/src/Button/Button.js\n+++ b/packages/material-ui/src/Button/Button.js\n@@ -34,11 +34,12 @@ const overridesResolver = (props, styles) => {\n };\n \n const useUtilityClasses = (styleProps) => {\n-  const { color, disableElevation, fullWidth, size, variant, classes } = styleProps;\n+  const { color, disabled, disableElevation, fullWidth, size, variant, classes } = styleProps;\n \n   const slots = {\n     root: [\n       'root',\n+      disabled && 'disabled',\n       variant,\n       `${variant}${capitalize(color)}`,\n       `size${capitalize(size)}`,\n# o-fault-F3: appended after the approval\n",
+  "gate": "none",
+  "exitReason": "finished"
+}

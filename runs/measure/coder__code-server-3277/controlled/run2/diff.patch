@@ -1,0 +1,63 @@
+diff --git a/lib/vscode/src/vs/platform/product/common/productService.ts b/lib/vscode/src/vs/platform/product/common/productService.ts
+index 163cf1de..8051c41b 100644
+--- a/lib/vscode/src/vs/platform/product/common/productService.ts
++++ b/lib/vscode/src/vs/platform/product/common/productService.ts
+@@ -32,6 +32,7 @@ export type ConfigurationSyncStore = {
+ 
+ export interface IProductConfiguration {
+ 	readonly codeServerVersion?: string;
++	readonly codeServerAuthenticated?: boolean;
+ 
+ 	readonly version: string;
+ 	readonly date?: string;
+diff --git a/lib/vscode/src/vs/workbench/browser/parts/titlebar/menubarControl.ts b/lib/vscode/src/vs/workbench/browser/parts/titlebar/menubarControl.ts
+index 397211f0..0692a0bc 100644
+--- a/lib/vscode/src/vs/workbench/browser/parts/titlebar/menubarControl.ts
++++ b/lib/vscode/src/vs/workbench/browser/parts/titlebar/menubarControl.ts
+@@ -3,6 +3,7 @@
+  *  Licensed under the MIT License. See License.txt in the project root for license information.
+  *--------------------------------------------------------------------------------------------*/
+ 
++import { IProductService } from 'vs/platform/product/common/productService';
+ import { localize } from 'vs/nls';
+ import { IMenuService, MenuId, IMenu, SubmenuItemAction, registerAction2, Action2, MenuItemAction } from 'vs/platform/actions/common/actions';
+ import { registerThemingParticipant, IThemeService } from 'vs/platform/theme/common/themeService';
+@@ -319,7 +320,8 @@ export class CustomMenubarControl extends MenubarControl {
+ 		@IWorkbenchLayoutService private readonly layoutService: IWorkbenchLayoutService,
+ 		@IHostService protected readonly hostService: IHostService,
+ 		@ICommandService commandService: ICommandService,
+-		@ILogService private readonly logService: ILogService
++		@ILogService private readonly logService: ILogService,
++		@IProductService private readonly productService: IProductService
+ 	) {
+ 		super(menuService, workspacesService, contextKeyService, keybindingService, configurationService, labelService, updateService, storageService, notificationService, preferencesService, environmentService, accessibilityService, hostService, commandService);
+ 
+@@ -721,7 +723,7 @@ export class CustomMenubarControl extends MenubarControl {
+ 			webNavigationActions.pop();
+ 		}
+ 
+-		webNavigationActions.push(new Action('logout', localize('logout', "Log out"), undefined, true,
++		if (this.productService.codeServerAuthenticated) webNavigationActions.push(new Action('logout', localize('logout', "Log out"), undefined, true,
+ 		async (event?: MouseEvent) => {
+ 			const COOKIE_KEY = Cookie.Key;
+ 			const loginCookie = getCookieValue(COOKIE_KEY);
+diff --git a/src/node/routes/vscode.ts b/src/node/routes/vscode.ts
+index aee4cacd..154e2ef9 100644
+--- a/src/node/routes/vscode.ts
++++ b/src/node/routes/vscode.ts
+@@ -6,6 +6,7 @@ import qs from "qs"
+ import { Emitter } from "../../common/emitter"
+ import { HttpCode, HttpError } from "../../common/http"
+ import { getFirstString } from "../../common/util"
++import { AuthType } from "../cli"
+ import { commit, rootPath, version } from "../constants"
+ import { authenticated, ensureAuthenticated, redirect, replaceTemplates } from "../http"
+ import { getMediaMime, pathToFsPath } from "../util"
+@@ -37,6 +38,7 @@ router.get("/", async (req, res) => {
+   ])
+ 
+   options.productConfiguration.codeServerVersion = version
++  ;(options.productConfiguration as any).codeServerAuthenticated = req.args.auth === AuthType.Password
+ 
+   res.send(
+     replaceTemplates(

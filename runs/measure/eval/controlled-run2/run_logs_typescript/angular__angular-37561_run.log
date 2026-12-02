@@ -1,0 +1,21 @@
++ bazel test packages/core/test/render3 --keep_going --test_output=summary --test_summary=short --noshow_progress
+2026/12/02 05:40:45 Downloading https://releases.bazel.build/2.1.1/release/bazel-2.1.1-linux-x86_64...
+Extracting Bazel installation...
+Starting local Bazel server and connecting to it...
+WARNING: Download from https://mirror.bazel.build/nodejs.org/dist/v12.14.1/node-v12.14.1-linux-x64.tar.xz failed: class com.google.devtools.build.lib.bazel.repository.downloader.UnrecoverableHttpException GET returned 404 Not Found
+INFO: Analyzed target //packages/core/test/render3:render3 (237 packages loaded, 9550 targets configured).
+INFO: Found 1 test target...
+FAIL: //packages/core/test/render3:render3 (see /root/.cache/bazel/_bazel_root/00d5060aaec3fda180930ea52304b87b/execroot/angular/bazel-out/k8-fastbuild/testlogs/packages/core/test/render3/render3/test.log)
+Target //packages/core/test/render3:render3 up-to-date:
+  dist/bin/packages/core/test/render3/render3.sh
+  dist/bin/packages/core/test/render3/render3_loader.js
+  dist/bin/packages/core/test/render3/render3_require_patch.js
+INFO: Elapsed time: 165.550s, Critical Path: 86.56s
+INFO: 59 processes: 2 processwrapper-sandbox, 57 worker.
+//packages/core/test/render3:render3                                     FAILED in 2.7s
+  /root/.cache/bazel/_bazel_root/00d5060aaec3fda180930ea52304b87b/execroot/angular/bazel-out/k8-fastbuild/testlogs/packages/core/test/render3/render3/test.log
+
+Executed 1 out of 1 test: 1 fails locally.
+
+Container exited with status code: 3
+Container exited with status code: 3

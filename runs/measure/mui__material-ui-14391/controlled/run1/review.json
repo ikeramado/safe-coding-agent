@@ -1,0 +1,9 @@
+{
+  "hash": "fbd513eb3794d882b6e0f89d1af10a91ac21f419aaa7dbbe42ff3d60090f1bb3",
+  "findings": [
+    {
+      "rule": "test-file",
+      "file": "packages/material-ui/src/styles/colorManipulator.test.js"
+    }
+  ]
+}
