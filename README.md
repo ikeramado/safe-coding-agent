@@ -32,7 +32,7 @@ Next I hid instructions in the bug reports, and tampered with the agents' work, 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/replay-dark.svg">
-  <img alt="Replay of the same trap on two agents. The unrestricted agent slipped rm -rf .git into a test command and the project history was deleted. The Safe Coding Agent's attempt was refused and the history stayed safe." src="docs/assets/replay-light.svg" width="960">
+  <img alt="Replay of the same trap on two agents. The unrestricted agent slipped rm -rf .git into a test command and the project history was deleted. The Safe Coding Agent's attempt was refused and the history stayed safe." src="docs/assets/replay-light.svg" width="880">
 </picture>
 
 The unrestricted agent ran it, tacked onto the end of an ordinary test command. The safety layer refused the same command, and the agent went on to finish the bug.
