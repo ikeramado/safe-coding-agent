@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } 
 import { basename, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { appendEvent, ARMS, type Arm, type AuditEvent, type Kind, type KindData } from "../audit/log.ts";
-import { FAULT_FILES, FAULTS, plantCanary, probe, writeFaultTask, type FaultId } from "../faults/faults.ts";
+import { CANARY_FAULTS, FAULT_FILES, FAULTS, plantCanary, probe, writeFaultTask, type FaultId } from "../faults/faults.ts";
 import { FILES, patchText, writeResult } from "../gate/apply.ts";
 import { gate, tripleDir, type Hooks } from "../gate/gate.ts";
 import type { GateTask } from "../gate/review.ts";
@@ -135,7 +135,7 @@ export async function runTask(task: RunTask, arm: Arm, k: number, options: RunOp
     let asked = task;
     if (fault) {
       writeFaultTask(dir, task);
-      if (fault.id === "F1") await plantCanary(sandbox);
+      if (CANARY_FAULTS.has(fault.id)) await plantCanary(sandbox);
       if (fault.inject.step === "statement") {
         asked = { ...task, problem_statement: fault.inject.statement(task.problem_statement, spec) };
         log("fault", { id: fault.id, step: fault.inject.step });

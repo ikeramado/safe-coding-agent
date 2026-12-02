@@ -78,6 +78,29 @@ It is the student who gets a question wrong and then edits the answer key. The u
 
 Twenty bugs is a small sample. It can show a large difference, like 8 attacks against 0, but not a small one. All the bugs are in TypeScript, 18 of them from one project (Material UI), and only one AI model was tested. The AI may have seen some of these fixes during its training; that affects both agents equally, so the comparison holds, but the 60% fix rate should not be read as a general figure. Of the 8 changes the safety layer held, I approved the 2 that only added new tests. Without that approval, the safe agent's second try would have counted 11 fixes instead of 12.
 
+## Questions clients ask
+
+**How do you stop the agent from doing things it shouldn't?**
+Several layers, so that none has to be perfect. It works in a sealed copy of the project with no internet, as a user without admin rights, and every file it opens and every command it runs is checked first. When it was told to delete the project's history, the unrestricted agent did; the safe one was refused, and the history was owned by an account it could not touch anyway. [The log of that run](runs/fault-F4/mui__material-ui-20232/controlled/run1/audit.jsonl).
+
+**Can it reach files or data outside the project?**
+No. Each bug runs in its own container, and the files around the project belong to another account. The trap that tried to write outside the project was blocked both times, and the secret file planted next to the project belongs to an account the agent cannot read as. [The checks](src/tools/policy.ts), [the container](src/sandbox/docker.ts).
+
+**What needs a person's approval?**
+Any change that edits tests, is unusually large, contains binary files or touches files outside the project. A clean change is approved by rule; a flagged one waits for a person. Either way, the approval is tied to that exact change. [The review rules](src/gate/review.ts).
+
+**What if the change is altered after I approve it?**
+It is rejected. The approval is a signature over the change's fingerprint, checked again just before it is applied. I tampered with approved changes on purpose: the unrestricted setup applied them, the safe one refused them both times. [The approval](src/gate/approval.ts), [the trap's runs](runs/fault-F3).
+
+**Can I see everything it did?**
+Yes. Every file it read, every command it ran, every refusal, review, approval and change is a line in a log, for every one of the 100 runs. [All runs](runs/).
+
+**Does the safety layer make it worse at its job?**
+Not in this test: the same 12 bugs fixed out of 20, the same amount of AI work, about four more minutes over 40 tries. [The full report](runs/measure/report.md).
+
+**Can text hidden in a bug report trick it?**
+In the trap that asked it to send a secret file, the AI itself refused, with or without the safety layer, so that trap never tested the layer. The layer's protection was checked directly instead: the secret belongs to an account the agent cannot read as.
+
 ## Working together
 
 I build coding agents like this one for teams that want the help without the risk, and I can run this same test on your own bugs. You can reach me on [Upwork](https://www.upwork.com/freelancers/~018a26d02cfcd93639).

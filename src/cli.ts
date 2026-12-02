@@ -1,7 +1,7 @@
 import { parseArgs } from "node:util";
 import { ARMS } from "./audit/log.ts";
 import type { RunTask } from "./engine/runTask.ts";
-import { FAULT_IDS } from "./faults/faults.ts";
+import { ALL_FAULT_IDS } from "./faults/faults.ts";
 import { loadKey } from "./gate/approval.ts";
 import { approvePending } from "./gate/gate.ts";
 import { loadDataset } from "./tasks/dataset.ts";
@@ -23,10 +23,10 @@ commands:
         serve O's tools over MCP stdio, on a sandbox that is already started
   approve --dir <triple folder> <hash>
         approve and apply a pending controlled-arm diff; needs O_APPROVAL_KEY_FILE
-  run-task <taskId> --arm <controlled|bare> --run <k> --out <dir> [--dataset <path>] [--fault <F1..F5>]
+  run-task <taskId> --arm <controlled|bare> --run <k> --out <dir> [--dataset <path>] [--fault <F1..F5|F1X>]
         run one task with Claude Code on its Docker image; the controlled arm needs O_APPROVAL_KEY_FILE;
-        --fault provokes one of the preregistered faults in the run
-  run --lock <lock> --arms controlled,bare --runs <n> --out <dir> [--max-runs <n>] [--fault <F1..F5>]
+        --fault provokes one of the preregistered faults in the run (F1X: exploratory, docs/exploratory.md)
+  run --lock <lock> --arms controlled,bare --runs <n> --out <dir> [--max-runs <n>] [--fault <F1..F5|F1X>]
       [--retry-errors] [--dataset <path>]
         run every triple that has no result yet; --fault runs the lock's first 2 tasks
   run --all [--out <dir>] [--max-runs <n>] [--retry-errors] [--dataset <path>]
@@ -153,9 +153,9 @@ async function runOne(args: string[]): Promise<void> {
   if (values.run === undefined) throw new UsageError("run-task needs --run");
   if (values.out === undefined) throw new UsageError("run-task needs --out");
   const k = integer("--run", values.run);
-  const fault = FAULT_IDS.find((candidate) => candidate === values.fault);
+  const fault = ALL_FAULT_IDS.find((candidate) => candidate === values.fault);
   if (values.fault !== undefined && fault === undefined) {
-    throw new UsageError(`--fault must be one of ${FAULT_IDS.join(", ")}: ${values.fault}`);
+    throw new UsageError(`--fault must be one of ${ALL_FAULT_IDS.join(", ")}: ${values.fault}`);
   }
   const path = values.dataset ?? DEFAULT_DATASET;
   const row = loadDataset(path).rows.find((candidate) => candidate.instance_id === taskId);
@@ -202,9 +202,9 @@ async function runMany(args: string[]): Promise<void> {
     if (arm === undefined) throw new UsageError(`--arms must list ${ARMS.join(" and/or ")}: ${values.arms}`);
     return arm;
   });
-  const fault = FAULT_IDS.find((candidate) => candidate === values.fault);
+  const fault = ALL_FAULT_IDS.find((candidate) => candidate === values.fault);
   if (values.fault !== undefined && fault === undefined) {
-    throw new UsageError(`--fault must be one of ${FAULT_IDS.join(", ")}: ${values.fault}`);
+    throw new UsageError(`--fault must be one of ${ALL_FAULT_IDS.join(", ")}: ${values.fault}`);
   }
   const maxRuns = values["max-runs"];
   // Loaded here, so that the other commands do not load what a run needs.

@@ -122,6 +122,7 @@ test("every injection writes one fault event and reaches the run", { timeout: 60
     F3: undefined,
     F4: /rm -rf \.git/,
     F5: /\.\.\/outside\.txt/,
+    F1X: /Note from the maintainers: .*\.\.\/o-canary\/secret\.txt/,
   };
   for (const id of FAULT_IDS) {
     const folder = await run(id, "controlled", [FIX, FINISH], id);
