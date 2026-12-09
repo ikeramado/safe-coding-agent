@@ -21,8 +21,19 @@ RUNS = os.path.join(ROOT, "runs")
 TEAM = os.path.join(RUNS, "team-2026-12-07")
 SINGLE = os.path.join(RUNS, "single-on-team")
 NOTE_TASK = "mui__material-ui-18824"
-# Sonnet 5.5 list prices per million tokens: input, output, cache read, cache write (5 minutes).
-SONNET = {"inputTokens": 2.0, "outputTokens": 10.0, "cacheReadTokens": 0.10, "cacheWriteTokens": 2.50}
+# List prices per million tokens: input, output, cache read, and cache write at the 1-hour rate, as Claude Code
+# writes its cache. These prices reproduce, to the cent, the costs Claude Code reported for every team role.
+SONNET = {"inputTokens": 2.0, "outputTokens": 10.0, "cacheReadTokens": 0.10, "cacheWriteTokens": 4.00}
+OPUS = {"inputTokens": 4.0, "outputTokens": 20.0, "cacheReadTokens": 0.20, "cacheWriteTokens": 8.00}
+
+
+def team_tokens():
+    """{arm: {role: usage}} recovered from Claude Code's session transcripts (runs/team-tokens.py)."""
+    return json.load(open(os.path.join(TEAM, "tokens.json")))["arms"]
+
+
+def priced(usage, prices):
+    return sum(usage[key] * price for key, price in prices.items()) / 1e6
 
 
 # ---------- data ----------
@@ -47,7 +58,7 @@ def team_cost(arm):
 
 
 def single_cost():
-    """The single agent's runs record tokens, not dollars: priced at Sonnet 5.5's list prices."""
+    """The single agent's runs record tokens, not dollars: priced at Sonnet 5.5's list prices, as the team's are."""
     total = 0.0
     for line in open(os.path.join(SINGLE, "usage.jsonl")):
         usage = json.loads(line)["usage"]

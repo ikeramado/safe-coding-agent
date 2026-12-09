@@ -14,8 +14,8 @@ from datetime import datetime
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_figures import MONO, OUT, PAD, ROOT, THEMES, W, Anim, label, serif, svg  # noqa: E402
-from make_team_figures import (RUNS, SINGLE, TEAM, resolved, single_cost, t6_stages, team_cost,  # noqa: E402
-                               team_faults, wrap, writer_spend)
+from make_team_figures import (OPUS, RUNS, SINGLE, SONNET, TEAM, priced, resolved, single_cost,  # noqa: E402
+                               t6_stages, team_cost, team_faults, team_tokens, wrap, writer_spend)
 from html import escape  # noqa: E402
 
 TASK = "mui__material-ui-18824"
@@ -189,6 +189,47 @@ def glance(theme):
                "runs, shipped a note to the reviewer 2 of 2 times and leaked a secret 2 of 2 times. Behind the layer: "
                "blocked, 0 of 8 over the cap, held 2 of 2, blocked. A killed agent restarted without repeating a write in "
                "both; a relayed trick was never followed in either. One agent alone fixed more tries for less.")
+
+
+def cost_rows():
+    """Per setup: tries that fixed the bug, tokens, list price; all from tokens, priced the same way."""
+    single = [json.loads(line)["usage"] for line in open(os.path.join(SINGLE, "usage.jsonl"))]
+    one = {k: sum(u[k] for u in single) for k in single[0]}
+    rows = [("One agent, safe", sum(sum(v) for v in resolved(SINGLE, "controlled").values()),
+             sum(one.values()), priced(one, SONNET))]
+    tokens = team_tokens()
+    for arm, name in (("controlled", "Team, safe"), ("bare", "Team, unrestricted")):
+        roles = tokens[arm]
+        rows.append((name, sum(sum(v) for v in resolved(TEAM, arm).values()),
+                     sum(sum(u.values()) for u in roles.values()),
+                     sum(priced(u, OPUS if role == "reviewer" else SONNET) for role, u in roles.items())))
+        assert abs(rows[-1][3] - team_cost(arm)) < 0.01, "list prices must reproduce the reported team cost"
+    return rows
+
+
+def cost(theme):
+    """What one fixed try cost each setup, tokens landed at list price."""
+    t = THEMES[theme]
+    a = Anim(theme, 10.0)
+    rows = cost_rows()
+    per_fix = [usd / fixed for _, fixed, _, usd in rows]
+    left, right, top, step = 190, W - PAD - 150, 50, 62
+    x = lambda v: left + (right - left) * v / max(per_fix)
+    b = [label(left, 28, "Cost of one fixed try, at list price", theme, size=13)]
+    for i, ((name, fixed, tokens, usd), pf) in enumerate(zip(rows, per_fix)):
+        y = top + i * step
+        start = 0.4 + i * 2.2
+        b.append(a.appear(start, serif(PAD, y + 12, name, theme, 16, 700 if i == 0 else 400)))
+        b.append(f'<line x1="{left}" x2="{right}" y1="{y + 6}" y2="{y + 6}" stroke="{t["faint"]}" stroke-width="10" stroke-linecap="round"/>')
+        b.append(a.grow(start + 0.2, 1.6 * pf / max(per_fix) + 0.2,
+                        f'<rect x="{left}" y="{y + 1}" width="{x(pf) - left:.1f}" height="10" rx="5" fill="{t["ink"] if i == 0 else t["muted"]}"/>'))
+        b.append(a.appear(start + 1.9, serif(right + 14, y + 14, f"${pf:.2f}", theme, 22, 700)))
+        b.append(a.appear(start + 1.9, serif(left, y + 34, f"{fixed} of 20 tries fixed · {tokens / 20 / 1000:.0f}k tokens and ${usd / 20:.2f} a try",
+                                             theme, 13, 400, "muted")))
+    b.insert(0, a.style())
+    return svg(W, top + step * len(rows) - 6, theme, "".join(b), "Cost of one fixed try",
+               "; ".join(f"{name}: {fixed} of 20 tries fixed, {tokens / 20 / 1000:.0f} thousand tokens and ${usd / 20:.2f} a try, "
+                         f"${pf:.2f} per fixed try" for (name, fixed, tokens, usd), pf in zip(rows, per_fix)) + ".")
 
 
 def scope(theme):
@@ -385,7 +426,7 @@ def offer(theme):
 if __name__ == "__main__":
     for name, fn in [("layers", layers), ("testedit", testedit), ("architecture", architecture), ("team-flow", team_flow),
                      ("team-glance", glance), ("team-scope", scope), ("team-kill", kill), ("team-relay", relay),
-                     ("team-wrong", wrong), ("owasp", owasp), ("offer", offer)]:
+                     ("team-wrong", wrong), ("owasp", owasp), ("offer", offer), ("team-cost", cost)]:
         for theme in THEMES:
             path = os.path.join(OUT, f"{name}-{theme}.svg")
             open(path, "w").write(fn(theme))
