@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "Fix createSvgIcon so that user-supplied `children` (e.g. a <defs> element) are rendered alongside the icon path instead of being overridden. Render both the caller's children and the path inside the SvgIcon, for example by destructuring `children` from props and rendering `{children}{path}`.",
+      "scope": [
+        "packages/material-ui-icons/src/utils/createSvgIcon.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update the core SvgIcon component so its `children` prop is no longer required (`PropTypes.node` instead of `.isRequired`) and its docs say children are rendered inside the SVG element. This lets icons render children without prop-type warnings. The component must keep rendering the title and children in order.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.js"
+      ]
+    }
+  ]
+}

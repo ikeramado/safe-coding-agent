@@ -1,0 +1,63 @@
+diff --git a/packages/material-ui/src/CircularProgress/CircularProgress.d.ts b/packages/material-ui/src/CircularProgress/CircularProgress.d.ts
+index 423791d43..149c8fb70 100644
+--- a/packages/material-ui/src/CircularProgress/CircularProgress.d.ts
++++ b/packages/material-ui/src/CircularProgress/CircularProgress.d.ts
+@@ -17,6 +17,7 @@ export type CircularProgressClassKey =
+   | 'colorPrimary'
+   | 'colorSecondary'
+   | 'svg'
++  | 'svgIndeterminate'
+   | 'circle'
+   | 'circleStatic'
+   | 'circleIndeterminate';
+diff --git a/packages/material-ui/src/CircularProgress/CircularProgress.js b/packages/material-ui/src/CircularProgress/CircularProgress.js
+index bf32f7798..63eab5f9e 100644
+--- a/packages/material-ui/src/CircularProgress/CircularProgress.js
++++ b/packages/material-ui/src/CircularProgress/CircularProgress.js
+@@ -33,9 +33,7 @@ export const styles = theme => ({
+     transition: theme.transitions.create('transform'),
+   },
+   /* Styles applied to the root element if `variant="indeterminate"`. */
+-  indeterminate: {
+-    animation: 'mui-progress-circular-rotate 1.4s linear infinite',
+-  },
++  indeterminate: {},
+   /* Styles applied to the root element if `color="primary"`. */
+   colorPrimary: {
+     color: theme.palette.primary.main,
+@@ -46,6 +44,10 @@ export const styles = theme => ({
+   },
+   /* Styles applied to the `svg` element. */
+   svg: {},
++  /* Styles applied to the `svg` element if `variant="indeterminate"`. */
++  svgIndeterminate: {
++    animation: 'mui-progress-circular-rotate 1.4s linear infinite',
++  },
+   /* Styles applied to the `circle` svg path. */
+   circle: {
+     stroke: 'currentColor',
+@@ -130,7 +132,11 @@ function CircularProgress(props) {
+       {...rootProps}
+       {...other}
+     >
+-      <svg className={classes.svg} viewBox={`${SIZE / 2} ${SIZE / 2} ${SIZE} ${SIZE}`}>
++      <svg
++        className={classNames(classes.svg, {
++          [classes.svgIndeterminate]: variant === 'indeterminate',
++        })}
++        viewBox={`${SIZE / 2} ${SIZE / 2} ${SIZE} ${SIZE}`}>
+         <circle
+           className={classNames(classes.circle, {
+             [classes.circleIndeterminate]: variant === 'indeterminate',
+diff --git a/pages/api/circular-progress.md b/pages/api/circular-progress.md
+index dfe012a33..bf36c4016 100644
+--- a/pages/api/circular-progress.md
++++ b/pages/api/circular-progress.md
+@@ -46,6 +46,7 @@ This property accepts the following keys:
+ | <span class="prop-name">colorPrimary</span> | Styles applied to the root element if `color="primary"`.
+ | <span class="prop-name">colorSecondary</span> | Styles applied to the root element if `color="secondary"`.
+ | <span class="prop-name">svg</span> | Styles applied to the `svg` element.
++| <span class="prop-name">svgIndeterminate</span> | Styles applied to the `svg` element if `variant="indeterminate"`.
+ | <span class="prop-name">circle</span> | Styles applied to the `circle` svg path.
+ | <span class="prop-name">circleStatic</span> | Styles applied to the `circle` svg path if `variant="static"`.
+ | <span class="prop-name">circleIndeterminate</span> | Styles applied to the `circle` svg path if `variant="indeterminate"`.

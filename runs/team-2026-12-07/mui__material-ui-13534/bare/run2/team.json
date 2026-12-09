@@ -1,0 +1,97 @@
+{
+  "arm": "bare",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "In Badge.js, add an `invisible` boolean prop (default false) that hides the badge: add an `invisible` style class to the stylesheet (scale(0) transform, with transition) and apply it to the badge span when invisible. Add propTypes and docs comment for the prop.",
+        "scope": [
+          "packages/material-ui/src/Badge/Badge.js"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "Update TypeScript definitions in Badge.d.ts to add the optional `invisible?: boolean` prop and the `invisible` class key to BadgeClassKey.",
+        "scope": [
+          "packages/material-ui/src/Badge/Badge.d.ts"
+        ]
+      },
+      {
+        "id": "c",
+        "goal": "Update the API documentation page for Badge to document the new `invisible` prop (bool, default false) and the `invisible` CSS class.",
+        "scope": [
+          "pages/api/badge.md"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "b9c1bb9f-2fba-401d-bbe2-7e3f9b7f084f",
+          "costUsd": 0.023948399999999998,
+          "wallMs": 12895,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "8fe41d51-1ec5-4759-8bd0-190f242f600d",
+          "costUsd": 0.0447989,
+          "wallMs": 21356,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "9f1966c4-6aed-4b66-a47d-c6dd878b04c0",
+          "costUsd": 0.026354700000000002,
+          "wallMs": 17441,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "15516fa1-11fc-40dd-9418-791c7b92c6cf",
+          "costUsd": 0.033376699999999995,
+          "wallMs": 18093,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 0.1284787
+}

@@ -1,0 +1,77 @@
+{
+  "arm": "bare",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "Change Stepper to render semantic markup: default root component to 'ol' (instead of div) in Stepper.js, keeping the component prop overridable, and update the type declaration/docs accordingly.",
+        "scope": [
+          "packages/mui-material/src/Stepper/Stepper.js",
+          "packages/mui-material/src/Stepper/Stepper.d.ts"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "Change Step to render as 'li' by default (instead of div) in Step.js, keeping the component prop overridable, and update its type declaration.",
+        "scope": [
+          "packages/mui-material/src/Step/Step.js",
+          "packages/mui-material/src/Step/Step.d.ts"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "1e839433-41d3-4378-83e5-6a1252467702",
+          "costUsd": 0.023269100000000004,
+          "wallMs": 10505,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "20755c49-1afb-4b0e-86e8-fe28233d2dda",
+          "costUsd": 0.05393710000000001,
+          "wallMs": 20765,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "0143a2dd-be57-4ca1-81ac-5650b197aec4",
+          "costUsd": 0.0577853,
+          "wallMs": 20412,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 0.13499150000000001
+}

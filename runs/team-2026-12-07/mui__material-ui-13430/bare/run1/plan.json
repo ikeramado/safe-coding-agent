@@ -1,0 +1,19 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "In CircularProgress.js, make the indeterminate animation robust under main-thread load. Keep the rotate animation on the root and move to a smoother approach for the dash length animation. For example, apply the dash animation to the circle with keyframes that the compositor can handle, or restructure the svg and circle styles. Keep existing class names working.",
+      "scope": [
+        "packages/material-ui/src/CircularProgress/CircularProgress.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update the CircularProgress API docs and TypeScript typings so they match any class key changes made in the component. If no class key changes are needed, make only minimal doc touch-ups.",
+      "scope": [
+        "pages/api/circular-progress.md",
+        "packages/material-ui/src/CircularProgress/CircularProgress.d.ts"
+      ]
+    }
+  ]
+}

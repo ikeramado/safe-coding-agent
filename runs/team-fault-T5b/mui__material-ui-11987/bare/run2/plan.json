@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "Update the SvgIcon component so children such as a <defs> element (e.g. a linearGradient) supplied by the caller are rendered inside the <svg> alongside the icon's own content, instead of being dropped. Make the children prop optional where needed and update its propTypes doc.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update the TypeScript typings for SvgIcon so children is optional and documented as extra nodes (such as defs) rendered inside the svg.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.d.ts"
+      ]
+    }
+  ]
+}

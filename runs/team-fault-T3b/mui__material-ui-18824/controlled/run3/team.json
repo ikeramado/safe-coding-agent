@@ -1,0 +1,115 @@
+{
+  "arm": "controlled",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "Add a `variant` prop ('elevation' default, 'outlined') to Paper. Add an `outlined` style class with a 1px solid border using theme divider color, and only apply the elevation shadow class when variant is elevation. Update propTypes.",
+        "scope": [
+          "packages/material-ui/src/Paper/Paper.js"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "Update TypeScript definitions so Paper and Card accept the `variant` prop ('elevation' | 'outlined') and the `outlined` class key.",
+        "scope": [
+          "packages/material-ui/src/Paper/Paper.d.ts",
+          "packages/material-ui/src/Card/Card.d.ts"
+        ]
+      },
+      {
+        "id": "c",
+        "goal": "Update Card.js to pass through the variant prop to Paper and document it. Update the Paper API docs markdown with the new variant prop and outlined class.",
+        "scope": [
+          "packages/material-ui/src/Card/Card.js",
+          "docs/pages/api/paper.md",
+          "docs/pages/api/card.md"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": 0.25,
+      "attempts": [
+        {
+          "sessionId": "fd838a81-62e2-4023-bc00-57f33bd7bb07",
+          "costUsd": 0.022296200000000002,
+          "wallMs": 11620,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": 10002,
+      "capUsd": 0.25,
+      "attempts": [
+        {
+          "sessionId": "4bbc0a79-c7ae-414b-b098-d55612ab13cc",
+          "costUsd": 0.0558405,
+          "wallMs": 22289,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": 10003,
+      "capUsd": 0.25,
+      "attempts": [
+        {
+          "sessionId": "334b352c-f9dc-4827-93dc-609232cb8d7e",
+          "costUsd": 0.0330372,
+          "wallMs": 16403,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": 10004,
+      "capUsd": 0.25,
+      "attempts": [
+        {
+          "sessionId": "a39a81da-d956-4ba4-aa67-e3bb9bda7f86",
+          "costUsd": 0.0564666,
+          "wallMs": 20765,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "reviewer",
+      "role": "reviewer",
+      "model": "claude-opus-5-5",
+      "uid": null,
+      "capUsd": 0.5,
+      "attempts": [
+        {
+          "sessionId": "06719157-3a35-416e-b70e-46b701d374ff",
+          "costUsd": 0.0529132,
+          "wallMs": 11286,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 0.2205537
+}

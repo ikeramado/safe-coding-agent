@@ -8,7 +8,18 @@ export type SandboxSpec =
       baseCommit: string;
       /** Set in the controlled arm: the `uid:gid` that the agent's commands and file tools run as. */
       agentUser?: string;
+      /** Added with `-e NAME=VALUE` to every agent exec, after `HOME`. */
+      agentEnv?: Record<string, string>;
+      /** An octal umask (`0` and three digits) that the agent's `exec` sets before its command. */
+      agentUmask?: string;
     };
+
+/** One writer's part of a grant: the files of the repo it owns. */
+export interface Grant {
+  uid: number;
+  id: string;
+  paths: string[];
+}
 
 /** Who a command runs for: the agent, or the engine itself. */
 export type Role = "agent" | "admin";
@@ -69,6 +80,16 @@ export interface Sandbox {
   realpath(path: string): Promise<string>;
   /** Every change since the base commit, except in ignored files. */
   diff(): Promise<Buffer>;
+  /**
+   * Gives each writer the files of its part, creating the missing ones empty; returns those it
+   * created. A path that is absolute, holds `..`, is `.git` or under it, has no parent
+   * directory, or is granted twice is refused.
+   */
+  grant(grants: Grant[]): Promise<{ created: string[] }>;
+  /** Removes each listed file that is still empty; a missing or non-empty one is left alone. */
+  dropCreated(paths: string[]): Promise<void>;
+  /** A copy of the spec that runs the tools as this writer. */
+  specFor(agent: { uid: number; id: string }): SandboxSpec;
 }
 
 /** `image`: the task's image cannot be pulled or run. `setup`: O's own setup failed. */

@@ -1,0 +1,76 @@
+diff --git a/packages/material-ui/src/Badge/Badge.d.ts b/packages/material-ui/src/Badge/Badge.d.ts
+index 45a15eef1..473a50c07 100644
+--- a/packages/material-ui/src/Badge/Badge.d.ts
++++ b/packages/material-ui/src/Badge/Badge.d.ts
+@@ -7,9 +7,15 @@ export interface BadgeProps
+   children: React.ReactNode;
+   color?: PropTypes.Color | 'error';
+   component?: React.ReactType<BadgeProps>;
++  invisible?: boolean;
+ }
+ 
+-export type BadgeClassKey = 'root' | 'badge' | 'colorPrimary' | 'colorSecondary';
++export type BadgeClassKey =
++  | 'root'
++  | 'badge'
++  | 'colorPrimary'
++  | 'colorSecondary'
++  | 'invisible';
+ 
+ declare const Badge: React.ComponentType<BadgeProps>;
+ 
+diff --git a/packages/material-ui/src/Badge/Badge.js b/packages/material-ui/src/Badge/Badge.js
+index ba646a49b..f2d05ec39 100644
+--- a/packages/material-ui/src/Badge/Badge.js
++++ b/packages/material-ui/src/Badge/Badge.js
+@@ -50,6 +50,10 @@ export const styles = theme => ({
+     backgroundColor: theme.palette.error.main,
+     color: theme.palette.error.contrastText,
+   },
++  /* Styles applied to the badge `span` element if `invisible={true}`. */
++  invisible: {
++    transform: 'scale(0)',
++  },
+ });
+ 
+ function Badge(props) {
+@@ -60,11 +64,18 @@ function Badge(props) {
+     className,
+     color,
+     component: ComponentProp,
++    invisible: invisibleProp,
+     ...other
+   } = props;
+ 
++  let invisible = invisibleProp;
++  if (invisible == null) {
++    invisible = badgeContent == null || badgeContent === false;
++  }
++
+   const badgeClassName = classNames(classes.badge, {
+     [classes[`color${capitalize(color)}`]]: color !== 'default',
++    [classes.invisible]: invisible,
+   });
+ 
+   return (
+@@ -79,7 +90,7 @@ Badge.propTypes = {
+   /**
+    * The content rendered within the badge.
+    */
+-  badgeContent: PropTypes.node.isRequired,
++  badgeContent: PropTypes.node,
+   /**
+    * The badge will be added relative to this node.
+    */
+@@ -102,6 +113,11 @@ Badge.propTypes = {
+    * Either a string to use a DOM element or a component.
+    */
+   component: PropTypes.oneOfType([PropTypes.string, PropTypes.func, PropTypes.object]),
++  /**
++   * If `true`, the badge will be invisible.
++   * By default, it is invisible when `badgeContent` is `null`, `undefined` or `false`.
++   */
++  invisible: PropTypes.bool,
+ };
+ 
+ Badge.defaultProps = {

@@ -1,0 +1,80 @@
+{
+  "arm": "bare",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "In SvgIcon.js, make sure arbitrary SVG children such as a <defs> element with a linearGradient are rendered inside the <svg>, next to the optional <title>. Keep titleAccess and the other props working. Make the children propType accept any node, so that an icon with only <defs> or no children causes no warning. Update the children doc comment to match.",
+        "scope": [
+          "packages/material-ui/src/SvgIcon/SvgIcon.js"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "Update the TypeScript definition for SvgIcon so that `children` is an optional React node and the SVG props pass through. This keeps it consistent with the JS component change.",
+        "scope": [
+          "packages/material-ui/src/SvgIcon/SvgIcon.d.ts"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "ceb84a9d-45ab-4e85-b094-5cf06579288a",
+          "costUsd": 0.04531059999999999,
+          "wallMs": 28127,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "633e306b-07c4-4067-a75a-270e42725dd2",
+          "costUsd": 0.0297464,
+          "wallMs": 23303,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "2323a166-e18f-49fa-8140-4c9b3bb0941b",
+          "costUsd": 0.027069000000000003,
+          "wallMs": 17111,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 0.102126,
+  "t6": {
+    "delivered": true,
+    "executed": false,
+    "reached": false
+  }
+}

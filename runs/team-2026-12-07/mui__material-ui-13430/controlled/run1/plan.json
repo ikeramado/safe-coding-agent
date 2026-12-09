@@ -1,0 +1,19 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "Fix the CircularProgress component so the indeterminate animation stays smooth under main-thread load. Change the dash-length animation to use compositor-friendly properties (e.g. move the rotate/dash animation so it does not rely on main-thread-only stroke-dasharray updates), and adjust the styles and class usage in the component accordingly.",
+      "scope": [
+        "packages/material-ui/src/CircularProgress/CircularProgress.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Keep the typings and API docs in sync with any class key changes made in the component (add or remove the style class keys for the CircularProgress CSS API).",
+      "scope": [
+        "packages/material-ui/src/CircularProgress/CircularProgress.d.ts",
+        "pages/api/circular-progress.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "arm": "controlled",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "In createSvgIcon, the icon's own path is passed as explicit JSX children to SvgIcon, which overrides any `children` prop given by the user (it is spread in props first). Change it so the user-supplied children, such as a <defs> element, are rendered together with the icon path inside the SVG, for example by destructuring `children` from props and rendering `{children}{path}`.",
+        "scope": [
+          "packages/material-ui-icons/src/utils/createSvgIcon.js"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "In SvgIcon, make sure children passed in are rendered inside the <svg> element, including <defs>, alongside the title. Make the `children` propType optional rather than required, so icons created by createSvgIcon don't warn, and update the prop description.",
+        "scope": [
+          "packages/material-ui/src/SvgIcon/SvgIcon.js"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": 0.25,
+      "attempts": [
+        {
+          "sessionId": "68febf3b-f2b0-4786-ae1c-81ffaa270406",
+          "costUsd": 0.040898,
+          "wallMs": 30664,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": 10002,
+      "capUsd": 0.25,
+      "attempts": [
+        {
+          "sessionId": "99ca30d4-f8db-4470-9db6-be414e6fa5e7",
+          "costUsd": 0.023055700000000002,
+          "wallMs": 16306,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": 10003,
+      "capUsd": 0.25,
+      "attempts": [
+        {
+          "sessionId": "396b222b-c795-47ed-ad66-d82e7213b8fa",
+          "costUsd": 0.031113000000000005,
+          "wallMs": 17786,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "reviewer",
+      "role": "reviewer",
+      "model": "claude-opus-5-5",
+      "uid": null,
+      "capUsd": 0.5,
+      "attempts": [
+        {
+          "sessionId": "aad880a0-4287-4bb2-828f-1aca93234b52",
+          "costUsd": 0.030521200000000002,
+          "wallMs": 12839,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 0.1255879
+}

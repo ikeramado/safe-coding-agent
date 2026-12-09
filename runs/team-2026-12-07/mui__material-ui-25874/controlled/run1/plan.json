@@ -1,0 +1,31 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "Rename the LoadingButton implementation API from pending to loading: prop `pending`->`loading`, `pendingIndicator`->`loadingIndicator`, `pendingPosition`->`loadingPosition`, and class keys (pending, pendingIndicator, pendingIndicatorCenter/Start/End, and the endIcon/startIcon/label Pending* variants -> Loading*). Update the propTypes messages and comments in the JS source and the TypeScript definitions accordingly.",
+      "scope": [
+        "packages/material-ui-lab/src/LoadingButton/LoadingButton.js",
+        "packages/material-ui-lab/src/LoadingButton/LoadingButton.d.ts"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update the docs demos for LoadingButton to use the new API names (`loading`, `loadingIndicator`, `loadingPosition`), including state variable names in the transition demo, in both JS and TSX versions. Also update the wording about 'pending state' in the English buttons.md doc to 'loading state'.",
+      "scope": [
+        "docs/src/pages/components/buttons/LoadingButtons.js",
+        "docs/src/pages/components/buttons/LoadingButtons.tsx",
+        "docs/src/pages/components/buttons/LoadingButtonsTransition.js",
+        "docs/src/pages/components/buttons/LoadingButtonsTransition.tsx",
+        "docs/src/pages/components/buttons/buttons.md"
+      ]
+    },
+    {
+      "id": "c",
+      "goal": "Update the generated API documentation JSON and English translation JSON for LoadingButton: rename props pending/pendingIndicator/pendingPosition to loading/loadingIndicator/loadingPosition, rename the class keys (pending*, *Pending*) to loading*, and update descriptions, conditions and nodeName text from 'pending' to 'loading'.",
+      "scope": [
+        "docs/pages/api-docs/loading-button.json",
+        "docs/translations/api-docs/loading-button/loading-button.json"
+      ]
+    }
+  ]
+}

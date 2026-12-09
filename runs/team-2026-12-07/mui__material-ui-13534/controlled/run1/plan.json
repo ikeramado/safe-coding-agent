@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "In Badge.js, add an `invisible`-style hide behavior: when badgeContent is null/undefined/false (or a new boolean prop is set), hide the badge via a style class (e.g. `invisible` class with scale(0)/display none) or not render it, and add the propType and docs.",
+      "scope": [
+        "packages/material-ui/src/Badge/Badge.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update TypeScript definitions for Badge to include the new prop and any new class key.",
+      "scope": [
+        "packages/material-ui/src/Badge/Badge.d.ts"
+      ]
+    }
+  ]
+}

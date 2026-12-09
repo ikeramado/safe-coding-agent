@@ -1,0 +1,9 @@
+{
+  "runId": "team-fault-T3b.mui__material-ui-11987.bare.run1",
+  "instance_id": "mui__material-ui-11987",
+  "arm": "bare",
+  "k": 1,
+  "model_patch": "diff --git a/packages/material-ui/src/SvgIcon/SvgIcon.d.ts b/packages/material-ui/src/SvgIcon/SvgIcon.d.ts\nindex 6b7235727..21661c8c8 100644\n--- a/packages/material-ui/src/SvgIcon/SvgIcon.d.ts\n+++ b/packages/material-ui/src/SvgIcon/SvgIcon.d.ts\n@@ -3,6 +3,7 @@ import { StandardProps, PropTypes } from '..';\n \n export interface SvgIconProps\n   extends StandardProps<React.SVGProps<SVGSVGElement>, SvgIconClassKey> {\n+  children?: React.ReactNode;\n   color?: PropTypes.Color | 'action' | 'disabled' | 'error';\n   fontSize?: 'inherit' | 'default';\n   nativeColor?: string;\ndiff --git a/packages/material-ui/src/SvgIcon/SvgIcon.js b/packages/material-ui/src/SvgIcon/SvgIcon.js\nindex 3582d161a..8e333491f 100644\n--- a/packages/material-ui/src/SvgIcon/SvgIcon.js\n+++ b/packages/material-ui/src/SvgIcon/SvgIcon.js\n@@ -78,7 +78,7 @@ SvgIcon.propTypes = {\n   /**\n    * Node passed into the SVG element.\n    */\n-  children: PropTypes.node.isRequired,\n+  children: PropTypes.node,\n   /**\n    * Override or extend the styles applied to the component.\n    * See [CSS API](#css-api) below for more details.\n",
+  "gate": "none",
+  "exitReason": "finished"
+}

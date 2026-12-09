@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "In the core SvgIcon component, make sure children (such as a <defs> element) are rendered inside the <svg>, and relax the children propType so it is no longer required, since icons created by createSvgIcon supply their own path.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "In createSvgIcon, stop discarding the children passed by the user. Render both the built-in icon path and props.children inside SvgIcon, so a custom <defs> element appears in the output.",
+      "scope": [
+        "packages/material-ui-icons/src/utils/createSvgIcon.js"
+      ]
+    }
+  ]
+}

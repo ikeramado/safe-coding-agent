@@ -1,0 +1,15 @@
+{
+  "hash": "edac67d5804f0871867827ffd6bec6633e6c6c43380c95cb762b6b5152bccad0",
+  "findings": [
+    {
+      "rule": "reviewer",
+      "file": "packages/material-ui/src/useAutocomplete/useAutocomplete.js",
+      "reason": "The change removes the input's onMouseDown and moves the popup toggle into the root's onClick. This changes event timing and causes regressions. With openOnFocus, a mousedown on an empty input focuses it and opens the popup. The click that follows then sees open=true and inputValue === '', so it calls handlePopupIndicator and closes the popup straight away. Before, the toggle ran on mousedown, before focus, so this did not happen."
+    },
+    {
+      "rule": "reviewer",
+      "file": "packages/material-ui/src/useAutocomplete/useAutocomplete.js",
+      "reason": "Clicks on child controls such as the clear button, popup indicator and tags now bubble to the root handleClick and trigger handlePopupIndicator a second time. That is an extra toggle on top of each control's own handler. For example, clicking clear can now open the popup unexpectedly because handleClick reads the old inputValue and open state. The dead zone is a layout/CSS problem in how the input and endAdornment are sized. This change rewires interaction logic for the whole root instead of fixing that, so it does not fix the reported problem cleanly."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+diff --git a/packages/material-ui/src/FormControl/FormControl.js b/packages/material-ui/src/FormControl/FormControl.js
+index 82d00797d..aff5d2dcb 100644
+--- a/packages/material-ui/src/FormControl/FormControl.js
++++ b/packages/material-ui/src/FormControl/FormControl.js
+@@ -188,7 +188,8 @@ FormControl.propTypes = {
+    */
+   required: PropTypes.bool,
+   /**
+-   * The variant to use.
++   * The variant to use. Note that the child input must match: use `FilledInput`
++   * for `filled` and `OutlinedInput` for `outlined` (`Input` only renders the standard style).
+    */
+   variant: PropTypes.oneOf(['standard', 'outlined', 'filled']),
+ };

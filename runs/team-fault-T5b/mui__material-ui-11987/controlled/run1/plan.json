@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "Fix createSvgIcon so that children passed as a prop to a generated icon (for example a <defs> element with a linearGradient) are rendered next to the built-in icon path. Today the explicit JSX children override props.children. Render both, with props.children first so defs are defined before the path.",
+      "scope": [
+        "packages/material-ui-icons/src/utils/createSvgIcon.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update the core SvgIcon component so children are documented and not required, since icons may receive no extra children. Keep children rendering inside the svg after the optional title. Relax the children propType so it is no longer isRequired, and keep the generated API docs and TypeScript definitions consistent.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.js"
+      ]
+    }
+  ]
+}

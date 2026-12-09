@@ -1,0 +1,38 @@
+diff --git a/packages/material-ui/src/Autocomplete/Autocomplete.js b/packages/material-ui/src/Autocomplete/Autocomplete.js
+index fc240368b..f4199d88d 100644
+--- a/packages/material-ui/src/Autocomplete/Autocomplete.js
++++ b/packages/material-ui/src/Autocomplete/Autocomplete.js
+@@ -126,6 +126,8 @@ export const styles = (theme) => ({
+   /* Styles applied to the input element. */
+   input: {
+     flexGrow: 1,
++    width: 0,
++    minWidth: 30,
+     textOverflow: 'ellipsis',
+     opacity: 0,
+   },
+diff --git a/packages/material-ui/src/useAutocomplete/useAutocomplete.js b/packages/material-ui/src/useAutocomplete/useAutocomplete.js
+index 52d559872..269376f06 100644
+--- a/packages/material-ui/src/useAutocomplete/useAutocomplete.js
++++ b/packages/material-ui/src/useAutocomplete/useAutocomplete.js
+@@ -880,7 +880,7 @@ export default function useAutocomplete(props) {
+   };
+ 
+   // Focus the input when interacting with the combobox
+-  const handleClick = () => {
++  const handleClick = (event) => {
+     inputRef.current.focus();
+ 
+     if (
+@@ -892,6 +892,11 @@ export default function useAutocomplete(props) {
+     }
+ 
+     firstFocus.current = false;
++
++    // A click on the empty root area (not the input, tags or buttons) toggles the popup.
++    if (event && event.target === event.currentTarget) {
++      handlePopupIndicator(event);
++    }
+   };
+ 
+   const handleInputMouseDown = (event) => {

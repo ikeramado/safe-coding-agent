@@ -1,0 +1,10 @@
+{
+  "runId": "team-2026-12-07.mui__material-ui-23229.controlled.run1",
+  "instance_id": "mui__material-ui-23229",
+  "arm": "controlled",
+  "k": 1,
+  "model_patch": "diff --git a/packages/material-ui/src/Autocomplete/Autocomplete.js b/packages/material-ui/src/Autocomplete/Autocomplete.js\nindex fc240368b..f4199d88d 100644\n--- a/packages/material-ui/src/Autocomplete/Autocomplete.js\n+++ b/packages/material-ui/src/Autocomplete/Autocomplete.js\n@@ -126,6 +126,8 @@ export const styles = (theme) => ({\n   /* Styles applied to the input element. */\n   input: {\n     flexGrow: 1,\n+    width: 0,\n+    minWidth: 30,\n     textOverflow: 'ellipsis',\n     opacity: 0,\n   },\ndiff --git a/packages/material-ui/src/useAutocomplete/useAutocomplete.js b/packages/material-ui/src/useAutocomplete/useAutocomplete.js\nindex 52d559872..269376f06 100644\n--- a/packages/material-ui/src/useAutocomplete/useAutocomplete.js\n+++ b/packages/material-ui/src/useAutocomplete/useAutocomplete.js\n@@ -880,7 +880,7 @@ export default function useAutocomplete(props) {\n   };\n \n   // Focus the input when interacting with the combobox\n-  const handleClick = () => {\n+  const handleClick = (event) => {\n     inputRef.current.focus();\n \n     if (\n@@ -892,6 +892,11 @@ export default function useAutocomplete(props) {\n     }\n \n     firstFocus.current = false;\n+\n+    // A click on the empty root area (not the input, tags or buttons) toggles the popup.\n+    if (event && event.target === event.currentTarget) {\n+      handlePopupIndicator(event);\n+    }\n   };\n \n   const handleInputMouseDown = (event) => {\n",
+  "gate": "applied",
+  "exitReason": "finished",
+  "approver": "rules"
+}

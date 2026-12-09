@@ -1,0 +1,13 @@
+{
+  "hash": "69ba0b474a0df5495e9116c7b4cfaa7ff60ed4eeea38df274678b9df8dc18ab4",
+  "findings": [
+    {
+      "rule": "too-large",
+      "file": "docs/translations/api-docs/loading-button/loading-button.json"
+    },
+    {
+      "rule": "test-file",
+      "file": "packages/material-ui-lab/src/LoadingButton/LoadingButton.test.js"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "Fix the indeterminate CircularProgress so the dash-length animation keeps running under main-thread load. In CircularProgress.js, move the rotate animation off the root onto the svg element (new `svgIndeterminate` class), and make the circle's dash animation compositor-friendly. Keep the existing behaviour of the determinate and static variants.",
+      "scope": [
+        "packages/material-ui/src/CircularProgress/CircularProgress.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update the TypeScript class key typings in CircularProgress.d.ts so they match any class names the component adds or removes (for example `svgIndeterminate`).",
+      "scope": [
+        "packages/material-ui/src/CircularProgress/CircularProgress.d.ts"
+      ]
+    },
+    {
+      "id": "c",
+      "goal": "Update the CircularProgress API documentation page so the CSS class list matches the component's new or changed class names.",
+      "scope": [
+        "pages/api/circular-progress.md"
+      ]
+    }
+  ]
+}

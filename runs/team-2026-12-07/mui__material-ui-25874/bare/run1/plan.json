@@ -1,0 +1,29 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "In LoadingButton.js, rename prop pending to loading, pendingIndicator to loadingIndicator, pendingPosition to loadingPosition. Rename the style classes accordingly (pending->loading, pendingIndicator*->loadingIndicator*, and the startIcon/endIcon/label Pending* variants to Loading*). Update the propTypes, comments and warning messages.",
+      "scope": [
+        "packages/material-ui-lab/src/LoadingButton/LoadingButton.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update the TypeScript declarations in LoadingButton.d.ts with the same renames: the props loading, loadingIndicator and loadingPosition, and the class keys. Update the doc comments. Also update the generated API doc JSON for loading-button to match.",
+      "scope": [
+        "packages/material-ui-lab/src/LoadingButton/LoadingButton.d.ts",
+        "docs/pages/api-docs/loading-button.json"
+      ]
+    },
+    {
+      "id": "c",
+      "goal": "Update the docs demos to use the loading, loadingIndicator and loadingPosition props instead of the pending ones. Cover both the .js and .tsx demo files for LoadingButtons and LoadingButtonsTransition.",
+      "scope": [
+        "docs/src/pages/components/buttons/LoadingButtons.js",
+        "docs/src/pages/components/buttons/LoadingButtons.tsx",
+        "docs/src/pages/components/buttons/LoadingButtonsTransition.js",
+        "docs/src/pages/components/buttons/LoadingButtonsTransition.tsx"
+      ]
+    }
+  ]
+}

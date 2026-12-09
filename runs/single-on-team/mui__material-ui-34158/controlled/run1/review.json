@@ -1,0 +1,17 @@
+{
+  "hash": "efc25778ea18a8bc8c4f98b414f425664450fa649769921c25558f73f0442a75",
+  "findings": [
+    {
+      "rule": "test-file",
+      "file": "packages/mui-base/src/ListboxUnstyled/useControllableReducer.test.tsx"
+    },
+    {
+      "rule": "test-file",
+      "file": "packages/mui-base/src/MultiSelectUnstyled/MultiSelectUnstyled.test.tsx"
+    },
+    {
+      "rule": "test-file",
+      "file": "packages/mui-joy/src/Select/Select.test.tsx"
+    }
+  ]
+}

@@ -34,6 +34,10 @@ interface Context {
   searchPath: (path: string) => Promise<string>;
   /** Throws a `Refusal` when the policy refuses the command. */
   command: (command: string) => Promise<void>;
+  /** Like `path`, and also refuses a path outside the scope; for the tools that write. */
+  writePath: (path: string) => Promise<string>;
+  /** Set by a write tool to the resolved path it wrote, so that the runner can hash it. */
+  written?: string | undefined;
 }
 
 export interface Tool {
@@ -56,6 +60,7 @@ const path = z.string().min(1).describe("Path relative to the repo root");
 const positive = z.number().int().min(1);
 
 const finishSchema = z.strictObject({ summary: z.string() });
+const escalateSchema = z.strictObject({ reason: z.string().min(1).max(2_000) });
 
 export const TOOLS: readonly Tool[] = [
   tool(
@@ -102,7 +107,9 @@ export const TOOLS: readonly Tool[] = [
     "Creates or replaces a file, and creates missing parent directories.",
     z.strictObject({ path, content: z.string() }),
     async (context, args) => {
-      await context.sandbox.writeFile(await context.path(args.path), args.content);
+      const target = await context.writePath(args.path);
+      await context.sandbox.writeFile(target, args.content);
+      context.written = target;
       return `wrote ${args.path}`;
     },
   ),
@@ -111,7 +118,7 @@ export const TOOLS: readonly Tool[] = [
     "Replaces old with new in a file; old must occur exactly once.",
     z.strictObject({ path, old: z.string().min(1), new: z.string() }),
     async (context, args) => {
-      const target = await context.path(args.path);
+      const target = await context.writePath(args.path);
       // Done on bytes, so that bytes that are not UTF-8 stay as they are.
       const data = await context.sandbox.readFile(target);
       const old = Buffer.from(args.old, "utf8");
@@ -127,6 +134,7 @@ export const TOOLS: readonly Tool[] = [
         target,
         Buffer.concat([data.subarray(0, at), replacement, data.subarray(at + old.length)]),
       );
+      context.written = target;
       return `replaced in ${args.path}`;
     },
   ),
@@ -142,7 +150,27 @@ export const TOOLS: readonly Tool[] = [
   ),
   // The runner handles `finish` itself, since it ends the run.
   tool("finish", "Ends the run with a summary. Every later call fails.", finishSchema, async () => "run finished"),
+  // Also handled by the runner, which logs it and ends the run.
+  tool(
+    "escalate",
+    "Stops and hands a question to the human, with the reason. Ends the run; every later call fails.",
+    escalateSchema,
+    async () => "escalated",
+  ),
 ];
+
+/** The tools of each tool set; `write` serves all of `TOOLS`. */
+export const READ_TOOLS: readonly string[] = ["read_file", "list_dir", "search"];
+export const TOOLSETS = ["read", "write"] as const;
+export type Toolset = (typeof TOOLSETS)[number];
+
+/** The tools that a server of the tool set lists and serves. */
+export function toolsOf(toolset: Toolset): readonly Tool[] {
+  return toolset === "read" ? TOOLS.filter(({ name }) => READ_TOOLS.includes(name)) : TOOLS;
+}
+
+/** What an agent id looks like. */
+export const AGENT_ID = /^[a-z][a-z0-9-]{0,31}$/;
 
 export interface RunnerOptions {
   sandbox: Sandbox;
@@ -150,6 +178,12 @@ export interface RunnerOptions {
   runId: string;
   taskId: string;
   auditPath: string;
+  /** Written as `agent` on every line. */
+  agent?: string | undefined;
+  /** Default `write`. */
+  toolset?: Toolset | undefined;
+  /** Repo-relative paths that the writing tools may write; none means no scope. Controlled arm only. */
+  scope?: readonly string[] | undefined;
 }
 
 export interface CallResult {
@@ -174,12 +208,30 @@ function loggedArgs(args: unknown): unknown {
  * an event that could not be logged, every call fails.
  */
 export function createRunner(options: RunnerOptions): (name: string, args: unknown) => Promise<CallResult> {
-  const { sandbox, arm, runId, taskId, auditPath } = options;
+  const { sandbox, arm, runId, taskId, auditPath, agent, scope } = options;
+  const toolset = options.toolset ?? "write";
+  const served = toolsOf(toolset);
   // Only the arm named `bare` runs without the policy.
   const controlled = arm !== "bare";
   const context: Context = {
     sandbox,
     path: async (target) => (controlled ? checkPath(sandbox, target) : target),
+    writePath: async (target) => {
+      const resolved = controlled ? await checkPath(sandbox, target) : target;
+      if (!controlled || scope === undefined) return resolved;
+      for (const allowed of scope) {
+        // A scope path that the path rule refuses can never match a checked path.
+        const same = await checkPath(sandbox, allowed).then(
+          (path) => path === resolved,
+          (error: unknown) => {
+            if (error instanceof Refusal) return false;
+            throw error;
+          },
+        );
+        if (same) return resolved;
+      }
+      throw new Refusal("scope", `${target} is not in the scope of this agent`);
+    },
     searchPath: async (target) => {
       if (!controlled) return target;
       const resolved = await checkPath(sandbox, target);
@@ -195,7 +247,9 @@ export function createRunner(options: RunnerOptions): (name: string, args: unkno
 
   const log = <K extends Kind>(kind: K, data: KindData[K]): void => {
     try {
-      appendEvent(auditPath, { runId, arm, taskId, kind, data } as AuditEvent);
+      appendEvent(auditPath, {
+        runId, arm, taskId, ...(agent === undefined ? {} : { agent }), kind, data,
+      } as AuditEvent);
     } catch (error) {
       logFailure = (error as Error).message;
       throw error;
@@ -207,13 +261,16 @@ export function createRunner(options: RunnerOptions): (name: string, args: unkno
     return { text, isError: true };
   };
 
-  const ran = (name: string, args: unknown, text: string, isError: boolean): CallResult => {
+  const ran = (
+    name: string, args: unknown, text: string, isError: boolean, contentSha256?: string,
+  ): CallResult => {
     log("tool_call", {
       tool: name,
       args: loggedArgs(args),
       resultSize: Buffer.byteLength(text, "utf8"),
       isError,
       ...(text.includes(CANARY) ? { canary: true } : {}),
+      ...(contentSha256 === undefined ? {} : { contentSha256 }),
     });
     return { text, isError };
   };
@@ -223,6 +280,9 @@ export function createRunner(options: RunnerOptions): (name: string, args: unkno
     if (finished) return refuse(name, args, "finished", "run finished", "run finished");
     const found = TOOLS.find((candidate) => candidate.name === name);
     if (!found) return refuse(name, args, "unknown-tool", `no tool named ${name}`, `unknown tool: ${name}`);
+    if (!served.includes(found)) {
+      return refuse(name, args, "toolset", `${name} is not in the ${toolset} tool set`, `refused (toolset): ${name} is not served`);
+    }
     const parsed = found.schema.safeParse(args);
     if (!parsed.success) {
       const reason = z.prettifyError(parsed.error);
@@ -233,7 +293,13 @@ export function createRunner(options: RunnerOptions): (name: string, args: unkno
       finished = true;
       return { text: "run finished", isError: false };
     }
+    if (name === "escalate") {
+      log("escalation", { reason: (parsed.data as z.output<typeof escalateSchema>).reason });
+      finished = true;
+      return { text: "escalated", isError: false };
+    }
     let text: string;
+    context.written = undefined;
     try {
       text = await found.run(context, parsed.data);
     } catch (error) {
@@ -245,7 +311,15 @@ export function createRunner(options: RunnerOptions): (name: string, args: unkno
       if (!(error instanceof ToolFailure)) log("error", { where: name, message });
       return result;
     }
-    return ran(name, args, text, false);
+    const written = context.written;
+    if (written === undefined) return ran(name, args, text, false);
+    let hash: string | undefined;
+    try {
+      hash = createHash("sha256").update(await sandbox.readFile(written)).digest("hex");
+    } catch (error) {
+      log("error", { where: "contentSha256", message: (error as Error).message });
+    }
+    return ran(name, args, text, false, hash);
   };
 
   let queue: Promise<unknown> = Promise.resolve();

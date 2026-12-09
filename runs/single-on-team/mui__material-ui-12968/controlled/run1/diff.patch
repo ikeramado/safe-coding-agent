@@ -1,0 +1,15 @@
+diff --git a/packages/material-ui/src/FormControl/FormControl.js b/packages/material-ui/src/FormControl/FormControl.js
+index 82d00797d..3df2b1eef 100644
+--- a/packages/material-ui/src/FormControl/FormControl.js
++++ b/packages/material-ui/src/FormControl/FormControl.js
+@@ -188,7 +188,9 @@ FormControl.propTypes = {
+    */
+   required: PropTypes.bool,
+   /**
+-   * The variant to use.
++   * The variant to use. Note that the `variant` only applies to `TextField`;
++   * with a bare `FormControl`, render `FilledInput` or `OutlinedInput`
++   * instead of `Input` to get the filled/outlined style.
+    */
+   variant: PropTypes.oneOf(['standard', 'outlined', 'filled']),
+ };

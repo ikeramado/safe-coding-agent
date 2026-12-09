@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "Fix createSvgIcon so that a `children` prop passed to a generated icon (e.g. a <defs> element) is rendered inside the SVG together with the icon's path, instead of being overridden by the path. Render the path first and then props.children inside SvgIcon.",
+      "scope": [
+        "packages/material-ui-icons/src/utils/createSvgIcon.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update the core SvgIcon component so children are rendered alongside the optional title, and update the children prop type/documentation comment to say the node is passed into the SVG element (e.g. defs for gradients). Make sure children such as <defs> are rendered unchanged.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.js"
+      ]
+    }
+  ]
+}

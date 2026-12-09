@@ -1,0 +1,75 @@
+{
+  "arm": "bare",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "In SvgIcon.js, make the component render user-supplied children (such as a <defs> element with a gradient) alongside any internal content. Keep the title element and children rendered inside the svg, and make sure a defs child is not dropped. Update the children propType comment to say that defs and other SVG nodes are supported.",
+        "scope": [
+          "packages/material-ui/src/SvgIcon/SvgIcon.js"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "Update the generated API docs for SvgIcon so the children prop description matches the updated propTypes comment in SvgIcon.js.",
+        "scope": [
+          "pages/api/svg-icon.md"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "db39b5b5-024b-46a8-ba26-010ce8339c54",
+          "costUsd": 0.0302496,
+          "wallMs": 61884,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "9b2370e2-83ab-4717-9ea1-af72dd47d4d8",
+          "costUsd": 0.9874836,
+          "wallMs": 41218,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "c89e7cfd-90d1-4a46-9679-8224dd5a2008",
+          "costUsd": 0.0284588,
+          "wallMs": 18137,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 1.046192
+}

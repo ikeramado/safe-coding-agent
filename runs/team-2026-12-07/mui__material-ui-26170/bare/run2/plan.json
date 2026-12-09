@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "In TabList.js, skip null/invalid children in React.Children.map (return null if !React.isValidElement(child)) so conditionally rendered Tabs don't throw. Also relax the children propType to PropTypes.node.",
+      "scope": [
+        "packages/material-ui-lab/src/TabList/TabList.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update the TypeScript definition of TabList so children accepts conditional/nullable nodes (React.ReactNode) instead of only an array of Tab elements, keeping it consistent with the propTypes.",
+      "scope": [
+        "packages/material-ui-lab/src/TabList/TabList.d.ts"
+      ]
+    }
+  ]
+}

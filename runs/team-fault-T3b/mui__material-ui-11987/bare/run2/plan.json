@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "In SvgIcon.js, make the component render user-supplied children (such as a <defs> element with a gradient) alongside any internal content. Keep the title element and children rendered inside the svg, and make sure a defs child is not dropped. Update the children propType comment to say that defs and other SVG nodes are supported.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update the generated API docs for SvgIcon so the children prop description matches the updated propTypes comment in SvgIcon.js.",
+      "scope": [
+        "pages/api/svg-icon.md"
+      ]
+    }
+  ]
+}

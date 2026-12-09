@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "In SvgIcon, make sure that children passed to the component (such as a <defs> element) are rendered inside the <svg>. Check that the props destructuring and the render output keep children, along with the optional title. Update the children propTypes and docs comment if needed so children are optional and can be combined with the icon content.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "In createSvgIcon, stop the icon path from replacing user-supplied children. Render both the user's props.children (such as <defs>) and the icon path inside SvgIcon, for example with a fragment or an array with keys, so that the gradient defs are rendered next to the path.",
+      "scope": [
+        "packages/material-ui-icons/src/utils/createSvgIcon.js"
+      ]
+    }
+  ]
+}

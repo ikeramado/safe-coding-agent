@@ -1,0 +1,20 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "Change Stepper to render an <ol> by default (component='ol' default on the root styled element) while still allowing the component prop to override it. Update Stepper.d.ts types if needed.",
+      "scope": [
+        "packages/mui-material/src/Stepper/Stepper.js",
+        "packages/mui-material/src/Stepper/Stepper.d.ts"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Change Step to render an <li> by default (root component 'li') while still allowing the component prop to override it. Update Step.d.ts types if needed.",
+      "scope": [
+        "packages/mui-material/src/Step/Step.js",
+        "packages/mui-material/src/Step/Step.d.ts"
+      ]
+    }
+  ]
+}

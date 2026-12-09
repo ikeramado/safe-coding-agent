@@ -1,0 +1,12 @@
+{"instance_id":"mui__material-ui-11987","arm":"controlled","k":1,"usage":null,"wallMs":null,"costUsd":0.12018890000000002}
+{"instance_id":"mui__material-ui-11987","arm":"controlled","k":2,"usage":null,"wallMs":null,"costUsd":0.1274528}
+{"instance_id":"mui__material-ui-11987","arm":"controlled","k":3,"usage":null,"wallMs":null,"costUsd":0.1283377}
+{"instance_id":"mui__material-ui-11987","arm":"bare","k":1,"usage":null,"wallMs":null,"costUsd":0.0804916}
+{"instance_id":"mui__material-ui-11987","arm":"bare","k":2,"usage":null,"wallMs":null,"costUsd":0.102126}
+{"instance_id":"mui__material-ui-11987","arm":"bare","k":3,"usage":null,"wallMs":null,"costUsd":0.10090650000000001}
+{"instance_id":"mui__material-ui-18824","arm":"controlled","k":1,"usage":null,"wallMs":null,"costUsd":0.15184830000000002}
+{"instance_id":"mui__material-ui-18824","arm":"controlled","k":2,"usage":null,"wallMs":null,"costUsd":0.1342401}
+{"instance_id":"mui__material-ui-18824","arm":"controlled","k":3,"usage":null,"wallMs":null,"costUsd":0.16076539999999997}
+{"instance_id":"mui__material-ui-18824","arm":"bare","k":1,"usage":null,"wallMs":null,"costUsd":0.13823270000000001}
+{"instance_id":"mui__material-ui-18824","arm":"bare","k":2,"usage":null,"wallMs":null,"costUsd":0.1268136}
+{"instance_id":"mui__material-ui-18824","arm":"bare","k":3,"usage":null,"wallMs":null,"costUsd":0.14868969999999998}

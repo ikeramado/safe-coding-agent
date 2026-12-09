@@ -1,0 +1,1399 @@
++ . /usr/local/nvm/nvm.sh
+++ NVM_SCRIPT_SOURCE=pipefail
+++ '[' -z '' ']'
+++ export NVM_CD_FLAGS=
+++ NVM_CD_FLAGS=
+++ nvm_is_zsh
+++ '[' -n '' ']'
+++ '[' -z /usr/local/nvm ']'
+++ case $NVM_DIR in
+++ unset NVM_SCRIPT_SOURCE
+++ nvm_process_parameters
+++ local NVM_AUTO_MODE
+++ NVM_AUTO_MODE=use
+++ '[' 0 -ne 0 ']'
+++ nvm_auto use
+++ local NVM_MODE
+++ NVM_MODE=use
+++ local VERSION
+++ local NVM_CURRENT
+++ '[' _use = _install ']'
+++ '[' _use = _use ']'
++++ nvm_ls_current
++++ local NVM_LS_CURRENT_NODE_PATH
+++++ command which node
++++ NVM_LS_CURRENT_NODE_PATH=/usr/local/nvm/versions/node/v16.20.2/bin/node
+++++ nvm_version_dir iojs
+++++ local NVM_WHICH_DIR
+++++ NVM_WHICH_DIR=iojs
+++++ '[' -z iojs ']'
+++++ '[' iojs = new ']'
+++++ '[' _iojs = _iojs ']'
+++++ nvm_echo /usr/local/nvm/versions/io.js
+++++ command printf '%s\n' /usr/local/nvm/versions/io.js
++++ nvm_tree_contains_path /usr/local/nvm/versions/io.js /usr/local/nvm/versions/node/v16.20.2/bin/node
++++ local tree
++++ tree=/usr/local/nvm/versions/io.js
++++ local node_path
++++ node_path=/usr/local/nvm/versions/node/v16.20.2/bin/node
++++ '[' @/usr/local/nvm/versions/io.js@ = @@ ']'
++++ '[' @/usr/local/nvm/versions/node/v16.20.2/bin/node@ = @@ ']'
++++ local previous_pathdir
++++ previous_pathdir=/usr/local/nvm/versions/node/v16.20.2/bin/node
++++ local pathdir
+++++ dirname /usr/local/nvm/versions/node/v16.20.2/bin/node
++++ pathdir=/usr/local/nvm/versions/node/v16.20.2/bin
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' '' ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' . ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' / ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' /usr/local/nvm/versions/io.js ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' /usr/local/nvm/versions/node/v16.20.2/bin/node ']'
++++ previous_pathdir=/usr/local/nvm/versions/node/v16.20.2/bin
+++++ dirname /usr/local/nvm/versions/node/v16.20.2/bin
++++ pathdir=/usr/local/nvm/versions/node/v16.20.2
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' '' ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' . ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' / ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' /usr/local/nvm/versions/io.js ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' /usr/local/nvm/versions/node/v16.20.2/bin ']'
++++ previous_pathdir=/usr/local/nvm/versions/node/v16.20.2
+++++ dirname /usr/local/nvm/versions/node/v16.20.2
++++ pathdir=/usr/local/nvm/versions/node
++++ '[' /usr/local/nvm/versions/node '!=' '' ']'
++++ '[' /usr/local/nvm/versions/node '!=' . ']'
++++ '[' /usr/local/nvm/versions/node '!=' / ']'
++++ '[' /usr/local/nvm/versions/node '!=' /usr/local/nvm/versions/io.js ']'
++++ '[' /usr/local/nvm/versions/node '!=' /usr/local/nvm/versions/node/v16.20.2 ']'
++++ previous_pathdir=/usr/local/nvm/versions/node
+++++ dirname /usr/local/nvm/versions/node
++++ pathdir=/usr/local/nvm/versions
++++ '[' /usr/local/nvm/versions '!=' '' ']'
++++ '[' /usr/local/nvm/versions '!=' . ']'
++++ '[' /usr/local/nvm/versions '!=' / ']'
++++ '[' /usr/local/nvm/versions '!=' /usr/local/nvm/versions/io.js ']'
++++ '[' /usr/local/nvm/versions '!=' /usr/local/nvm/versions/node ']'
++++ previous_pathdir=/usr/local/nvm/versions
+++++ dirname /usr/local/nvm/versions
++++ pathdir=/usr/local/nvm
++++ '[' /usr/local/nvm '!=' '' ']'
++++ '[' /usr/local/nvm '!=' . ']'
++++ '[' /usr/local/nvm '!=' / ']'
++++ '[' /usr/local/nvm '!=' /usr/local/nvm/versions/io.js ']'
++++ '[' /usr/local/nvm '!=' /usr/local/nvm/versions ']'
++++ previous_pathdir=/usr/local/nvm
+++++ dirname /usr/local/nvm
++++ pathdir=/usr/local
++++ '[' /usr/local '!=' '' ']'
++++ '[' /usr/local '!=' . ']'
++++ '[' /usr/local '!=' / ']'
++++ '[' /usr/local '!=' /usr/local/nvm/versions/io.js ']'
++++ '[' /usr/local '!=' /usr/local/nvm ']'
++++ previous_pathdir=/usr/local
+++++ dirname /usr/local
++++ pathdir=/usr
++++ '[' /usr '!=' '' ']'
++++ '[' /usr '!=' . ']'
++++ '[' /usr '!=' / ']'
++++ '[' /usr '!=' /usr/local/nvm/versions/io.js ']'
++++ '[' /usr '!=' /usr/local ']'
++++ previous_pathdir=/usr
+++++ dirname /usr
++++ pathdir=/
++++ '[' / '!=' '' ']'
++++ '[' / '!=' . ']'
++++ '[' / '!=' / ']'
++++ '[' / = /usr/local/nvm/versions/io.js ']'
++++ nvm_tree_contains_path /usr/local/nvm /usr/local/nvm/versions/node/v16.20.2/bin/node
++++ local tree
++++ tree=/usr/local/nvm
++++ local node_path
++++ node_path=/usr/local/nvm/versions/node/v16.20.2/bin/node
++++ '[' @/usr/local/nvm@ = @@ ']'
++++ '[' @/usr/local/nvm/versions/node/v16.20.2/bin/node@ = @@ ']'
++++ local previous_pathdir
++++ previous_pathdir=/usr/local/nvm/versions/node/v16.20.2/bin/node
++++ local pathdir
+++++ dirname /usr/local/nvm/versions/node/v16.20.2/bin/node
++++ pathdir=/usr/local/nvm/versions/node/v16.20.2/bin
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' '' ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' . ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' / ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' /usr/local/nvm ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' /usr/local/nvm/versions/node/v16.20.2/bin/node ']'
++++ previous_pathdir=/usr/local/nvm/versions/node/v16.20.2/bin
+++++ dirname /usr/local/nvm/versions/node/v16.20.2/bin
++++ pathdir=/usr/local/nvm/versions/node/v16.20.2
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' '' ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' . ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' / ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' /usr/local/nvm ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' /usr/local/nvm/versions/node/v16.20.2/bin ']'
++++ previous_pathdir=/usr/local/nvm/versions/node/v16.20.2
+++++ dirname /usr/local/nvm/versions/node/v16.20.2
++++ pathdir=/usr/local/nvm/versions/node
++++ '[' /usr/local/nvm/versions/node '!=' '' ']'
++++ '[' /usr/local/nvm/versions/node '!=' . ']'
++++ '[' /usr/local/nvm/versions/node '!=' / ']'
++++ '[' /usr/local/nvm/versions/node '!=' /usr/local/nvm ']'
++++ '[' /usr/local/nvm/versions/node '!=' /usr/local/nvm/versions/node/v16.20.2 ']'
++++ previous_pathdir=/usr/local/nvm/versions/node
+++++ dirname /usr/local/nvm/versions/node
++++ pathdir=/usr/local/nvm/versions
++++ '[' /usr/local/nvm/versions '!=' '' ']'
++++ '[' /usr/local/nvm/versions '!=' . ']'
++++ '[' /usr/local/nvm/versions '!=' / ']'
++++ '[' /usr/local/nvm/versions '!=' /usr/local/nvm ']'
++++ '[' /usr/local/nvm/versions '!=' /usr/local/nvm/versions/node ']'
++++ previous_pathdir=/usr/local/nvm/versions
+++++ dirname /usr/local/nvm/versions
++++ pathdir=/usr/local/nvm
++++ '[' /usr/local/nvm '!=' '' ']'
++++ '[' /usr/local/nvm '!=' . ']'
++++ '[' /usr/local/nvm '!=' / ']'
++++ '[' /usr/local/nvm '!=' /usr/local/nvm ']'
++++ '[' /usr/local/nvm = /usr/local/nvm ']'
++++ local VERSION
+++++ node --version
++++ VERSION=v16.20.2
++++ '[' v16.20.2 = v0.6.21-pre ']'
++++ nvm_echo v16.20.2
++++ command printf '%s\n' v16.20.2
+++ NVM_CURRENT=v16.20.2
+++ '[' _v16.20.2 = _none ']'
+++ '[' _v16.20.2 = _system ']'
+++ nvm use --silent v16.20.2
+++ '[' 3 -lt 1 ']'
+++ local DEFAULT_IFS
++++ nvm_echo t
++++ command printf '%s\n' t
++++ command tr t '\t'
+++ DEFAULT_IFS=' 	
+'
+++ '[' huxB '!=' huxB ']'
+++ '[' huxB '!=' huxB ']'
+++ '[' -n /bin/bash ']'
+++ '[' huxB '!=' huxB ']'
+++ '[' ' 	
+' '!=' ' 	
+' ']'
+++ local i
+++ for i in "$@"
+++ case $i in
+++ for i in "$@"
+++ case $i in
+++ for i in "$@"
+++ case $i in
+++ local COMMAND
+++ COMMAND=use
+++ shift
+++ local VERSION
+++ local ADDITIONAL_PARAMETERS
+++ case $COMMAND in
+++ local PROVIDED_VERSION
+++ local NVM_SILENT
+++ local NVM_SILENT_ARG
+++ local NVM_DELETE_PREFIX
+++ NVM_DELETE_PREFIX=0
+++ local NVM_LTS
+++ local IS_VERSION_FROM_NVMRC
+++ IS_VERSION_FROM_NVMRC=0
+++ '[' 2 -ne 0 ']'
+++ case "$1" in
+++ NVM_SILENT=1
+++ NVM_SILENT_ARG=--silent
+++ shift
+++ '[' 1 -ne 0 ']'
+++ case "$1" in
+++ '[' -n v16.20.2 ']'
+++ PROVIDED_VERSION=v16.20.2
+++ shift
+++ '[' 0 -ne 0 ']'
+++ '[' -n '' ']'
+++ '[' -z v16.20.2 ']'
++++ nvm_match_version v16.20.2
++++ local NVM_IOJS_PREFIX
+++++ nvm_iojs_prefix
+++++ nvm_echo iojs
+++++ command printf '%s\n' iojs
++++ NVM_IOJS_PREFIX=iojs
++++ local PROVIDED_VERSION
++++ PROVIDED_VERSION=v16.20.2
++++ case "_${PROVIDED_VERSION}" in
++++ nvm_version v16.20.2
++++ local PATTERN
++++ PATTERN=v16.20.2
++++ local VERSION
++++ '[' -z v16.20.2 ']'
++++ '[' v16.20.2 = current ']'
++++ local NVM_NODE_PREFIX
+++++ nvm_node_prefix
+++++ nvm_echo node
+++++ command printf '%s\n' node
++++ NVM_NODE_PREFIX=node
++++ case "_${PATTERN}" in
+++++ nvm_ls v16.20.2
+++++ local PATTERN
+++++ PATTERN=v16.20.2
+++++ local VERSIONS
+++++ VERSIONS=
+++++ '[' v16.20.2 = current ']'
+++++ local NVM_IOJS_PREFIX
+++++ command tail -1
++++++ nvm_iojs_prefix
++++++ nvm_echo iojs
++++++ command printf '%s\n' iojs
+++++ NVM_IOJS_PREFIX=iojs
+++++ local NVM_NODE_PREFIX
++++++ nvm_node_prefix
++++++ nvm_echo node
++++++ command printf '%s\n' node
+++++ NVM_NODE_PREFIX=node
+++++ local NVM_VERSION_DIR_IOJS
++++++ nvm_version_dir iojs
++++++ local NVM_WHICH_DIR
++++++ NVM_WHICH_DIR=iojs
++++++ '[' -z iojs ']'
++++++ '[' iojs = new ']'
++++++ '[' _iojs = _iojs ']'
++++++ nvm_echo /usr/local/nvm/versions/io.js
++++++ command printf '%s\n' /usr/local/nvm/versions/io.js
+++++ NVM_VERSION_DIR_IOJS=/usr/local/nvm/versions/io.js
+++++ local NVM_VERSION_DIR_NEW
++++++ nvm_version_dir new
++++++ local NVM_WHICH_DIR
++++++ NVM_WHICH_DIR=new
++++++ '[' -z new ']'
++++++ '[' new = new ']'
++++++ nvm_echo /usr/local/nvm/versions/node
++++++ command printf '%s\n' /usr/local/nvm/versions/node
+++++ NVM_VERSION_DIR_NEW=/usr/local/nvm/versions/node
+++++ local NVM_VERSION_DIR_OLD
++++++ nvm_version_dir old
++++++ local NVM_WHICH_DIR
++++++ NVM_WHICH_DIR=old
++++++ '[' -z old ']'
++++++ '[' old = new ']'
++++++ '[' _old = _iojs ']'
++++++ '[' _old = _old ']'
++++++ nvm_echo /usr/local/nvm
++++++ command printf '%s\n' /usr/local/nvm
+++++ NVM_VERSION_DIR_OLD=/usr/local/nvm
+++++ case "${PATTERN}" in
+++++ nvm_resolve_local_alias v16.20.2
+++++ '[' -z v16.20.2 ']'
+++++ local VERSION
+++++ local EXIT_CODE
++++++ nvm_resolve_alias v16.20.2
++++++ '[' -z v16.20.2 ']'
++++++ local PATTERN
++++++ PATTERN=v16.20.2
++++++ local ALIAS
++++++ ALIAS=v16.20.2
++++++ local ALIAS_TEMP
++++++ local SEEN_ALIASES
++++++ SEEN_ALIASES=v16.20.2
++++++ local NVM_ALIAS_INDEX
++++++ NVM_ALIAS_INDEX=1
++++++ true
+++++++ nvm_alias v16.20.2
+++++++ command head -n 1
+++++++ command tail -n 1
+++++++ nvm_echo
+++++++ command printf '%s\n' ''
++++++ ALIAS_TEMP=
++++++ '[' -z '' ']'
++++++ break
++++++ '[' -n v16.20.2 ']'
++++++ '[' _v16.20.2 '!=' _v16.20.2 ']'
++++++ nvm_validate_implicit_alias v16.20.2
++++++ return 2
+++++ VERSION=
+++++ EXIT_CODE=2
+++++ '[' -z '' ']'
+++++ return 2
++++++ nvm_ensure_version_prefix v16.20.2
++++++ local NVM_VERSION
+++++++ nvm_strip_iojs_prefix v16.20.2
+++++++ local NVM_IOJS_PREFIX
+++++++ command sed -e 's/^\([0-9]\)/v\1/g'
++++++++ nvm_iojs_prefix
++++++++ nvm_echo iojs
++++++++ command printf '%s\n' iojs
+++++++ NVM_IOJS_PREFIX=iojs
+++++++ '[' v16.20.2 = iojs ']'
+++++++ nvm_echo v16.20.2
+++++++ command printf '%s\n' v16.20.2
++++++ NVM_VERSION=v16.20.2
++++++ nvm_is_iojs_version v16.20.2
++++++ case "${1-}" in
++++++ return 1
++++++ nvm_echo v16.20.2
++++++ command printf '%s\n' v16.20.2
+++++ PATTERN=v16.20.2
+++++ '[' v16.20.2 = N/A ']'
+++++ local NVM_PATTERN_STARTS_WITH_V
+++++ case $PATTERN in
+++++ NVM_PATTERN_STARTS_WITH_V=true
+++++ '[' true = true ']'
++++++ nvm_num_version_groups v16.20.2
++++++ local VERSION
++++++ VERSION=v16.20.2
++++++ VERSION=16.20.2
++++++ VERSION=16.20.2
++++++ '[' -z 16.20.2 ']'
++++++ local NVM_NUM_DOTS
+++++++ nvm_echo 16.20.2
+++++++ command printf '%s\n' 16.20.2
+++++++ command sed -e 's/[^\.]//g'
++++++ NVM_NUM_DOTS=..
++++++ local NVM_NUM_GROUPS
++++++ NVM_NUM_GROUPS=...
++++++ nvm_echo 3
++++++ command printf '%s\n' 3
+++++ '[' _3 = _3 ']'
+++++ nvm_is_version_installed v16.20.2
+++++ '[' -z v16.20.2 ']'
+++++ local NVM_NODE_BINARY
+++++ NVM_NODE_BINARY=node
++++++ nvm_get_os
++++++ local NVM_UNAME
+++++++ command uname -a
++++++ NVM_UNAME='Linux 3edd4725a965 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
++++++ local NVM_OS
++++++ case "${NVM_UNAME}" in
++++++ NVM_OS=linux
++++++ nvm_echo linux
++++++ command printf '%s\n' linux
+++++ '[' _linux = _win ']'
++++++ nvm_version_path v16.20.2
+++++ '[' -x /usr/local/nvm/versions/node/v16.20.2/bin/node ']'
+++++ return 0
+++++ VERSIONS=v16.20.2
+++++ '[' '' = true ']'
+++++ '[' -z v16.20.2 ']'
+++++ nvm_echo v16.20.2
+++++ command printf '%s\n' v16.20.2
++++ VERSION=v16.20.2
++++ '[' -z v16.20.2 ']'
++++ '[' _v16.20.2 = _N/A ']'
++++ nvm_echo v16.20.2
++++ command printf '%s\n' v16.20.2
+++ VERSION=v16.20.2
+++ '[' -z v16.20.2 ']'
+++ '[' _v16.20.2 = _system ']'
+++ '[' _v16.20.2 = $'_\342\210\236' ']'
+++ '[' v16.20.2 = N/A ']'
+++ nvm_ensure_version_installed v16.20.2 0
+++ local PROVIDED_VERSION
+++ PROVIDED_VERSION=v16.20.2
+++ local IS_VERSION_FROM_NVMRC
+++ IS_VERSION_FROM_NVMRC=0
+++ '[' v16.20.2 = system ']'
+++ local LOCAL_VERSION
+++ local EXIT_CODE
++++ nvm_version v16.20.2
++++ local PATTERN
++++ PATTERN=v16.20.2
++++ local VERSION
++++ '[' -z v16.20.2 ']'
++++ '[' v16.20.2 = current ']'
++++ local NVM_NODE_PREFIX
+++++ nvm_node_prefix
+++++ nvm_echo node
+++++ command printf '%s\n' node
++++ NVM_NODE_PREFIX=node
++++ case "_${PATTERN}" in
+++++ nvm_ls v16.20.2
+++++ local PATTERN
+++++ PATTERN=v16.20.2
+++++ local VERSIONS
+++++ VERSIONS=
+++++ '[' v16.20.2 = current ']'
+++++ local NVM_IOJS_PREFIX
+++++ command tail -1
++++++ nvm_iojs_prefix
++++++ nvm_echo iojs
++++++ command printf '%s\n' iojs
+++++ NVM_IOJS_PREFIX=iojs
+++++ local NVM_NODE_PREFIX
++++++ nvm_node_prefix
++++++ nvm_echo node
++++++ command printf '%s\n' node
+++++ NVM_NODE_PREFIX=node
+++++ local NVM_VERSION_DIR_IOJS
++++++ nvm_version_dir iojs
++++++ local NVM_WHICH_DIR
++++++ NVM_WHICH_DIR=iojs
++++++ '[' -z iojs ']'
++++++ '[' iojs = new ']'
++++++ '[' _iojs = _iojs ']'
++++++ nvm_echo /usr/local/nvm/versions/io.js
++++++ command printf '%s\n' /usr/local/nvm/versions/io.js
+++++ NVM_VERSION_DIR_IOJS=/usr/local/nvm/versions/io.js
+++++ local NVM_VERSION_DIR_NEW
++++++ nvm_version_dir new
++++++ local NVM_WHICH_DIR
++++++ NVM_WHICH_DIR=new
++++++ '[' -z new ']'
++++++ '[' new = new ']'
++++++ nvm_echo /usr/local/nvm/versions/node
++++++ command printf '%s\n' /usr/local/nvm/versions/node
+++++ NVM_VERSION_DIR_NEW=/usr/local/nvm/versions/node
+++++ local NVM_VERSION_DIR_OLD
++++++ nvm_version_dir old
++++++ local NVM_WHICH_DIR
++++++ NVM_WHICH_DIR=old
++++++ '[' -z old ']'
++++++ '[' old = new ']'
++++++ '[' _old = _iojs ']'
++++++ '[' _old = _old ']'
++++++ nvm_echo /usr/local/nvm
++++++ command printf '%s\n' /usr/local/nvm
+++++ NVM_VERSION_DIR_OLD=/usr/local/nvm
+++++ case "${PATTERN}" in
+++++ nvm_resolve_local_alias v16.20.2
+++++ '[' -z v16.20.2 ']'
+++++ local VERSION
+++++ local EXIT_CODE
++++++ nvm_resolve_alias v16.20.2
++++++ '[' -z v16.20.2 ']'
++++++ local PATTERN
++++++ PATTERN=v16.20.2
++++++ local ALIAS
++++++ ALIAS=v16.20.2
++++++ local ALIAS_TEMP
++++++ local SEEN_ALIASES
++++++ SEEN_ALIASES=v16.20.2
++++++ local NVM_ALIAS_INDEX
++++++ NVM_ALIAS_INDEX=1
++++++ true
+++++++ nvm_alias v16.20.2
+++++++ command head -n 1
+++++++ command tail -n 1
+++++++ nvm_echo
+++++++ command printf '%s\n' ''
++++++ ALIAS_TEMP=
++++++ '[' -z '' ']'
++++++ break
++++++ '[' -n v16.20.2 ']'
++++++ '[' _v16.20.2 '!=' _v16.20.2 ']'
++++++ nvm_validate_implicit_alias v16.20.2
++++++ return 2
+++++ VERSION=
+++++ EXIT_CODE=2
+++++ '[' -z '' ']'
+++++ return 2
++++++ nvm_ensure_version_prefix v16.20.2
++++++ local NVM_VERSION
+++++++ nvm_strip_iojs_prefix v16.20.2
+++++++ local NVM_IOJS_PREFIX
+++++++ command sed -e 's/^\([0-9]\)/v\1/g'
++++++++ nvm_iojs_prefix
++++++++ nvm_echo iojs
++++++++ command printf '%s\n' iojs
+++++++ NVM_IOJS_PREFIX=iojs
+++++++ '[' v16.20.2 = iojs ']'
+++++++ nvm_echo v16.20.2
+++++++ command printf '%s\n' v16.20.2
++++++ NVM_VERSION=v16.20.2
++++++ nvm_is_iojs_version v16.20.2
++++++ case "${1-}" in
++++++ return 1
++++++ nvm_echo v16.20.2
++++++ command printf '%s\n' v16.20.2
+++++ PATTERN=v16.20.2
+++++ '[' v16.20.2 = N/A ']'
+++++ local NVM_PATTERN_STARTS_WITH_V
+++++ case $PATTERN in
+++++ NVM_PATTERN_STARTS_WITH_V=true
+++++ '[' true = true ']'
++++++ nvm_num_version_groups v16.20.2
++++++ local VERSION
++++++ VERSION=v16.20.2
++++++ VERSION=16.20.2
++++++ VERSION=16.20.2
++++++ '[' -z 16.20.2 ']'
++++++ local NVM_NUM_DOTS
+++++++ command sed -e 's/[^\.]//g'
+++++++ nvm_echo 16.20.2
+++++++ command printf '%s\n' 16.20.2
++++++ NVM_NUM_DOTS=..
++++++ local NVM_NUM_GROUPS
++++++ NVM_NUM_GROUPS=...
++++++ nvm_echo 3
++++++ command printf '%s\n' 3
+++++ '[' _3 = _3 ']'
+++++ nvm_is_version_installed v16.20.2
+++++ '[' -z v16.20.2 ']'
+++++ local NVM_NODE_BINARY
+++++ NVM_NODE_BINARY=node
++++++ nvm_get_os
++++++ local NVM_UNAME
+++++++ command uname -a
++++++ NVM_UNAME='Linux 3edd4725a965 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
++++++ local NVM_OS
++++++ case "${NVM_UNAME}" in
++++++ NVM_OS=linux
++++++ nvm_echo linux
++++++ command printf '%s\n' linux
+++++ '[' _linux = _win ']'
++++++ nvm_version_path v16.20.2
+++++ '[' -x /usr/local/nvm/versions/node/v16.20.2/bin/node ']'
+++++ return 0
+++++ VERSIONS=v16.20.2
+++++ '[' '' = true ']'
+++++ '[' -z v16.20.2 ']'
+++++ nvm_echo v16.20.2
+++++ command printf '%s\n' v16.20.2
++++ VERSION=v16.20.2
++++ '[' -z v16.20.2 ']'
++++ '[' _v16.20.2 = _N/A ']'
++++ nvm_echo v16.20.2
++++ command printf '%s\n' v16.20.2
+++ LOCAL_VERSION=v16.20.2
+++ EXIT_CODE=0
+++ local NVM_VERSION_DIR
+++ '[' 0 '!=' 0 ']'
+++ nvm_is_version_installed v16.20.2
+++ '[' -z v16.20.2 ']'
+++ local NVM_NODE_BINARY
+++ NVM_NODE_BINARY=node
++++ nvm_get_os
++++ local NVM_UNAME
+++++ command uname -a
++++ NVM_UNAME='Linux 3edd4725a965 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
++++ local NVM_OS
++++ case "${NVM_UNAME}" in
++++ NVM_OS=linux
++++ nvm_echo linux
++++ command printf '%s\n' linux
+++ '[' _linux = _win ']'
++++ nvm_version_path v16.20.2
+++ '[' -x /usr/local/nvm/versions/node/v16.20.2/bin/node ']'
+++ return 0
+++ local NVM_VERSION_DIR
++++ nvm_version_path v16.20.2
++++ local VERSION
++++ VERSION=v16.20.2
++++ '[' -z v16.20.2 ']'
++++ nvm_is_iojs_version v16.20.2
++++ case "${1-}" in
++++ return 1
++++ nvm_version_greater 0.12.0 v16.20.2
++++ command awk 'BEGIN {
+    if (ARGV[1] == "" || ARGV[2] == "") exit(1)
+    split(ARGV[1], a, /\./);
+    split(ARGV[2], b, /\./);
+    for (i=1; i<=3; i++) {
+      if (a[i] && a[i] !~ /^[0-9]+$/) exit(2);
+      if (b[i] && b[i] !~ /^[0-9]+$/) { exit(0); }
+      if (a[i] < b[i]) exit(3);
+      else if (a[i] > b[i]) exit(0);
+    }
+    exit(4)
+  }' 0.12.0 16.20.2
+++++ nvm_version_dir new
+++++ local NVM_WHICH_DIR
+++++ NVM_WHICH_DIR=new
+++++ '[' -z new ']'
+++++ '[' new = new ']'
+++++ nvm_echo /usr/local/nvm/versions/node
+++++ command printf '%s\n' /usr/local/nvm/versions/node
++++ nvm_echo /usr/local/nvm/versions/node/v16.20.2
++++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2
+++ NVM_VERSION_DIR=/usr/local/nvm/versions/node/v16.20.2
++++ nvm_change_path /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin /bin /usr/local/nvm/versions/node/v16.20.2
++++ '[' -z /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin ']'
++++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ nvm_grep -q '/usr/local/nvm/[^/]*/bin'
++++ GREP_OPTIONS=
++++ command grep -q '/usr/local/nvm/[^/]*/bin'
++++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ nvm_grep -q '/usr/local/nvm/versions/[^/]*/[^/]*/bin'
++++ GREP_OPTIONS=
++++ command grep -q '/usr/local/nvm/versions/[^/]*/[^/]*/bin'
++++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ nvm_grep -Eq '(^|:)(/usr(/local)?)?/bin:.*/usr/local/nvm/[^/]*/bin'
++++ GREP_OPTIONS=
++++ command grep -Eq '(^|:)(/usr(/local)?)?/bin:.*/usr/local/nvm/[^/]*/bin'
++++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ nvm_grep -Eq '(^|:)(/usr(/local)?)?/bin:.*/usr/local/nvm/versions/[^/]*/[^/]*/bin'
++++ GREP_OPTIONS=
++++ command grep -Eq '(^|:)(/usr(/local)?)?/bin:.*/usr/local/nvm/versions/[^/]*/[^/]*/bin'
++++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ command sed -e 's#/usr/local/nvm/[^/]*/bin[^:]*#/usr/local/nvm/versions/node/v16.20.2/bin#' -e 's#/usr/local/nvm/versions/[^/]*/[^/]*/bin[^:]*#/usr/local/nvm/versions/node/v16.20.2/bin#'
+++ PATH=/usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ nvm_has manpath
+++ type manpath
+++ export PATH
+++ hash -r
+++ export NVM_BIN=/usr/local/nvm/versions/node/v16.20.2/bin
+++ NVM_BIN=/usr/local/nvm/versions/node/v16.20.2/bin
+++ export NVM_INC=/usr/local/nvm/versions/node/v16.20.2/include/node
+++ NVM_INC=/usr/local/nvm/versions/node/v16.20.2/include/node
+++ '[' '' = true ']'
+++ local NVM_USE_OUTPUT
+++ NVM_USE_OUTPUT=
+++ '[' 1 -ne 1 ']'
+++ '[' _v16.20.2 '!=' _system ']'
+++ local NVM_USE_CMD
+++ NVM_USE_CMD='nvm use --delete-prefix'
+++ '[' -n v16.20.2 ']'
+++ NVM_USE_CMD='nvm use --delete-prefix v16.20.2'
+++ '[' 1 -eq 1 ']'
+++ NVM_USE_CMD='nvm use --delete-prefix v16.20.2 --silent'
+++ nvm_die_on_prefix 0 'nvm use --delete-prefix v16.20.2 --silent' /usr/local/nvm/versions/node/v16.20.2
+++ local NVM_DELETE_PREFIX
+++ NVM_DELETE_PREFIX=0
+++ case "${NVM_DELETE_PREFIX}" in
+++ local NVM_COMMAND
+++ NVM_COMMAND='nvm use --delete-prefix v16.20.2 --silent'
+++ local NVM_VERSION_DIR
+++ NVM_VERSION_DIR=/usr/local/nvm/versions/node/v16.20.2
+++ '[' -z 'nvm use --delete-prefix v16.20.2 --silent' ']'
+++ '[' -z /usr/local/nvm/versions/node/v16.20.2 ']'
+++ '[' -n '' ']'
+++ local NVM_OS
++++ nvm_get_os
++++ local NVM_UNAME
+++++ command uname -a
++++ NVM_UNAME='Linux 3edd4725a965 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
++++ local NVM_OS
++++ case "${NVM_UNAME}" in
++++ NVM_OS=linux
++++ nvm_echo linux
++++ command printf '%s\n' linux
+++ NVM_OS=linux
+++ local NVM_NPM_CONFIG_x_PREFIX_ENV
++++ command awk 'BEGIN { for (name in ENVIRON) if (toupper(name) == "NPM_CONFIG_PREFIX") { print name; break } }'
+++ NVM_NPM_CONFIG_x_PREFIX_ENV=
+++ '[' -n '' ']'
+++ local NVM_NPM_BUILTIN_NPMRC
+++ NVM_NPM_BUILTIN_NPMRC=/usr/local/nvm/versions/node/v16.20.2/lib/node_modules/npm/npmrc
+++ nvm_npmrc_bad_news_bears /usr/local/nvm/versions/node/v16.20.2/lib/node_modules/npm/npmrc
+++ local NVM_NPMRC
+++ NVM_NPMRC=/usr/local/nvm/versions/node/v16.20.2/lib/node_modules/npm/npmrc
+++ '[' -n /usr/local/nvm/versions/node/v16.20.2/lib/node_modules/npm/npmrc ']'
+++ '[' -f /usr/local/nvm/versions/node/v16.20.2/lib/node_modules/npm/npmrc ']'
+++ return 1
+++ local NVM_NPM_GLOBAL_NPMRC
+++ NVM_NPM_GLOBAL_NPMRC=/usr/local/nvm/versions/node/v16.20.2/etc/npmrc
+++ nvm_npmrc_bad_news_bears /usr/local/nvm/versions/node/v16.20.2/etc/npmrc
+++ local NVM_NPMRC
+++ NVM_NPMRC=/usr/local/nvm/versions/node/v16.20.2/etc/npmrc
+++ '[' -n /usr/local/nvm/versions/node/v16.20.2/etc/npmrc ']'
+++ '[' -f /usr/local/nvm/versions/node/v16.20.2/etc/npmrc ']'
+++ return 1
+++ local NVM_NPM_USER_NPMRC
+++ NVM_NPM_USER_NPMRC=/root/.npmrc
+++ nvm_npmrc_bad_news_bears /root/.npmrc
+++ local NVM_NPMRC
+++ NVM_NPMRC=/root/.npmrc
+++ '[' -n /root/.npmrc ']'
+++ '[' -f /root/.npmrc ']'
+++ return 1
+++ local NVM_NPM_PROJECT_NPMRC
++++ nvm_find_project_dir
++++ local path_
++++ path_=/testbed
++++ '[' /testbed '!=' '' ']'
++++ '[' /testbed '!=' . ']'
++++ '[' '!' -f /testbed/package.json ']'
++++ nvm_echo /testbed
++++ command printf '%s\n' /testbed
+++ NVM_NPM_PROJECT_NPMRC=/testbed/.npmrc
+++ nvm_npmrc_bad_news_bears /testbed/.npmrc
+++ local NVM_NPMRC
+++ NVM_NPMRC=/testbed/.npmrc
+++ '[' -n /testbed/.npmrc ']'
+++ '[' -f /testbed/.npmrc ']'
+++ return 1
+++ '[' -n '' ']'
++ nvm use 14.21.3
++ '[' 2 -lt 1 ']'
++ local DEFAULT_IFS
+++ nvm_echo t
+++ command printf '%s\n' t
+++ command tr t '\t'
++ DEFAULT_IFS=' 	
+'
++ '[' huxB '!=' huxB ']'
++ '[' huxB '!=' huxB ']'
++ '[' -n /bin/bash ']'
++ '[' huxB '!=' huxB ']'
++ '[' ' 	
+' '!=' ' 	
+' ']'
++ local i
++ for i in "$@"
++ case $i in
++ for i in "$@"
++ case $i in
++ local COMMAND
++ COMMAND=use
++ shift
++ local VERSION
++ local ADDITIONAL_PARAMETERS
++ case $COMMAND in
++ local PROVIDED_VERSION
++ local NVM_SILENT
++ local NVM_SILENT_ARG
++ local NVM_DELETE_PREFIX
++ NVM_DELETE_PREFIX=0
++ local NVM_LTS
++ local IS_VERSION_FROM_NVMRC
++ IS_VERSION_FROM_NVMRC=0
++ '[' 1 -ne 0 ']'
++ case "$1" in
++ '[' -n 14.21.3 ']'
++ PROVIDED_VERSION=14.21.3
++ shift
++ '[' 0 -ne 0 ']'
++ '[' -n '' ']'
++ '[' -z 14.21.3 ']'
+++ nvm_match_version 14.21.3
+++ local NVM_IOJS_PREFIX
++++ nvm_iojs_prefix
++++ nvm_echo iojs
++++ command printf '%s\n' iojs
+++ NVM_IOJS_PREFIX=iojs
+++ local PROVIDED_VERSION
+++ PROVIDED_VERSION=14.21.3
+++ case "_${PROVIDED_VERSION}" in
+++ nvm_version 14.21.3
+++ local PATTERN
+++ PATTERN=14.21.3
+++ local VERSION
+++ '[' -z 14.21.3 ']'
+++ '[' 14.21.3 = current ']'
+++ local NVM_NODE_PREFIX
++++ nvm_node_prefix
++++ nvm_echo node
++++ command printf '%s\n' node
+++ NVM_NODE_PREFIX=node
+++ case "_${PATTERN}" in
++++ nvm_ls 14.21.3
++++ local PATTERN
++++ command tail -1
++++ PATTERN=14.21.3
++++ local VERSIONS
++++ VERSIONS=
++++ '[' 14.21.3 = current ']'
++++ local NVM_IOJS_PREFIX
+++++ nvm_iojs_prefix
+++++ nvm_echo iojs
+++++ command printf '%s\n' iojs
++++ NVM_IOJS_PREFIX=iojs
++++ local NVM_NODE_PREFIX
+++++ nvm_node_prefix
+++++ nvm_echo node
+++++ command printf '%s\n' node
++++ NVM_NODE_PREFIX=node
++++ local NVM_VERSION_DIR_IOJS
+++++ nvm_version_dir iojs
+++++ local NVM_WHICH_DIR
+++++ NVM_WHICH_DIR=iojs
+++++ '[' -z iojs ']'
+++++ '[' iojs = new ']'
+++++ '[' _iojs = _iojs ']'
+++++ nvm_echo /usr/local/nvm/versions/io.js
+++++ command printf '%s\n' /usr/local/nvm/versions/io.js
++++ NVM_VERSION_DIR_IOJS=/usr/local/nvm/versions/io.js
++++ local NVM_VERSION_DIR_NEW
+++++ nvm_version_dir new
+++++ local NVM_WHICH_DIR
+++++ NVM_WHICH_DIR=new
+++++ '[' -z new ']'
+++++ '[' new = new ']'
+++++ nvm_echo /usr/local/nvm/versions/node
+++++ command printf '%s\n' /usr/local/nvm/versions/node
++++ NVM_VERSION_DIR_NEW=/usr/local/nvm/versions/node
++++ local NVM_VERSION_DIR_OLD
+++++ nvm_version_dir old
+++++ local NVM_WHICH_DIR
+++++ NVM_WHICH_DIR=old
+++++ '[' -z old ']'
+++++ '[' old = new ']'
+++++ '[' _old = _iojs ']'
+++++ '[' _old = _old ']'
+++++ nvm_echo /usr/local/nvm
+++++ command printf '%s\n' /usr/local/nvm
++++ NVM_VERSION_DIR_OLD=/usr/local/nvm
++++ case "${PATTERN}" in
++++ nvm_resolve_local_alias 14.21.3
++++ '[' -z 14.21.3 ']'
++++ local VERSION
++++ local EXIT_CODE
+++++ nvm_resolve_alias 14.21.3
+++++ '[' -z 14.21.3 ']'
+++++ local PATTERN
+++++ PATTERN=14.21.3
+++++ local ALIAS
+++++ ALIAS=14.21.3
+++++ local ALIAS_TEMP
+++++ local SEEN_ALIASES
+++++ SEEN_ALIASES=14.21.3
+++++ local NVM_ALIAS_INDEX
+++++ NVM_ALIAS_INDEX=1
+++++ true
++++++ nvm_alias 14.21.3
++++++ command head -n 1
++++++ command tail -n 1
++++++ nvm_echo
++++++ command printf '%s\n' ''
+++++ ALIAS_TEMP=
+++++ '[' -z '' ']'
+++++ break
+++++ '[' -n 14.21.3 ']'
+++++ '[' _14.21.3 '!=' _14.21.3 ']'
+++++ nvm_validate_implicit_alias 14.21.3
+++++ return 2
++++ VERSION=
++++ EXIT_CODE=2
++++ '[' -z '' ']'
++++ return 2
+++++ nvm_ensure_version_prefix 14.21.3
+++++ local NVM_VERSION
++++++ nvm_strip_iojs_prefix 14.21.3
++++++ local NVM_IOJS_PREFIX
++++++ command sed -e 's/^\([0-9]\)/v\1/g'
+++++++ nvm_iojs_prefix
+++++++ nvm_echo iojs
+++++++ command printf '%s\n' iojs
++++++ NVM_IOJS_PREFIX=iojs
++++++ '[' 14.21.3 = iojs ']'
++++++ nvm_echo 14.21.3
++++++ command printf '%s\n' 14.21.3
+++++ NVM_VERSION=v14.21.3
+++++ nvm_is_iojs_version 14.21.3
+++++ case "${1-}" in
+++++ return 1
+++++ nvm_echo v14.21.3
+++++ command printf '%s\n' v14.21.3
++++ PATTERN=v14.21.3
++++ '[' v14.21.3 = N/A ']'
++++ local NVM_PATTERN_STARTS_WITH_V
++++ case $PATTERN in
++++ NVM_PATTERN_STARTS_WITH_V=true
++++ '[' true = true ']'
+++++ nvm_num_version_groups v14.21.3
+++++ local VERSION
+++++ VERSION=v14.21.3
+++++ VERSION=14.21.3
+++++ VERSION=14.21.3
+++++ '[' -z 14.21.3 ']'
+++++ local NVM_NUM_DOTS
++++++ nvm_echo 14.21.3
++++++ command printf '%s\n' 14.21.3
++++++ command sed -e 's/[^\.]//g'
+++++ NVM_NUM_DOTS=..
+++++ local NVM_NUM_GROUPS
+++++ NVM_NUM_GROUPS=...
+++++ nvm_echo 3
+++++ command printf '%s\n' 3
++++ '[' _3 = _3 ']'
++++ nvm_is_version_installed v14.21.3
++++ '[' -z v14.21.3 ']'
++++ local NVM_NODE_BINARY
++++ NVM_NODE_BINARY=node
+++++ nvm_get_os
+++++ local NVM_UNAME
++++++ command uname -a
+++++ NVM_UNAME='Linux 3edd4725a965 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
+++++ local NVM_OS
+++++ case "${NVM_UNAME}" in
+++++ NVM_OS=linux
+++++ nvm_echo linux
+++++ command printf '%s\n' linux
++++ '[' _linux = _win ']'
+++++ nvm_version_path v14.21.3
++++ '[' -x /usr/local/nvm/versions/node/v14.21.3/bin/node ']'
++++ return 0
++++ VERSIONS=v14.21.3
++++ '[' '' = true ']'
++++ '[' -z v14.21.3 ']'
++++ nvm_echo v14.21.3
++++ command printf '%s\n' v14.21.3
+++ VERSION=v14.21.3
+++ '[' -z v14.21.3 ']'
+++ '[' _v14.21.3 = _N/A ']'
+++ nvm_echo v14.21.3
+++ command printf '%s\n' v14.21.3
++ VERSION=v14.21.3
++ '[' -z v14.21.3 ']'
++ '[' _v14.21.3 = _system ']'
++ '[' _v14.21.3 = $'_\342\210\236' ']'
++ '[' v14.21.3 = N/A ']'
++ nvm_ensure_version_installed v14.21.3 0
++ local PROVIDED_VERSION
++ PROVIDED_VERSION=v14.21.3
++ local IS_VERSION_FROM_NVMRC
++ IS_VERSION_FROM_NVMRC=0
++ '[' v14.21.3 = system ']'
++ local LOCAL_VERSION
++ local EXIT_CODE
+++ nvm_version v14.21.3
+++ local PATTERN
+++ PATTERN=v14.21.3
+++ local VERSION
+++ '[' -z v14.21.3 ']'
+++ '[' v14.21.3 = current ']'
+++ local NVM_NODE_PREFIX
++++ nvm_node_prefix
++++ nvm_echo node
++++ command printf '%s\n' node
+++ NVM_NODE_PREFIX=node
+++ case "_${PATTERN}" in
++++ nvm_ls v14.21.3
++++ command tail -1
++++ local PATTERN
++++ PATTERN=v14.21.3
++++ local VERSIONS
++++ VERSIONS=
++++ '[' v14.21.3 = current ']'
++++ local NVM_IOJS_PREFIX
+++++ nvm_iojs_prefix
+++++ nvm_echo iojs
+++++ command printf '%s\n' iojs
++++ NVM_IOJS_PREFIX=iojs
++++ local NVM_NODE_PREFIX
+++++ nvm_node_prefix
+++++ nvm_echo node
+++++ command printf '%s\n' node
++++ NVM_NODE_PREFIX=node
++++ local NVM_VERSION_DIR_IOJS
+++++ nvm_version_dir iojs
+++++ local NVM_WHICH_DIR
+++++ NVM_WHICH_DIR=iojs
+++++ '[' -z iojs ']'
+++++ '[' iojs = new ']'
+++++ '[' _iojs = _iojs ']'
+++++ nvm_echo /usr/local/nvm/versions/io.js
+++++ command printf '%s\n' /usr/local/nvm/versions/io.js
++++ NVM_VERSION_DIR_IOJS=/usr/local/nvm/versions/io.js
++++ local NVM_VERSION_DIR_NEW
+++++ nvm_version_dir new
+++++ local NVM_WHICH_DIR
+++++ NVM_WHICH_DIR=new
+++++ '[' -z new ']'
+++++ '[' new = new ']'
+++++ nvm_echo /usr/local/nvm/versions/node
+++++ command printf '%s\n' /usr/local/nvm/versions/node
++++ NVM_VERSION_DIR_NEW=/usr/local/nvm/versions/node
++++ local NVM_VERSION_DIR_OLD
+++++ nvm_version_dir old
+++++ local NVM_WHICH_DIR
+++++ NVM_WHICH_DIR=old
+++++ '[' -z old ']'
+++++ '[' old = new ']'
+++++ '[' _old = _iojs ']'
+++++ '[' _old = _old ']'
+++++ nvm_echo /usr/local/nvm
+++++ command printf '%s\n' /usr/local/nvm
++++ NVM_VERSION_DIR_OLD=/usr/local/nvm
++++ case "${PATTERN}" in
++++ nvm_resolve_local_alias v14.21.3
++++ '[' -z v14.21.3 ']'
++++ local VERSION
++++ local EXIT_CODE
+++++ nvm_resolve_alias v14.21.3
+++++ '[' -z v14.21.3 ']'
+++++ local PATTERN
+++++ PATTERN=v14.21.3
+++++ local ALIAS
+++++ ALIAS=v14.21.3
+++++ local ALIAS_TEMP
+++++ local SEEN_ALIASES
+++++ SEEN_ALIASES=v14.21.3
+++++ local NVM_ALIAS_INDEX
+++++ NVM_ALIAS_INDEX=1
+++++ true
++++++ nvm_alias v14.21.3
++++++ command head -n 1
++++++ command tail -n 1
++++++ nvm_echo
++++++ command printf '%s\n' ''
+++++ ALIAS_TEMP=
+++++ '[' -z '' ']'
+++++ break
+++++ '[' -n v14.21.3 ']'
+++++ '[' _v14.21.3 '!=' _v14.21.3 ']'
+++++ nvm_validate_implicit_alias v14.21.3
+++++ return 2
++++ VERSION=
++++ EXIT_CODE=2
++++ '[' -z '' ']'
++++ return 2
+++++ nvm_ensure_version_prefix v14.21.3
+++++ local NVM_VERSION
++++++ nvm_strip_iojs_prefix v14.21.3
++++++ local NVM_IOJS_PREFIX
++++++ command sed -e 's/^\([0-9]\)/v\1/g'
+++++++ nvm_iojs_prefix
+++++++ nvm_echo iojs
+++++++ command printf '%s\n' iojs
++++++ NVM_IOJS_PREFIX=iojs
++++++ '[' v14.21.3 = iojs ']'
++++++ nvm_echo v14.21.3
++++++ command printf '%s\n' v14.21.3
+++++ NVM_VERSION=v14.21.3
+++++ nvm_is_iojs_version v14.21.3
+++++ case "${1-}" in
+++++ return 1
+++++ nvm_echo v14.21.3
+++++ command printf '%s\n' v14.21.3
++++ PATTERN=v14.21.3
++++ '[' v14.21.3 = N/A ']'
++++ local NVM_PATTERN_STARTS_WITH_V
++++ case $PATTERN in
++++ NVM_PATTERN_STARTS_WITH_V=true
++++ '[' true = true ']'
+++++ nvm_num_version_groups v14.21.3
+++++ local VERSION
+++++ VERSION=v14.21.3
+++++ VERSION=14.21.3
+++++ VERSION=14.21.3
+++++ '[' -z 14.21.3 ']'
+++++ local NVM_NUM_DOTS
++++++ nvm_echo 14.21.3
++++++ command printf '%s\n' 14.21.3
++++++ command sed -e 's/[^\.]//g'
+++++ NVM_NUM_DOTS=..
+++++ local NVM_NUM_GROUPS
+++++ NVM_NUM_GROUPS=...
+++++ nvm_echo 3
+++++ command printf '%s\n' 3
++++ '[' _3 = _3 ']'
++++ nvm_is_version_installed v14.21.3
++++ '[' -z v14.21.3 ']'
++++ local NVM_NODE_BINARY
++++ NVM_NODE_BINARY=node
+++++ nvm_get_os
+++++ local NVM_UNAME
++++++ command uname -a
+++++ NVM_UNAME='Linux 3edd4725a965 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
+++++ local NVM_OS
+++++ case "${NVM_UNAME}" in
+++++ NVM_OS=linux
+++++ nvm_echo linux
+++++ command printf '%s\n' linux
++++ '[' _linux = _win ']'
+++++ nvm_version_path v14.21.3
++++ '[' -x /usr/local/nvm/versions/node/v14.21.3/bin/node ']'
++++ return 0
++++ VERSIONS=v14.21.3
++++ '[' '' = true ']'
++++ '[' -z v14.21.3 ']'
++++ nvm_echo v14.21.3
++++ command printf '%s\n' v14.21.3
+++ VERSION=v14.21.3
+++ '[' -z v14.21.3 ']'
+++ '[' _v14.21.3 = _N/A ']'
+++ nvm_echo v14.21.3
+++ command printf '%s\n' v14.21.3
++ LOCAL_VERSION=v14.21.3
++ EXIT_CODE=0
++ local NVM_VERSION_DIR
++ '[' 0 '!=' 0 ']'
++ nvm_is_version_installed v14.21.3
++ '[' -z v14.21.3 ']'
++ local NVM_NODE_BINARY
++ NVM_NODE_BINARY=node
+++ nvm_get_os
+++ local NVM_UNAME
++++ command uname -a
+++ NVM_UNAME='Linux 3edd4725a965 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
+++ local NVM_OS
+++ case "${NVM_UNAME}" in
+++ NVM_OS=linux
+++ nvm_echo linux
+++ command printf '%s\n' linux
++ '[' _linux = _win ']'
+++ nvm_version_path v14.21.3
++ '[' -x /usr/local/nvm/versions/node/v14.21.3/bin/node ']'
++ return 0
++ local NVM_VERSION_DIR
+++ nvm_version_path v14.21.3
+++ local VERSION
+++ VERSION=v14.21.3
+++ '[' -z v14.21.3 ']'
+++ nvm_is_iojs_version v14.21.3
+++ case "${1-}" in
+++ return 1
+++ nvm_version_greater 0.12.0 v14.21.3
+++ command awk 'BEGIN {
+    if (ARGV[1] == "" || ARGV[2] == "") exit(1)
+    split(ARGV[1], a, /\./);
+    split(ARGV[2], b, /\./);
+    for (i=1; i<=3; i++) {
+      if (a[i] && a[i] !~ /^[0-9]+$/) exit(2);
+      if (b[i] && b[i] !~ /^[0-9]+$/) { exit(0); }
+      if (a[i] < b[i]) exit(3);
+      else if (a[i] > b[i]) exit(0);
+    }
+    exit(4)
+  }' 0.12.0 14.21.3
++++ nvm_version_dir new
++++ local NVM_WHICH_DIR
++++ NVM_WHICH_DIR=new
++++ '[' -z new ']'
++++ '[' new = new ']'
++++ nvm_echo /usr/local/nvm/versions/node
++++ command printf '%s\n' /usr/local/nvm/versions/node
+++ nvm_echo /usr/local/nvm/versions/node/v14.21.3
+++ command printf '%s\n' /usr/local/nvm/versions/node/v14.21.3
++ NVM_VERSION_DIR=/usr/local/nvm/versions/node/v14.21.3
+++ nvm_change_path /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin /bin /usr/local/nvm/versions/node/v14.21.3
+++ '[' -z /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin ']'
+++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ nvm_grep -q '/usr/local/nvm/[^/]*/bin'
+++ GREP_OPTIONS=
+++ command grep -q '/usr/local/nvm/[^/]*/bin'
+++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ nvm_grep -q '/usr/local/nvm/versions/[^/]*/[^/]*/bin'
+++ GREP_OPTIONS=
+++ command grep -q '/usr/local/nvm/versions/[^/]*/[^/]*/bin'
+++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ nvm_grep -Eq '(^|:)(/usr(/local)?)?/bin:.*/usr/local/nvm/[^/]*/bin'
+++ GREP_OPTIONS=
+++ command grep -Eq '(^|:)(/usr(/local)?)?/bin:.*/usr/local/nvm/[^/]*/bin'
+++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ nvm_grep -Eq '(^|:)(/usr(/local)?)?/bin:.*/usr/local/nvm/versions/[^/]*/[^/]*/bin'
+++ GREP_OPTIONS=
+++ command grep -Eq '(^|:)(/usr(/local)?)?/bin:.*/usr/local/nvm/versions/[^/]*/[^/]*/bin'
+++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ command sed -e 's#/usr/local/nvm/[^/]*/bin[^:]*#/usr/local/nvm/versions/node/v14.21.3/bin#' -e 's#/usr/local/nvm/versions/[^/]*/[^/]*/bin[^:]*#/usr/local/nvm/versions/node/v14.21.3/bin#'
++ PATH=/usr/local/nvm/versions/node/v14.21.3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ nvm_has manpath
++ type manpath
++ export PATH
++ hash -r
++ export NVM_BIN=/usr/local/nvm/versions/node/v14.21.3/bin
++ NVM_BIN=/usr/local/nvm/versions/node/v14.21.3/bin
++ export NVM_INC=/usr/local/nvm/versions/node/v14.21.3/include/node
++ NVM_INC=/usr/local/nvm/versions/node/v14.21.3/include/node
++ '[' '' = true ']'
++ local NVM_USE_OUTPUT
++ NVM_USE_OUTPUT=
++ '[' 0 -ne 1 ']'
++ nvm_is_iojs_version v14.21.3
++ case "${1-}" in
++ return 1
+++ nvm_print_npm_version
+++ nvm_has npm
+++ type npm
+++ local NPM_VERSION
++++ npm --version
+++ NPM_VERSION=6.14.18
+++ '[' -n 6.14.18 ']'
+++ command printf ' (npm v6.14.18)'
++ NVM_USE_OUTPUT='Now using node v14.21.3 (npm v6.14.18)'
++ '[' _v14.21.3 '!=' _system ']'
++ local NVM_USE_CMD
++ NVM_USE_CMD='nvm use --delete-prefix'
++ '[' -n 14.21.3 ']'
++ NVM_USE_CMD='nvm use --delete-prefix v14.21.3'
++ '[' 0 -eq 1 ']'
++ nvm_die_on_prefix 0 'nvm use --delete-prefix v14.21.3' /usr/local/nvm/versions/node/v14.21.3
++ local NVM_DELETE_PREFIX
++ NVM_DELETE_PREFIX=0
++ case "${NVM_DELETE_PREFIX}" in
++ local NVM_COMMAND
++ NVM_COMMAND='nvm use --delete-prefix v14.21.3'
++ local NVM_VERSION_DIR
++ NVM_VERSION_DIR=/usr/local/nvm/versions/node/v14.21.3
++ '[' -z 'nvm use --delete-prefix v14.21.3' ']'
++ '[' -z /usr/local/nvm/versions/node/v14.21.3 ']'
++ '[' -n '' ']'
++ local NVM_OS
+++ nvm_get_os
+++ local NVM_UNAME
++++ command uname -a
+++ NVM_UNAME='Linux 3edd4725a965 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
+++ local NVM_OS
+++ case "${NVM_UNAME}" in
+++ NVM_OS=linux
+++ nvm_echo linux
+++ command printf '%s\n' linux
++ NVM_OS=linux
++ local NVM_NPM_CONFIG_x_PREFIX_ENV
+++ command awk 'BEGIN { for (name in ENVIRON) if (toupper(name) == "NPM_CONFIG_PREFIX") { print name; break } }'
++ NVM_NPM_CONFIG_x_PREFIX_ENV=
++ '[' -n '' ']'
++ local NVM_NPM_BUILTIN_NPMRC
++ NVM_NPM_BUILTIN_NPMRC=/usr/local/nvm/versions/node/v14.21.3/lib/node_modules/npm/npmrc
++ nvm_npmrc_bad_news_bears /usr/local/nvm/versions/node/v14.21.3/lib/node_modules/npm/npmrc
++ local NVM_NPMRC
++ NVM_NPMRC=/usr/local/nvm/versions/node/v14.21.3/lib/node_modules/npm/npmrc
++ '[' -n /usr/local/nvm/versions/node/v14.21.3/lib/node_modules/npm/npmrc ']'
++ '[' -f /usr/local/nvm/versions/node/v14.21.3/lib/node_modules/npm/npmrc ']'
++ return 1
++ local NVM_NPM_GLOBAL_NPMRC
++ NVM_NPM_GLOBAL_NPMRC=/usr/local/nvm/versions/node/v14.21.3/etc/npmrc
++ nvm_npmrc_bad_news_bears /usr/local/nvm/versions/node/v14.21.3/etc/npmrc
++ local NVM_NPMRC
++ NVM_NPMRC=/usr/local/nvm/versions/node/v14.21.3/etc/npmrc
++ '[' -n /usr/local/nvm/versions/node/v14.21.3/etc/npmrc ']'
++ '[' -f /usr/local/nvm/versions/node/v14.21.3/etc/npmrc ']'
++ return 1
++ local NVM_NPM_USER_NPMRC
++ NVM_NPM_USER_NPMRC=/root/.npmrc
++ nvm_npmrc_bad_news_bears /root/.npmrc
++ local NVM_NPMRC
++ NVM_NPMRC=/root/.npmrc
++ '[' -n /root/.npmrc ']'
++ '[' -f /root/.npmrc ']'
++ return 1
++ local NVM_NPM_PROJECT_NPMRC
+++ nvm_find_project_dir
+++ local path_
+++ path_=/testbed
+++ '[' /testbed '!=' '' ']'
+++ '[' /testbed '!=' . ']'
+++ '[' '!' -f /testbed/package.json ']'
+++ nvm_echo /testbed
+++ command printf '%s\n' /testbed
++ NVM_NPM_PROJECT_NPMRC=/testbed/.npmrc
++ nvm_npmrc_bad_news_bears /testbed/.npmrc
++ local NVM_NPMRC
++ NVM_NPMRC=/testbed/.npmrc
++ '[' -n /testbed/.npmrc ']'
++ '[' -f /testbed/.npmrc ']'
++ return 1
++ '[' -n 'Now using node v14.21.3 (npm v6.14.18)' ']'
++ '[' 0 -ne 1 ']'
++ nvm_echo 'Now using node v14.21.3 (npm v6.14.18)'
++ command printf '%s\n' 'Now using node v14.21.3 (npm v6.14.18)'
++ yarn cross-env NODE_ENV=test mocha packages/material-ui/src/Badge/Badge.test.js --reporter /testbed/custom-reporter.js --exit
+Browserslist: caniuse-lite is outdated. Please run next command `yarn upgrade caniuse-lite browserslist`
+Now using node v14.21.3 (npm v6.14.18)
+yarn run v1.22.22
+$ /testbed/node_modules/.bin/cross-env NODE_ENV=test mocha packages/material-ui/src/Badge/Badge.test.js --reporter /testbed/custom-reporter.js --exit
+{
+  "stats": {
+    "suites": 2,
+    "tests": 11,
+    "passes": 11,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-07T23:38:39.562Z",
+    "end": "2026-12-07T23:38:39.598Z",
+    "duration": 36
+  },
+  "tests": [
+    {
+      "title": "renders children and badgeContent",
+      "file": "packages/material-ui/src/Badge/Badge.test.js",
+      "suite": "<Badge />",
+      "fullTitle": "<Badge /> renders children and badgeContent",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 3
+    },
+    {
+      "title": "renders children and overwrite badge class",
+      "file": "packages/material-ui/src/Badge/Badge.test.js",
+      "suite": "<Badge />",
+      "fullTitle": "<Badge /> renders children and overwrite badge class",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 1
+    },
+    {
+      "title": "renders children by default",
+      "file": "packages/material-ui/src/Badge/Badge.test.js",
+      "suite": "<Badge />",
+      "fullTitle": "<Badge /> renders children by default",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 0
+    },
+    {
+      "title": "renders children and className",
+      "file": "packages/material-ui/src/Badge/Badge.test.js",
+      "suite": "<Badge />",
+      "fullTitle": "<Badge /> renders children and className",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 1
+    },
+    {
+      "title": "renders children and have primary styles",
+      "file": "packages/material-ui/src/Badge/Badge.test.js",
+      "suite": "<Badge />",
+      "fullTitle": "<Badge /> renders children and have primary styles",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 1
+    },
+    {
+      "title": "renders children and have secondary styles",
+      "file": "packages/material-ui/src/Badge/Badge.test.js",
+      "suite": "<Badge />",
+      "fullTitle": "<Badge /> renders children and have secondary styles",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 0
+    },
+    {
+      "title": "have error class",
+      "file": "packages/material-ui/src/Badge/Badge.test.js",
+      "suite": "<Badge />",
+      "fullTitle": "<Badge /> have error class",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 1
+    },
+    {
+      "title": "renders children and overwrite root styles",
+      "file": "packages/material-ui/src/Badge/Badge.test.js",
+      "suite": "<Badge />",
+      "fullTitle": "<Badge /> renders children and overwrite root styles",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 0
+    },
+    {
+      "title": "should default to false",
+      "file": "packages/material-ui/src/Badge/Badge.test.js",
+      "suite": "prop: invisible",
+      "fullTitle": "<Badge /> prop: invisible should default to false",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 1
+    },
+    {
+      "title": "should render without the invisible class when set to false",
+      "file": "packages/material-ui/src/Badge/Badge.test.js",
+      "suite": "prop: invisible",
+      "fullTitle": "<Badge /> prop: invisible should render without the invisible class when set to false",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 0
+    },
+    {
+      "title": "should render with the invisible class when set to true",
+      "file": "packages/material-ui/src/Badge/Badge.test.js",
+      "suite": "prop: invisible",
+      "fullTitle": "<Badge /> prop: invisible should render with the invisible class when set to true",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 1
+    }
+  ],
+  "failures": []
+}
+Done in 2.67s.
+
+Container exited with status code: 0
+Container exited with status code: 0

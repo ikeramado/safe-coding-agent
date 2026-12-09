@@ -1,0 +1,75 @@
+{
+  "arm": "bare",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "Fix createSvgIcon so that a `children` prop passed to a generated icon (e.g. a <defs> element with a linearGradient) is rendered in addition to the icon's built-in path, instead of being overridden by it. Render the user-supplied children alongside the path inside SvgIcon, with the children first so defs come before the path.",
+        "scope": [
+          "packages/material-ui-icons/src/utils/createSvgIcon.js"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "In SvgIcon, make sure children (including <defs>) are rendered inside the <svg> element. Relax the `children` propType from isRequired to optional, since icons may now be given extra children without a path. Keep the title rendering and the other behavior unchanged.",
+        "scope": [
+          "packages/material-ui/src/SvgIcon/SvgIcon.js"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "935b0847-7254-4f32-869e-f2643d0418f9",
+          "costUsd": 0.036179499999999996,
+          "wallMs": 18109,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "9241be90-eb9b-4b24-8cdb-a68186313390",
+          "costUsd": 0.0226011,
+          "wallMs": 14621,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "5549f593-b637-460b-a50e-9079757e4acf",
+          "costUsd": 0.0264917,
+          "wallMs": 14776,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 0.0852723
+}

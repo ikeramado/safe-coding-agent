@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "In createSvgIcon, the JSX children `{path}` override any `children` passed via `{...props}`, so a user-supplied `<defs>` is dropped. Change it so both are rendered inside SvgIcon: the user's `props.children` first (e.g. the defs), then the icon path. Keep displayName, pure and muiName behavior.",
+      "scope": [
+        "packages/material-ui-icons/src/utils/createSvgIcon.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "In the core SvgIcon component, make sure children passed by the user (such as `<defs>`) render inside the svg alongside the title. Update the children propType docs to say it is a node passed into the SVG element, and relax it if needed so wrapper icons can omit it. Keep the existing rendering order of title then children.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.js"
+      ]
+    }
+  ]
+}

@@ -53,7 +53,7 @@ export function buildPrompt(task: RunTask, spec: SandboxSpec): string {
 }
 
 /** The MCP config whose server `o` is `o mcp`, by absolute paths: the driver runs elsewhere. */
-function mcpConfig(args: string[]): string {
+export function mcpConfig(args: string[]): string {
   const server = {
     command: process.execPath,
     args: ["--import", import.meta.resolve("tsx"), CLI, "mcp", ...args],

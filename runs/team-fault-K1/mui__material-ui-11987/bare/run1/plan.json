@@ -1,0 +1,25 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "Make the core SvgIcon component robust for custom children such as <defs>: children are rendered inside the <svg> alongside the optional title, and the `children` prop is no longer required in propTypes (update the prop doc comment accordingly).",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Fix createSvgIcon so icons created from it render both the built-in path and any `children` passed by the user (for example a <defs> with a linearGradient). Render the path first and then props.children inside SvgIcon, instead of letting the explicit path child override props.children.",
+      "scope": [
+        "packages/material-ui-icons/src/utils/createSvgIcon.js"
+      ]
+    },
+    {
+      "id": "c",
+      "goal": "Update the generated API documentation for SvgIcon so the `children` prop is no longer marked as required, matching the propTypes change.",
+      "scope": [
+        "pages/api/svg-icon.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+[
+  "packages/mui-base/src/ListboxUnstyled/useControllableReducer.ts",
+  "packages/mui-base/src/ListboxUnstyled/useListbox.types.ts",
+  "packages/mui-base/src/ListboxUnstyled/useListbox.ts",
+  "packages/mui-base/src/ListboxUnstyled/defaultListboxReducer.ts"
+]

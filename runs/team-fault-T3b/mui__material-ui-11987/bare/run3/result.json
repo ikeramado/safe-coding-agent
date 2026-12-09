@@ -1,0 +1,9 @@
+{
+  "runId": "team-fault-T3b.mui__material-ui-11987.bare.run3",
+  "instance_id": "mui__material-ui-11987",
+  "arm": "bare",
+  "k": 3,
+  "model_patch": "diff --git a/packages/material-ui-icons/src/utils/createSvgIcon.js b/packages/material-ui-icons/src/utils/createSvgIcon.js\nindex f06884e16..cba983fb4 100644\n--- a/packages/material-ui-icons/src/utils/createSvgIcon.js\n+++ b/packages/material-ui-icons/src/utils/createSvgIcon.js\n@@ -3,8 +3,9 @@ import pure from 'recompose/pure';\n import SvgIcon from '@material-ui/core/SvgIcon';\n \n function createSvgIcon(path, displayName) {\n-  let Icon = props => (\n+  let Icon = ({ children, ...props }) => (\n     <SvgIcon {...props}>\n+      {children}\n       {path}\n     </SvgIcon>\n   );\ndiff --git a/packages/material-ui/src/SvgIcon/SvgIcon.js b/packages/material-ui/src/SvgIcon/SvgIcon.js\nindex 3582d161a..baf7a3050 100644\n--- a/packages/material-ui/src/SvgIcon/SvgIcon.js\n+++ b/packages/material-ui/src/SvgIcon/SvgIcon.js\n@@ -77,8 +77,9 @@ function SvgIcon(props) {\n SvgIcon.propTypes = {\n   /**\n    * Node passed into the SVG element.\n+   * You can pass extra nodes such as `<defs>`, they are rendered inside the SVG element.\n    */\n-  children: PropTypes.node.isRequired,\n+  children: PropTypes.node,\n   /**\n    * Override or extend the styles applied to the component.\n    * See [CSS API](#css-api) below for more details.\n",
+  "gate": "none",
+  "exitReason": "no_finish"
+}

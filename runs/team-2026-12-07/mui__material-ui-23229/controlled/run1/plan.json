@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "In useAutocomplete, make clicks/mousedown on the root area (including the empty space between the input and the end adornment) focus the input and toggle the popup. Adjust getRootProps/handleClick/handleInputMouseDown logic so a click on the root (not on the input itself, tags or buttons) focuses the input and opens the listbox.",
+      "scope": [
+        "packages/material-ui/src/useAutocomplete/useAutocomplete.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "In Autocomplete component styles, make the input fill the available width and ensure the endAdornment/root area doesn't create an unclickable gap, and keep root props wiring consistent with the hook changes (rootProps spread onto the root).",
+      "scope": [
+        "packages/material-ui/src/Autocomplete/Autocomplete.js"
+      ]
+    }
+  ]
+}

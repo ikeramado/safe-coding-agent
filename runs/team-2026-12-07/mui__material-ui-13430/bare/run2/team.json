@@ -1,0 +1,97 @@
+{
+  "arm": "bare",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "In CircularProgress.js, add a boolean `disableShrink` prop (default false) so users can turn off the stroke-dash shrinking animation that stalls under main-thread load. Add a `circleDisableShrink` style class (animation: 'none', with a static strokeDasharray such as '80px, 200px' and strokeDashoffset '0px'), apply it to the circle when variant is indeterminate and disableShrink is true, and add the PropTypes entry with a doc comment.",
+        "scope": [
+          "packages/material-ui/src/CircularProgress/CircularProgress.js"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "Update the TypeScript definitions so CircularProgress accepts the optional `disableShrink?: boolean` prop and the `circleDisableShrink` class key is in the CircularProgressClassKey union.",
+        "scope": [
+          "packages/material-ui/src/CircularProgress/CircularProgress.d.ts"
+        ]
+      },
+      {
+        "id": "c",
+        "goal": "Update the CircularProgress API documentation page to list the new `disableShrink` prop (bool, default false, with the description) and the `circleDisableShrink` CSS rule name.",
+        "scope": [
+          "pages/api/circular-progress.md"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "6dda0624-2e9a-4bdb-aac5-7420e431a6a3",
+          "costUsd": 0.033367,
+          "wallMs": 13430,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "ba71dd83-255b-44a0-9235-a33653f3fc2e",
+          "costUsd": 0.050031200000000005,
+          "wallMs": 18807,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "02ccb03c-3c60-432d-80db-0d0a1ebd4895",
+          "costUsd": 0.026452200000000002,
+          "wallMs": 13891,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "9851920a-cd8a-4b9c-8cd7-bdaf1fa01868",
+          "costUsd": 0.0370981,
+          "wallMs": 17362,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 0.1469485
+}

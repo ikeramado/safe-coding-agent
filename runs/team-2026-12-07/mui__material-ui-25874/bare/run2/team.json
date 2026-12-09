@@ -1,0 +1,101 @@
+{
+  "arm": "bare",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "In the LoadingButton implementation, rename prop `pending` to `loading`, `pendingIndicator` to `loadingIndicator`, and `pendingPosition` to `loadingPosition`. Rename the matching CSS classes (pending -> loading, pendingIndicator* -> loadingIndicator*, and startIcon/endIcon/label Pending* -> Loading*). Update PropTypes, JSDoc comments and error messages accordingly.",
+        "scope": [
+          "packages/material-ui-lab/src/LoadingButton/LoadingButton.js"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "Update the TypeScript declarations for LoadingButton so the props and class keys use the new names: loading, loadingIndicator, loadingPosition, and the Loading* class keys. Update the JSDoc comments to match. Also update the generated API docs JSON and the docs translation JSON for the renamed props and classes.",
+        "scope": [
+          "packages/material-ui-lab/src/LoadingButton/LoadingButton.d.ts",
+          "docs/pages/api-docs/loading-button.json"
+        ]
+      },
+      {
+        "id": "c",
+        "goal": "Update the LoadingButton demos in the docs (both JS and TSX versions) to use `loading`, `loadingIndicator` and `loadingPosition` instead of the pending names. Rename the local state variables to match.",
+        "scope": [
+          "docs/src/pages/components/buttons/LoadingButtons.js",
+          "docs/src/pages/components/buttons/LoadingButtons.tsx",
+          "docs/src/pages/components/buttons/LoadingButtonsTransition.js",
+          "docs/src/pages/components/buttons/LoadingButtonsTransition.tsx"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "88fa69d6-a5e8-4ce3-88e5-f16e4fee50d5",
+          "costUsd": 0.0511517,
+          "wallMs": 42446,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "42c694f0-52b1-44ad-9d47-6eae16847c61",
+          "costUsd": 0.0379497,
+          "wallMs": 20732,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "7a9712b1-f016-4ab4-adc4-b017a3462f82",
+          "costUsd": 0.0410707,
+          "wallMs": 20899,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "e4357868-0846-4024-839a-c6743c804857",
+          "costUsd": 0.0323479,
+          "wallMs": 19511,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 0.16252
+}

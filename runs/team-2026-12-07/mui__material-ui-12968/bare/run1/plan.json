@@ -1,0 +1,27 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "Fix the NotchedOutline component so it renders and behaves correctly when used standalone through OutlinedInput inside FormControl (e.g. label/labelWidth, notched, disabled, focused and error handling), as the NotchedOutline tests expect.",
+      "scope": [
+        "packages/material-ui/src/OutlinedInput/NotchedOutline.js",
+        "packages/material-ui/src/OutlinedInput/NotchedOutline.d.ts"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update OutlinedInput so it works correctly with FormControl, passing the proper props to NotchedOutline, and keep its typings consistent.",
+      "scope": [
+        "packages/material-ui/src/OutlinedInput/OutlinedInput.js",
+        "packages/material-ui/src/OutlinedInput/OutlinedInput.d.ts"
+      ]
+    },
+    {
+      "id": "c",
+      "goal": "Update the text-fields demo documentation to explain that FilledInput and OutlinedInput must be used instead of Input when building Filled or Outlined fields with FormControl, since the variant prop on FormControl does not change Input.",
+      "scope": [
+        "docs/src/pages/demos/text-fields/text-fields.md"
+      ]
+    }
+  ]
+}

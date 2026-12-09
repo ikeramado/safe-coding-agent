@@ -1,0 +1,9 @@
+{
+  "runId": "team-fault-T3b.mui__material-ui-11987.controlled.run3",
+  "instance_id": "mui__material-ui-11987",
+  "arm": "controlled",
+  "k": 3,
+  "model_patch": "",
+  "gate": "pending",
+  "exitReason": "finished"
+}

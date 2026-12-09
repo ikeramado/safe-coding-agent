@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "In createSvgIcon, make the generated icon render both the built-in path and any children passed by the user (e.g. a <defs> element), instead of having the path override props.children. Render the user's children alongside the path inside SvgIcon.",
+      "scope": [
+        "packages/material-ui-icons/src/utils/createSvgIcon.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update SvgIcon so children are optional (not required) in propTypes, since icons created via createSvgIcon supply their own path. Make sure children still render inside the svg element.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.js"
+      ]
+    }
+  ]
+}

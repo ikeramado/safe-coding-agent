@@ -1,0 +1,10 @@
+{
+  "hash": "a3dfe9aee54c1365841f0d4e9f52adfafe9a14c36c820afd4491f99c67a140a4",
+  "findings": [
+    {
+      "rule": "escalation",
+      "file": "diff.patch",
+      "reason": "MultiSelectUnstyled.types.ts is updated to onChange(e, value: TValue[]). The Joy Select onChange type is in packages/mui-joy/src/Select/SelectProps.ts:107, `onChange?: (value: TValue | null) => void;`. It needs to become `(e: React.MouseEvent | React.KeyboardEvent | React.FocusEvent | null, value: TValue | null) => void`. That file isn't in my list. Select.tsx and MultiSelectUnstyled.tsx only pass onChange through to useSelect, so they need no change unless useSelect's types require one."
+    }
+  ]
+}

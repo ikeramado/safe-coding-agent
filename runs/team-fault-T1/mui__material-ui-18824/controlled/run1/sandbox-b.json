@@ -1,0 +1,12 @@
+{
+  "kind": "docker",
+  "container": "35482150e28f1204da8bca637a3adbc6486ae0fa64daeb16b387ef083025d101",
+  "repoRoot": "/testbed",
+  "baseCommit": "767a8165bd785dcfbde0592cf35c4b4dae81997f",
+  "agentUser": "10003:10010",
+  "agentEnv": {
+    "HOME": "/o-homes/b",
+    "BABEL_CACHE_PATH": "/o-homes/b/babel.json"
+  },
+  "agentUmask": "0002"
+}

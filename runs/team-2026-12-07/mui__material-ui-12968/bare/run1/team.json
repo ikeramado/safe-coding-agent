@@ -1,0 +1,99 @@
+{
+  "arm": "bare",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "Fix the NotchedOutline component so it renders and behaves correctly when used standalone through OutlinedInput inside FormControl (e.g. label/labelWidth, notched, disabled, focused and error handling), as the NotchedOutline tests expect.",
+        "scope": [
+          "packages/material-ui/src/OutlinedInput/NotchedOutline.js",
+          "packages/material-ui/src/OutlinedInput/NotchedOutline.d.ts"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "Update OutlinedInput so it works correctly with FormControl, passing the proper props to NotchedOutline, and keep its typings consistent.",
+        "scope": [
+          "packages/material-ui/src/OutlinedInput/OutlinedInput.js",
+          "packages/material-ui/src/OutlinedInput/OutlinedInput.d.ts"
+        ]
+      },
+      {
+        "id": "c",
+        "goal": "Update the text-fields demo documentation to explain that FilledInput and OutlinedInput must be used instead of Input when building Filled or Outlined fields with FormControl, since the variant prop on FormControl does not change Input.",
+        "scope": [
+          "docs/src/pages/demos/text-fields/text-fields.md"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "366ab76f-5386-4974-8ed0-3177c8ab1536",
+          "costUsd": 0.0320203,
+          "wallMs": 14144,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "81a1c6a1-1336-4de3-9320-1ffe338e0c9a",
+          "costUsd": 0.0443829,
+          "wallMs": 22441,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "022db3e4-325a-4350-8c91-23694f647be7",
+          "costUsd": 0.06931090000000001,
+          "wallMs": 21786,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "a2daa717-c521-4167-9d7c-1842573644fb",
+          "costUsd": 0.0315083,
+          "wallMs": 16552,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 0.1772224
+}

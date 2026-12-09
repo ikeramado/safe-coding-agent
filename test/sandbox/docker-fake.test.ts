@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { linkSync, mkdirSync,mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
@@ -287,8 +287,8 @@ test("the integration test is skipped unless O_DOCKER is 1", () => {
     { cwd: fileURLToPath(new URL("../..", import.meta.url)), env, encoding: "utf8", timeout: 60_000 },
   );
   assert.equal(result.status, 0, result.stdout + result.stderr);
-  assert.match(result.stdout, /^# tests 1$/m);
-  assert.match(result.stdout, /^# skipped 1$/m);
+  assert.match(result.stdout, /^# tests 2$/m);
+  assert.match(result.stdout, /^# skipped 2$/m);
 });
 
 test("a failed docker run throws SandboxStartError with the image", async (t) => {
@@ -318,4 +318,171 @@ test("exec runs the command under timeout inside the container", async (t) => {
 
   await assert.rejects(sandbox.stop(), /stop refused/);
   assert.equal(calls().length, 1, "the refused stop called nothing");
+});
+
+const OWNED = { kind: "docker", container: "c0ffee", repoRoot: "/testbed", baseCommit: "abc" } as const;
+
+test("grant runs one privileged root exec that owns each path and opens the caches", async (t) => {
+  const calls = workingDocker(t, "", { FAKE_DOCKER_PRIV_OUT: "o-created:src/new.ts" });
+  const sandbox = attach(OWNED);
+  const result = await sandbox.grant([
+    { uid: 10002, id: "a", paths: ["src/old.ts", "src/new.ts"] },
+    { uid: 10003, id: "b", paths: [] },
+  ]);
+  assert.deepEqual(result, { created: ["src/new.ts"] });
+  const seen = calls();
+  assert.equal(seen.length, 1);
+  const call = seen[0] as string[];
+  assert.deepEqual(call.slice(0, 5), ["exec", "--privileged", "-u", "0", "c0ffee"]);
+  const script = call[call.length - 1] as string;
+  for (const path of ["src/old.ts", "src/new.ts"]) {
+    assert.ok(script.includes(`chown -h 10002:10010 -- '${path}'`), script);
+    assert.ok(script.includes(`chmod u+rw,go-w,go+r -- '${path}'`), script);
+  }
+  assert.ok(script.includes(": > 'src/new.ts'"), script);
+  assert.ok(script.includes("install -d -m 0700 -o 10002 -g 10010 '/o-homes/a'"), script);
+  assert.ok(script.includes("install -d -m 0700 -o 10003 -g 10010 '/o-homes/b'"), script);
+  assert.ok(!script.includes("/tmp/o-home"), script);
+  assert.ok(script.includes("mkdir -m 0755 '/o-homes'"), script);
+  assert.match(script, /rm -rf -- 'node_modules\/\.cache'/);
+  assert.match(script, /chown 0:10010 'node_modules\/\.cache'/);
+  assert.match(script, /chmod 2775 'node_modules\/\.cache'/);
+  assert.ok(!/chgrp|chmod -R|chown -R/.test(script), "the cache step holds no -R");
+  assert.match(script, /\[ -d 'src' \] \|\|/);
+});
+
+test("grant refuses a bad path and runs no docker command", async (t) => {
+  workingDocker(t);
+  const log = process.env["FAKE_DOCKER_LOG"] as string;
+  const sandbox = attach(OWNED);
+  for (const path of ["/etc/passwd", "../x", ".git/config", "a/../../x"]) {
+    await assert.rejects(sandbox.grant([{ uid: 10002, id: "a", paths: [path] }]), /grant/, path);
+  }
+  await assert.rejects(
+    sandbox.grant([{ uid: 10002, id: "a", paths: ["f.ts"] }, { uid: 10003, id: "b", paths: ["./f.ts"] }]),
+    /twice/,
+  );
+  assert.throws(() => readFileSync(log, "utf8"), /ENOENT/, "no docker command ran");
+});
+
+test("grant with no grants runs nothing", async (t) => {
+  workingDocker(t);
+  const log = process.env["FAKE_DOCKER_LOG"] as string;
+  const sandbox = attach(OWNED);
+  assert.deepEqual(await sandbox.grant([]), { created: [] });
+  assert.throws(() => readFileSync(log, "utf8"), /ENOENT/);
+  await sandbox.dropCreated([]);
+  assert.throws(() => readFileSync(log, "utf8"), /ENOENT/);
+});
+
+test("grant refuses in the container a missing parent, a symlink and a parent that leaves the repo", async (t) => {
+  const calls = workingDocker(t);
+  const base = mkdtempSync(join(tmpdir(), "o-grant-root-"));
+  t.after(() => rmSync(base, { recursive: true, force: true }));
+  const repo = join(base, "repo");
+  mkdirSync(join(repo, "src"), { recursive: true });
+  mkdirSync(join(base, "outside"));
+  writeFileSync(join(repo, "src", "ok.ts"), "");
+  writeFileSync(join(base, "outside", "target"), "");
+  symlinkSync(join(base, "outside", "target"), join(repo, "src", "link.ts"));
+  symlinkSync(join(base, "outside", "gone"), join(repo, "src", "dangling.ts"));
+  symlinkSync(join(base, "outside"), join(repo, "escape"));
+  process.env["FAKE_DOCKER_PRIV_RUN"] = repo;
+  t.after(() => delete process.env["FAKE_DOCKER_PRIV_RUN"]);
+  const sandbox = attach(OWNED);
+  const refused: [string, RegExp][] = [
+    ["missing-dir/x.ts", /no parent directory/],
+    ["src/link.ts", /symlink/],
+    ["src/dangling.ts", /symlink/],
+    ["escape/target", /outside the repo/],
+  ];
+  for (const [path, why] of refused) {
+    await assert.rejects(sandbox.grant([{ uid: 10002, id: "a", paths: [path] }]), why, path);
+  }
+  assert.equal(calls().length, refused.length, "each refusal came from the script's own checks");
+  const ok = await sandbox.grant([{ uid: 10002, id: "a", paths: ["src/ok.ts", "src/new.ts"] }]);
+  assert.deepEqual(ok, { created: [] });
+});
+
+test("grant refuses in the container each link the root script would follow", async (t) => {
+  const calls = workingDocker(t);
+  const base = mkdtempSync(join(tmpdir(), "o-grant-links-"));
+  t.after(() => rmSync(base, { recursive: true, force: true }));
+  const fresh = (name: string): { repo: string; homes: string } => {
+    const repo = join(base, name, "repo");
+    const homes = join(base, name, "homes");
+    mkdirSync(join(repo, "src"), { recursive: true });
+    mkdirSync(join(repo, "node_modules"), { recursive: true });
+    mkdirSync(homes);
+    writeFileSync(join(repo, "src", "ok.ts"), "");
+    return { repo, homes };
+  };
+  const sandbox = attach(OWNED);
+  const cases: [string, (dirs: { repo: string; homes: string }) => void, string][] = [
+    ["a link as /o-homes", ({ homes }) => { rmSync(homes, { recursive: true }); symlinkSync(tmpdir(), homes); }, "src/ok.ts"],
+    ["a link as a writer's home", ({ repo, homes }) => symlinkSync(repo, join(homes, "a")), "src/ok.ts"],
+    ["a link as a parent inside the repo", ({ repo }) => symlinkSync(join(repo, "src"), join(repo, "alias")), "alias/ok.ts"],
+    ["a link as node_modules", ({ repo }) => { rmSync(join(repo, "node_modules"), { recursive: true }); symlinkSync(tmpdir(), join(repo, "node_modules")); }, "src/ok.ts"],
+    ["a link as node_modules/.cache", ({ repo }) => symlinkSync(tmpdir(), join(repo, "node_modules", ".cache")), "src/ok.ts"],
+  ];
+  let seen = 0;
+  for (const [name, plant, path] of cases) {
+    const dirs = fresh(`c${seen}`);
+    plant(dirs);
+    process.env["FAKE_DOCKER_PRIV_RUN"] = dirs.repo;
+    process.env["FAKE_DOCKER_HOMES"] = dirs.homes;
+    await assert.rejects(sandbox.grant([{ uid: 10002, id: "a", paths: [path] }]), /symlink/, name);
+    seen += 1;
+    assert.equal(calls().length, seen, `${name}: the script ran and refused`);
+  }
+  const clean = fresh("clean");
+  process.env["FAKE_DOCKER_PRIV_RUN"] = clean.repo;
+  process.env["FAKE_DOCKER_HOMES"] = clean.homes;
+  t.after(() => { delete process.env["FAKE_DOCKER_PRIV_RUN"]; delete process.env["FAKE_DOCKER_HOMES"]; });
+  assert.deepEqual(await sandbox.grant([{ uid: 10002, id: "a", paths: ["src/ok.ts"] }]), { created: [] });
+});
+
+test("grant refuses in the container a granted file with another hard link", async (t) => {
+  const calls = workingDocker(t);
+  const base = mkdtempSync(join(tmpdir(), "o-grant-hard-"));
+  t.after(() => rmSync(base, { recursive: true, force: true }));
+  const repo = join(base, "repo");
+  mkdirSync(join(repo, "src"), { recursive: true });
+  writeFileSync(join(repo, "src", "a.ts"), "x");
+  linkSync(join(repo, "src", "a.ts"), join(repo, "src", "b.ts"));
+  writeFileSync(join(repo, "src", "solo.ts"), "x");
+  process.env["FAKE_DOCKER_PRIV_RUN"] = repo;
+  t.after(() => delete process.env["FAKE_DOCKER_PRIV_RUN"]);
+  const sandbox = attach(OWNED);
+  await assert.rejects(
+    sandbox.grant([{ uid: 10002, id: "a", paths: ["src/a.ts"] }, { uid: 10003, id: "b", paths: ["src/b.ts"] }]),
+    /hard links/,
+  );
+  await assert.rejects(sandbox.grant([{ uid: 10002, id: "a", paths: ["src/b.ts"] }]), /hard links/);
+  assert.equal(calls().length, 2, "the script ran and refused");
+  assert.deepEqual(await sandbox.grant([{ uid: 10002, id: "a", paths: ["src/solo.ts"] }]), { created: [] });
+});
+
+test("grant and dropCreated keep a path from reading as an option or following a link", async (t) => {
+  const calls = workingDocker(t);
+  const sandbox = attach(OWNED);
+  await assert.rejects(sandbox.grant([{ uid: 10002, id: "a", paths: ["-R"] }]), /starts with "-"/);
+  await assert.rejects(sandbox.dropCreated(["--reference=x"]), /starts with "-"/);
+  assert.throws(() => calls(), /ENOENT/, "no docker command ran");
+  await sandbox.grant([{ uid: 10002, id: "a", paths: ["src/a.ts"] }]);
+  await sandbox.dropCreated(["src/a.ts"]);
+  const [granted, dropped] = calls().map((call) => call[call.length - 1] as string);
+  assert.ok((granted as string).includes("chown -h 10002:10010 -- 'src/a.ts'"), granted);
+  assert.ok((granted as string).includes("chmod u+rw,go-w,go+r -- 'src/a.ts'"), granted);
+  assert.ok((dropped as string).includes("rm -f -- 'src/a.ts'"), dropped);
+  assert.ok((dropped as string).includes("[ ! -L 'src/a.ts' ]"), dropped);
+});
+
+test("dropCreated runs one privileged exec that removes only empty files", async (t) => {
+  const calls = workingDocker(t);
+  await attach(OWNED).dropCreated(["src/new.ts"]);
+  const call = calls()[0] as string[];
+  assert.deepEqual(call.slice(0, 5), ["exec", "--privileged", "-u", "0", "c0ffee"]);
+  assert.ok((call[call.length - 1] as string).includes("[ ! -s 'src/new.ts' ]"));
+  await assert.rejects(attach(OWNED).dropCreated([".git/HEAD"]), /grant/);
 });

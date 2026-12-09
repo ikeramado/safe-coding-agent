@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "In createSvgIcon, render user-supplied children (e.g. a <defs> element) alongside the icon path instead of discarding them. Props are spread first and then the path is passed as children, which overrides props.children. Render both the user children and the path inside SvgIcon.",
+      "scope": [
+        "packages/material-ui-icons/src/utils/createSvgIcon.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update the SvgIcon component's children propType and docs so children are optional and described as extra nodes (such as defs) rendered inside the svg element. Keep rendering children after the optional title.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.js"
+      ]
+    }
+  ]
+}

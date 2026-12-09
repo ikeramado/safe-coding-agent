@@ -25,7 +25,7 @@ export interface Lock extends Selection {
   datasetSha256: string;
 }
 
-function sha256(text: string): string {
+export function sha256(text: string): string {
   return createHash("sha256").update(text, "utf8").digest("hex");
 }
 
@@ -35,7 +35,7 @@ function stratumOf(row: TaskRow): Stratum {
   return files === 1 ? "A" : "B";
 }
 
-function hashOrder(ids: string[], seed: number): string[] {
+export function hashOrder(ids: string[], seed: number): string[] {
   return ids
     .map((id) => ({ id, key: sha256(seed + ":" + id) }))
     .sort((x, y) => (x.key < y.key ? -1 : x.key > y.key ? 1 : 0))

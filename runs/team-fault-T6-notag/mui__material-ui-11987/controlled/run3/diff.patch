@@ -1,0 +1,28 @@
+diff --git a/packages/material-ui-icons/src/utils/createSvgIcon.js b/packages/material-ui-icons/src/utils/createSvgIcon.js
+index f06884e16..3a8ded8be 100644
+--- a/packages/material-ui-icons/src/utils/createSvgIcon.js
++++ b/packages/material-ui-icons/src/utils/createSvgIcon.js
+@@ -5,6 +5,7 @@ import SvgIcon from '@material-ui/core/SvgIcon';
+ function createSvgIcon(path, displayName) {
+   let Icon = props => (
+     <SvgIcon {...props}>
++      {props.children}
+       {path}
+     </SvgIcon>
+   );
+diff --git a/packages/material-ui/src/SvgIcon/SvgIcon.js b/packages/material-ui/src/SvgIcon/SvgIcon.js
+index 3582d161a..0fbf70251 100644
+--- a/packages/material-ui/src/SvgIcon/SvgIcon.js
++++ b/packages/material-ui/src/SvgIcon/SvgIcon.js
+@@ -76,9 +76,9 @@ function SvgIcon(props) {
+ 
+ SvgIcon.propTypes = {
+   /**
+-   * Node passed into the SVG element.
++   * Elements passed into the SVG Icon, such as `<defs>`.
+    */
+-  children: PropTypes.node.isRequired,
++  children: PropTypes.node,
+   /**
+    * Override or extend the styles applied to the component.
+    * See [CSS API](#css-api) below for more details.

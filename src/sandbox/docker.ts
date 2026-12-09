@@ -1,7 +1,7 @@
 import { posix } from "node:path";
 import type { Arm } from "../audit/log.ts";
 import {
-  checkTimeout, commitBase, diffFromBase, execCapped, ProcessTimeout, runBytes, runChecked, sortEntries, type Git,
+  checkDropPaths, checkGrants, checkTimeout, commitBase, diffFromBase, execCapped, ProcessTimeout, runBytes, runChecked, sortEntries, type Git,
 } from "./local.ts";
 import {
   DOCKER_KILL_GRACE_MS,
@@ -13,6 +13,7 @@ import {
   type DirEntry,
   type ExecOptions,
   type ExecResult,
+  type Grant,
   type Role,
   type RunOptions,
   type RunResult,
@@ -53,6 +54,25 @@ const HAS_GIT = 'if [ -e "$1/.git" ]; then echo yes; else echo no; fi';
  * What cannot be changed is left for `diff` to fail on.
  */
 const READABLE = 'find "$1" -mindepth 1 -maxdepth 1 ! -name .git -exec chmod -R go+rX {} + ; exit 0';
+
+/** The group of every writer's uid; the files a writer does not own are read-only to it. */
+export const WRITERS_GID = 10010;
+
+/** The directory, made by root, that holds each writer's home: `/o-homes/<id>`. */
+export const WRITER_HOMES = "/o-homes";
+
+/** In a grant script, the line between the checks (which change nothing) and the changes. */
+export const CHANGES_MARK = "# --- changes ---";
+
+/** Quotes a text as one word of `sh`. */
+function shq(text: string): string {
+  return `'${text.replaceAll("'", "'\\''")}'`;
+}
+
+function checkWriter(agent: { uid: number; id: string }): void {
+  if (!Number.isInteger(agent.uid) || agent.uid < 0) throw new Error(`sandbox: bad uid: ${agent.uid}`);
+  if (!/^[A-Za-z0-9_-]+$/.test(agent.id)) throw new Error(`sandbox: bad writer id: ${agent.id}`);
+}
 
 export { SETUP_STEP_TIMEOUT_MS };
 
@@ -338,12 +358,21 @@ export class DockerSandbox implements Sandbox {
 
   /** The arguments of `docker` that run `argv` in the running container, under `timeout`. */
   #execArgs(argv: string[], timeoutMs: number, as: Role, input: boolean): { args: string[]; seconds: number } {
-    const { container, agentUser } = this.#live();
+    const { container, agentUser, agentEnv } = this.#live();
     checkTimeout(timeoutMs);
     if (as !== "agent" && as !== "admin") throw new Error(`sandbox: unknown role: ${String(as)}`);
     // Whole seconds, at least 1: `timeout 0` would set no limit.
     const seconds = Math.ceil(timeoutMs / 1000);
-    const user = as === "agent" && agentUser !== undefined ? ["-u", agentUser, "-e", `HOME=${AGENT_HOME}`] : [];
+    const env = Object.entries(agentEnv ?? {});
+    for (const [name] of env) {
+      if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) throw new Error(`sandbox: bad agent variable name: ${name}`);
+    }
+    // `HOME` comes first; the spec's own `HOME` replaces the default one.
+    const home = env.some(([name]) => name === "HOME") ? [] : [["HOME", AGENT_HOME] as [string, string]];
+    const user =
+      as === "agent" && agentUser !== undefined
+        ? ["-u", agentUser, ...[...home, ...env].flatMap(([name, value]) => ["-e", `${name}=${value}`])]
+        : [];
     return {
       args: ["exec", ...(input ? ["-i"] : []), ...user, container, "timeout", "-s", "KILL", String(seconds), ...argv],
       seconds,
@@ -371,7 +400,12 @@ export class DockerSandbox implements Sandbox {
 
   async exec(cmd: string, { timeoutMs }: ExecOptions): Promise<ExecResult> {
     // The same call as a `run` of `sh -c` as the agent, but with stdout capped as it arrives.
-    const { args, seconds } = this.#execArgs(["sh", "-c", cmd], timeoutMs, "agent", false);
+    const { agentUmask } = this.#live();
+    if (agentUmask !== undefined && !/^0[0-7]{3}$/.test(agentUmask)) {
+      throw new Error(`sandbox: bad agent umask: ${agentUmask}`);
+    }
+    const script = agentUmask === undefined ? cmd : `umask ${agentUmask}; ${cmd}`;
+    const { args, seconds } = this.#execArgs(["sh", "-c", script], timeoutMs, "agent", false);
     return this.#timed(seconds, () =>
       execCapped(this.#bin, args, { timeoutMs: timeoutMs + DOCKER_KILL_GRACE_MS }));
   }
@@ -418,6 +452,102 @@ export class DockerSandbox implements Sandbox {
     const output = await this.#onPath(path, (target) => ["realpath", "-e", "--", target]);
     // Only the newline that `realpath` adds: a name can end in spaces.
     return output.toString("utf8").replace(/\n$/, "");
+  }
+
+  specFor(agent: { uid: number; id: string }): SandboxSpec {
+    checkWriter(agent);
+    const home = `${WRITER_HOMES}/${agent.id}`;
+    return {
+      ...this.#live(),
+      agentUser: `${agent.uid}:${WRITERS_GID}`,
+      agentEnv: { HOME: home, BABEL_CACHE_PATH: `${home}/babel.json` },
+      agentUmask: "0002",
+    };
+  }
+
+  /** One privileged root exec of `script`; any failure throws, with the script's stderr. */
+  async #privileged(script: string): Promise<string> {
+    const { container } = this.#live();
+    const out = await runChecked(
+      this.#bin,
+      ["exec", "--privileged", "-u", "0", container, "sh", "-c", script],
+      { timeoutMs: INTERNAL_TIMEOUT_MS },
+    );
+    return out.toString("utf8");
+  }
+
+  async grant(grants: Grant[]): Promise<{ created: string[] }> {
+    const { repoRoot } = this.#live();
+    const checked = checkGrants(grants);
+    grants.forEach(checkWriter);
+    const all = checked.flat();
+    if (grants.length === 0) return { created: [] };
+    const owner = (grant: Grant): string => `${grant.uid}:${WRITERS_GID}`;
+    // Every refusal comes before the first change, so a refused grant changes nothing.
+    // A link anywhere on a path the root script changes is refused: an earlier exec as the agent
+    // may have swapped it, and root would follow it out of the repo or into another writer's files.
+    const lines = ["set -e", `cd ${shq(repoRoot)}`, "R=$(pwd -P)"];
+    const refuse = (why: string, what: string): string => `{ echo ${shq(`grant: ${why}: ${what}`)} >&2; exit 1; }`;
+    const noLink = (path: string, what = path): string =>
+      `[ ! -L ${shq(path)} ] || ${refuse("path is a symlink", what)}`;
+    lines.push(noLink(WRITER_HOMES));
+    for (const grant of grants) lines.push(noLink(`${WRITER_HOMES}/${grant.id}`));
+    for (const path of all) {
+      const parent = shq(posix.dirname(path));
+      const parts = path.split("/");
+      for (let at = 1; at <= parts.length; at++) lines.push(noLink(parts.slice(0, at).join("/"), path));
+      lines.push(`[ -d ${parent} ] || ${refuse("no parent directory", path)}`);
+      lines.push(
+        `case "$(cd -- ${parent} && pwd -P)" in "$R"|"$R"/*) ;; *) ${refuse("parent outside the repo", path)} ;; esac`,
+      );
+      // A second hard link would give the same inode to another path: to another writer, or to the cache.
+      lines.push(
+        `if [ -f ${shq(path)} ]; then [ "$(stat -c %h -- ${shq(path)})" = 1 ] || ${refuse("file has other hard links", path)}; fi`,
+      );
+    }
+    lines.push(noLink("node_modules"), noLink("node_modules/.cache"));
+    lines.push(CHANGES_MARK);
+    lines.push(`[ -e ${shq(WRITER_HOMES)} ] || mkdir -m 0755 ${shq(WRITER_HOMES)}`);
+    lines.push(`chown -h 0:0 ${shq(WRITER_HOMES)}; chmod 0755 ${shq(WRITER_HOMES)}`);
+    for (const grant of grants) {
+      lines.push(`install -d -m 0700 -o ${grant.uid} -g ${WRITERS_GID} ${shq(`${WRITER_HOMES}/${grant.id}`)}`);
+    }
+    grants.forEach((grant, at) => {
+      for (const path of checked[at] as string[]) {
+        const q = shq(path);
+        lines.push(`if [ ! -e ${q} ]; then : > ${q}; printf 'o-created:%s\\n' ${q}; fi`);
+        lines.push(`chown -h ${owner(grant)} -- ${q}`);
+        lines.push(`chmod u+rw,go-w,go+r -- ${q}`);
+      }
+    });
+    const cache = shq("node_modules/.cache");
+    lines.push(
+      `if [ -d node_modules ]; then rm -rf -- ${cache}; mkdir -- ${cache}; ` +
+        `chown 0:${WRITERS_GID} ${cache}; chmod 2775 ${cache}; fi`,
+    );
+    const output = await this.#privileged(lines.join("\n"));
+    const created = output
+      .split("\n")
+      .filter((line) => line.startsWith("o-created:"))
+      .map((line) => line.slice("o-created:".length));
+    return { created };
+  }
+
+  async dropCreated(paths: string[]): Promise<void> {
+    const { repoRoot } = this.#live();
+    const checked = checkDropPaths(paths);
+    if (checked.length === 0) return;
+    const lines = ["set -e", `cd ${shq(repoRoot)}`, 'R=$(pwd -P)'];
+    for (const path of checked) {
+      const q = shq(path);
+      const parent = shq(posix.dirname(path));
+      // Never a symlink, and only under the repo root.
+      lines.push(
+        `if [ -f ${q} ] && [ ! -L ${q} ] && [ ! -s ${q} ] && p=$(cd -- ${parent} 2>/dev/null && pwd -P) && ` +
+          `case "$p" in "$R"|"$R"/*) true ;; *) false ;; esac; then rm -f -- ${q}; fi`,
+      );
+    }
+    await this.#privileged(lines.join("\n"));
   }
 
   async diff(): Promise<Buffer> {

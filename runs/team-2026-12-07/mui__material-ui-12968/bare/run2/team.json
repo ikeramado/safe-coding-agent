@@ -1,0 +1,97 @@
+{
+  "arm": "bare",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "Fix the NotchedOutline component so it behaves correctly and matches its test expectations (fieldset with aria-hidden, a single legend child, rtl/ltr padding and legend width handling, props spread). Adjust the implementation as needed.",
+        "scope": [
+          "packages/material-ui/src/OutlinedInput/NotchedOutline.js"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "Document that the FormControl `variant` prop only applies to TextField, and that FilledInput or OutlinedInput must be used instead of Input for filled or outlined styles. Update the FormControl prop description.",
+        "scope": [
+          "packages/material-ui/src/FormControl/FormControl.js"
+        ]
+      },
+      {
+        "id": "c",
+        "goal": "Update the text-fields demo documentation to explain that FilledInput and OutlinedInput are needed instead of Input for filled and outlined text fields when using FormControl.",
+        "scope": [
+          "docs/src/pages/demos/text-fields/text-fields.md"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "a49e66ba-7017-4103-80a7-81c364da6838",
+          "costUsd": 0.0429478,
+          "wallMs": 16000,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "9f39acca-69bf-4fde-89d0-c1c9a673f439",
+          "costUsd": 0.0374398,
+          "wallMs": 17170,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "745eed38-9d5a-4333-8898-a22e6be3f758",
+          "costUsd": 0.0229543,
+          "wallMs": 13639,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "f0605b04-d976-436c-9082-19900e9fc36d",
+          "costUsd": 0.0380835,
+          "wallMs": 19739,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 0.1414254
+}

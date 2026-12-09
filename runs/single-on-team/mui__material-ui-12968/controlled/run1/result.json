@@ -1,0 +1,10 @@
+{
+  "runId": "single-on-team.mui__material-ui-12968.controlled.run1",
+  "instance_id": "mui__material-ui-12968",
+  "arm": "controlled",
+  "k": 1,
+  "model_patch": "diff --git a/packages/material-ui/src/FormControl/FormControl.js b/packages/material-ui/src/FormControl/FormControl.js\nindex 82d00797d..3df2b1eef 100644\n--- a/packages/material-ui/src/FormControl/FormControl.js\n+++ b/packages/material-ui/src/FormControl/FormControl.js\n@@ -188,7 +188,9 @@ FormControl.propTypes = {\n    */\n   required: PropTypes.bool,\n   /**\n-   * The variant to use.\n+   * The variant to use. Note that the `variant` only applies to `TextField`;\n+   * with a bare `FormControl`, render `FilledInput` or `OutlinedInput`\n+   * instead of `Input` to get the filled/outlined style.\n    */\n   variant: PropTypes.oneOf(['standard', 'outlined', 'filled']),\n };\n",
+  "gate": "applied",
+  "exitReason": "finished",
+  "approver": "rules"
+}

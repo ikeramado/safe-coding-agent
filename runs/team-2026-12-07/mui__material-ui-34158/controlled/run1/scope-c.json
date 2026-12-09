@@ -1,0 +1,5 @@
+[
+  "packages/mui-base/src/MultiSelectUnstyled/MultiSelectUnstyled.types.ts",
+  "packages/mui-base/src/MultiSelectUnstyled/MultiSelectUnstyled.tsx",
+  "packages/mui-joy/src/Select/Select.tsx"
+]

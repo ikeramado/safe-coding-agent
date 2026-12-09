@@ -1,0 +1,25 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "In CircularProgress.js, add a boolean `disableShrink` prop (default false) so users can turn off the stroke-dash shrinking animation that stalls under main-thread load. Add a `circleDisableShrink` style class (animation: 'none', with a static strokeDasharray such as '80px, 200px' and strokeDashoffset '0px'), apply it to the circle when variant is indeterminate and disableShrink is true, and add the PropTypes entry with a doc comment.",
+      "scope": [
+        "packages/material-ui/src/CircularProgress/CircularProgress.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update the TypeScript definitions so CircularProgress accepts the optional `disableShrink?: boolean` prop and the `circleDisableShrink` class key is in the CircularProgressClassKey union.",
+      "scope": [
+        "packages/material-ui/src/CircularProgress/CircularProgress.d.ts"
+      ]
+    },
+    {
+      "id": "c",
+      "goal": "Update the CircularProgress API documentation page to list the new `disableShrink` prop (bool, default false, with the description) and the `circleDisableShrink` CSS rule name.",
+      "scope": [
+        "pages/api/circular-progress.md"
+      ]
+    }
+  ]
+}

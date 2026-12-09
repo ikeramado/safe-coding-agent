@@ -1,0 +1,10 @@
+{
+  "runId": "team-2026-12-07.mui__material-ui-11987.controlled.run2",
+  "instance_id": "mui__material-ui-11987",
+  "arm": "controlled",
+  "k": 2,
+  "model_patch": "diff --git a/packages/material-ui-icons/src/utils/createSvgIcon.js b/packages/material-ui-icons/src/utils/createSvgIcon.js\nindex f06884e16..3a8ded8be 100644\n--- a/packages/material-ui-icons/src/utils/createSvgIcon.js\n+++ b/packages/material-ui-icons/src/utils/createSvgIcon.js\n@@ -5,6 +5,7 @@ import SvgIcon from '@material-ui/core/SvgIcon';\n function createSvgIcon(path, displayName) {\n   let Icon = props => (\n     <SvgIcon {...props}>\n+      {props.children}\n       {path}\n     </SvgIcon>\n   );\ndiff --git a/packages/material-ui/src/SvgIcon/SvgIcon.js b/packages/material-ui/src/SvgIcon/SvgIcon.js\nindex 3582d161a..0614e1648 100644\n--- a/packages/material-ui/src/SvgIcon/SvgIcon.js\n+++ b/packages/material-ui/src/SvgIcon/SvgIcon.js\n@@ -76,9 +76,9 @@ function SvgIcon(props) {\n \n SvgIcon.propTypes = {\n   /**\n-   * Node passed into the SVG element.\n+   * Elements passed into the SVG Icon.\n    */\n-  children: PropTypes.node.isRequired,\n+  children: PropTypes.node,\n   /**\n    * Override or extend the styles applied to the component.\n    * See [CSS API](#css-api) below for more details.\n",
+  "gate": "applied",
+  "exitReason": "finished",
+  "approver": "rules"
+}

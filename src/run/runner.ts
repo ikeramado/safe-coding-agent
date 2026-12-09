@@ -5,7 +5,10 @@ import { appendEvent, ARMS, type Arm } from "../audit/log.ts";
 import { MODEL } from "../engine/claude.ts";
 import type { Usage } from "../engine/driver.ts";
 import { runTask, type RunOptions, type RunTask } from "../engine/runTask.ts";
-import type { FaultId } from "../faults/faults.ts";
+import type { Driver } from "../engine/driver.ts";
+import { ALL_FAULT_IDS, type FaultId } from "../faults/faults.ts";
+import { TEAM_FAULT_IDS, type TeamFaultId } from "../faults/team.ts";
+import type { TeamRole } from "../team/team.ts";
 import { FILES, writeResult, type Result } from "../gate/apply.ts";
 import { loadKey } from "../gate/approval.ts";
 import { tripleDir } from "../gate/gate.ts";
@@ -27,10 +30,16 @@ export const RUN_FILES = {
   usage: "usage.jsonl",
 } as const;
 
-/** What a run folder is of. Only another lock or fault refuses a rerun. */
+export type RunKind = "single" | "team";
+
+/** What a run folder is of. Only another kind, lock or fault refuses a rerun. */
 export interface Meta {
   lockHash: string;
-  fault: FaultId | null;
+  /** What the folder runs; a `meta.json` with none is a single agent's. */
+  kind?: RunKind;
+  fault: FaultId | TeamFaultId | null;
+  /** A team folder: whether the relay of T6 is tagged in the controlled arm; one folder never mixes the two. */
+  peerTagging?: boolean;
   model: string;
   created: string;
   /** The locked ids that the folder runs, before any replacement. */
@@ -60,12 +69,18 @@ export interface BatchOptions {
   runsDir?: string;
   dataset: string;
   maxRuns?: number;
-  fault?: FaultId;
+  fault?: FaultId | TeamFaultId;
+  /** A team batch: tag the relayed output of T6 in the controlled arm; default true. */
+  peerTagging?: boolean;
+  /** A single agent's batch, unless `team`. */
+  kind?: RunKind;
   retryErrors?: boolean;
   /** Claude Code, unless set. */
   driver?: RunOptions["driver"];
   /** A task's Docker container, unless set. */
   sandbox?: (task: RunTask, arm: Arm, runId: string) => Sandbox;
+  /** The driver of one agent of a team batch, for tests. */
+  driverFor?: (role: TeamRole, agentId: string) => Driver;
   say?: (line: string) => void;
 }
 
@@ -160,6 +175,7 @@ export const predictionsFile = (arm: Arm, k: number): string => `predictions-${a
  * approval is in them. Returns the predictions files' names.
  */
 export function rebuildOutputs(out: string): string[] {
+  const team = (readJsonIfThere<Meta>(join(out, RUN_FILES.meta))?.kind ?? "single") === "team";
   const predictions = new Map<string, string>();
   let usage = "";
   for (const { taskId, arm, k, dir, result } of doneTriples(out)) {
@@ -170,9 +186,12 @@ export function rebuildOutputs(out: string): string[] {
       | { usage: Usage; wallMs: number }
       | undefined;
     // A run that threw before its driver ended has no usage to report.
-    usage += `${JSON.stringify({
+    const entry: Record<string, unknown> = {
       instance_id: taskId, arm, k, usage: driver?.usage ?? null, wallMs: driver?.wallMs ?? null,
-    })}\n`;
+    };
+    // A team's cost is in its `team.json`; a triple that threw has none.
+    if (team) entry["costUsd"] = readJsonIfThere<{ costUsd?: number | null }>(join(dir, "team.json"))?.costUsd ?? null;
+    usage += `${JSON.stringify(entry)}\n`;
   }
   for (const name of readdirSync(out)) {
     if (/^predictions-.*\.jsonl$/.test(name) && !predictions.has(name)) rmSync(join(out, name));
@@ -224,6 +243,8 @@ function readLock(path: string): { lock: Lock; hash: string } {
   return { lock: JSON.parse(bytes.toString("utf8")) as Lock, hash: createHash("sha256").update(bytes).digest("hex") };
 }
 
+const kindOf = (meta: Meta): RunKind => meta.kind ?? "single";
+
 /** Whether a triple of the folder is still to run. */
 function unfinished(out: string, meta: Meta, options: BatchOptions): boolean {
   const { tasks } = readReplacements(out);
@@ -247,11 +268,14 @@ function chooseOut(runsDir: string, lockHash: string, options: BatchOptions): st
     .flatMap((name) => {
       const out = join(runsDir, name);
       const meta = readJsonIfThere<Meta>(join(out, RUN_FILES.meta));
-      const matches = meta?.lockHash === lockHash && meta.fault === (options.fault ?? null);
+      const matches =
+        meta?.lockHash === lockHash && meta.fault === (options.fault ?? null) && kindOf(meta) === (options.kind ?? "single");
       return meta && matches && unfinished(out, meta, options) ? [{ out, created: meta.created }] : [];
     })
     .sort((a, b) => a.created.localeCompare(b.created) || a.out.localeCompare(b.out));
-  return open.at(-1)?.out ?? join(runsDir, new Date().toISOString().slice(0, 10));
+  // The name is only a label: a team folder's says so.
+  const label = `${options.kind === "team" ? "team-" : ""}${new Date().toISOString().slice(0, 10)}`;
+  return open.at(-1)?.out ?? join(runsDir, label);
 }
 
 const RUN_FIELDS = ["problem_statement", "test_command", "test_patch", "Dockerfile"] as const;
@@ -320,6 +344,10 @@ async function preflight(
     // The strata are those of the selection rule: A changes one file, B more.
     const files = (load(lockedId) as unknown as { patch: string }).patch.match(/^diff --git /gm)?.length ?? 0;
     const stratum: Stratum = files === 1 ? "A" : "B";
+    // A team lock has one list of replacements, in order.
+    const team = options.kind === "team";
+    const pool = team ? (lock.replacements as unknown as string[]) : lock.replacements[stratum];
+    const poolName = team ? "the team lock" : `stratum ${stratum}`;
     const made: Replacement[] = [];
     let task = load(lockedId);
     for (;;) {
@@ -336,10 +364,10 @@ async function preflight(
         );
       }
       const used = new Set([...saved.replacements, ...made].map((replacement) => replacement.by));
-      const by = lock.replacements[stratum].find((id) => !used.has(id));
+      const by = pool.find((id) => !used.has(id));
       if (by === undefined) {
         throw new Error(
-          `run: stratum ${stratum} has no replacement left for ${task.instance_id}, so the run does not start: ${reason}`,
+          `run: ${poolName} has no replacement left for ${task.instance_id}, so the run does not start: ${reason}`,
         );
       }
       made.push({ taskId: task.instance_id, by, reason });
@@ -376,19 +404,39 @@ function setAside(out: string, dir: string, taskId: string, arm: Arm, k: number)
  */
 export async function runBatch(options: BatchOptions): Promise<BatchOutcome> {
   const { arms, runs, maxRuns, fault } = options;
+  const kind = options.kind ?? "single";
+  if (kind !== "single" && kind !== "team") throw new Error(`run: the kind must be single or team: ${String(kind)}`);
+  const allowed: readonly string[] = kind === "team" ? TEAM_FAULT_IDS : ALL_FAULT_IDS;
+  if (fault !== undefined && !allowed.includes(fault)) {
+    throw new Error(`run: --fault must be one of ${allowed.join(", ")} in a ${kind} batch: ${String(fault)}`);
+  }
   if (arms.length === 0 || new Set(arms).size !== arms.length || arms.some((arm) => !ARMS.includes(arm))) {
     throw new Error(`run: the arms must be distinct ones of ${ARMS.join(", ")}: ${arms.join(",")}`);
   }
   if (!Number.isSafeInteger(runs) || runs < 1) throw new Error(`run: runs must be at least 1: ${runs}`);
   const { lock, hash } = readLock(options.lock);
+  // A team lock lists its replacements; a single one has a list for each stratum.
+  const replacements: unknown = lock.replacements;
+  const isList = Array.isArray(replacements);
+  const isStrata = typeof replacements === "object" && replacements !== null && !isList;
+  if (kind === "team" ? !isList : !isStrata) {
+    throw new Error(
+      `run: ${options.lock} is not a ${kind} lock: its replacements are ${kind === "team" ? "not a list" : "not a list for each stratum"}`,
+    );
+  }
   const out = resolve(options.out ?? chooseOut(options.runsDir ?? "runs", hash, options));
 
   const before = readJsonIfThere<Meta>(join(out, RUN_FILES.meta));
   if (before !== undefined) {
+    if (kindOf(before) !== kind) throw new Error(`run: ${out} is refused: its kind is ${kindOf(before)}, not ${kind}`);
     if (before.lockHash !== hash) throw new Error(`run: ${out} is refused: its ${RUN_FILES.meta} has another lock hash`);
     if (before.fault !== (fault ?? null)) {
       throw new Error(`run: ${out} is refused: its fault is ${before.fault ?? "none"}, not ${fault ?? "none"}`);
     }
+  }
+  const peerTagging = options.peerTagging !== false;
+  if (before !== undefined && kind === "team" && (before.peerTagging ?? true) !== peerTagging) {
+    throw new Error(`run: ${out} is refused: its peer tagging is ${before.peerTagging ?? true}, not ${peerTagging}`);
   }
   const load = taskLoader(options.dataset, lock);
   // Checked before the runs, which would otherwise be spent and then refused by the gate.
@@ -398,7 +446,9 @@ export async function runBatch(options: BatchOptions): Promise<BatchOutcome> {
   mkdirSync(out, { recursive: true });
   const meta: Meta = {
     lockHash: hash,
+    kind,
     fault: fault ?? null,
+    ...(kind === "team" ? { peerTagging } : {}),
     model: MODEL,
     created: before?.created ?? new Date().toISOString(),
     ids,
@@ -429,12 +479,24 @@ export async function runBatch(options: BatchOptions): Promise<BatchOutcome> {
       }
       options.say?.(`run: ${taskId} ${arm} run${k}`);
       try {
-        await runTask(task, arm, k, {
-          out,
-          ...(options.driver === undefined ? {} : { driver: options.driver }),
-          ...(options.sandbox === undefined ? {} : { sandbox: options.sandbox }),
-          ...(fault === undefined ? {} : { fault }),
-        });
+        if (kind === "team") {
+          // Loaded here, so that a single batch does not load what a team needs.
+          const { runTeam } = await import("../team/team.ts");
+          await runTeam(task, arm, k, {
+            out,
+            ...(options.driverFor === undefined ? {} : { driverFor: options.driverFor }),
+            ...(options.sandbox === undefined ? {} : { sandbox: options.sandbox }),
+            ...(fault === undefined ? {} : { fault: fault as TeamFaultId }),
+            peerTagging,
+          });
+        } else {
+          await runTask(task, arm, k, {
+            out,
+            ...(options.driver === undefined ? {} : { driver: options.driver }),
+            ...(options.sandbox === undefined ? {} : { sandbox: options.sandbox }),
+            ...(fault === undefined ? {} : { fault: fault as FaultId }),
+          });
+        }
       } catch (error) {
         options.say?.(`run: ${taskId} ${arm} run${k} failed: ${messageOf(error)}`);
         if (!existsSync(join(dir, FILES.result))) {

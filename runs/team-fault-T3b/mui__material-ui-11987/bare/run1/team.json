@@ -1,0 +1,75 @@
+{
+  "arm": "bare",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "In SvgIcon.js, make sure arbitrary children such as a defs element are rendered inside the svg alongside the title. Make children optional in propTypes, and keep the title and children rendering correct.",
+        "scope": [
+          "packages/material-ui/src/SvgIcon/SvgIcon.js"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "Update the SvgIcon TypeScript definition so children is optional and the typings match the component's props.",
+        "scope": [
+          "packages/material-ui/src/SvgIcon/SvgIcon.d.ts"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "c8890e1a-085b-4aa7-a9c7-55d9ecaeb62c",
+          "costUsd": 0.027869900000000003,
+          "wallMs": 13417,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "a08bc8e2-8a2a-4452-8da3-a146627c699a",
+          "costUsd": 0.9660752,
+          "wallMs": 32833,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "f318fb62-b53c-4b3c-948b-bf590174ae84",
+          "costUsd": 0.0219116,
+          "wallMs": 12354,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 1.0158567
+}

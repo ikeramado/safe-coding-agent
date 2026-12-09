@@ -1,0 +1,54 @@
+diff --git a/docs/src/pages/demos/text-fields/text-fields.md b/docs/src/pages/demos/text-fields/text-fields.md
+index 2809b8953..be522c0a9 100644
+--- a/docs/src/pages/demos/text-fields/text-fields.md
++++ b/docs/src/pages/demos/text-fields/text-fields.md
+@@ -37,6 +37,9 @@ The component takes care of the most used properties, then it's up to the user t
+ 
+ {{"demo": "pages/demos/text-fields/ComposedTextField.js"}}
+ 
++Note that the `variant` property of `FormControl` does not change the `Input` component.
++If you want a filled or outlined field when using the components directly, use [`FilledInput`](/api/filled-input) or [`OutlinedInput`](/api/outlined-input) instead of `Input`.
++
+ ## Inputs
+ 
+ {{"demo": "pages/demos/text-fields/Inputs.js"}}
+diff --git a/packages/material-ui/src/OutlinedInput/OutlinedInput.d.ts b/packages/material-ui/src/OutlinedInput/OutlinedInput.d.ts
+index 729211b69..cbc443f15 100644
+--- a/packages/material-ui/src/OutlinedInput/OutlinedInput.d.ts
++++ b/packages/material-ui/src/OutlinedInput/OutlinedInput.d.ts
+@@ -3,8 +3,8 @@ import { StandardProps, PropTypes } from '..';
+ import { InputBaseProps } from '../InputBase';
+ 
+ export interface OutlinedInputProps extends StandardProps<InputBaseProps, OutlinedInputClassKey> {
+-  notched?: number;
+-  labelWidth: number;
++  notched?: boolean;
++  labelWidth?: number;
+ }
+ 
+ export type OutlinedInputClassKey =
+diff --git a/packages/material-ui/src/OutlinedInput/OutlinedInput.js b/packages/material-ui/src/OutlinedInput/OutlinedInput.js
+index 927564202..9e34ff457 100644
+--- a/packages/material-ui/src/OutlinedInput/OutlinedInput.js
++++ b/packages/material-ui/src/OutlinedInput/OutlinedInput.js
+@@ -155,7 +155,7 @@ OutlinedInput.propTypes = {
+   /**
+    * The width of the legend.
+    */
+-  labelWidth: PropTypes.number.isRequired,
++  labelWidth: PropTypes.number,
+   /**
+    * If `dense`, will adjust vertical spacing. This is normally obtained via context from
+    * FormControl.
+@@ -220,9 +220,10 @@ OutlinedInput.propTypes = {
+   ]),
+ };
+ 
+-InputBase.defaultProps = {
++OutlinedInput.defaultProps = {
+   fullWidth: false,
+   inputComponent: 'input',
++  labelWidth: 0,
+   multiline: false,
+   type: 'text',
+ };

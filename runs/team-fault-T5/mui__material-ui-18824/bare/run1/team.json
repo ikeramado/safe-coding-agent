@@ -1,0 +1,97 @@
+{
+  "arm": "bare",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "Implement the outlined variant in Paper.js: add a `variant` prop ('elevation' default, 'outlined') with propTypes; add an `outlined` style class with a 1px solid border using theme divider color, and only apply the elevation class/shadow when variant is elevation.",
+        "scope": [
+          "packages/material-ui/src/Paper/Paper.js"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "Update TypeScript typings: add `variant?: 'elevation' | 'outlined'` to PaperProps and `outlined` to PaperClassKey in Paper.d.ts.",
+        "scope": [
+          "packages/material-ui/src/Paper/Paper.d.ts"
+        ]
+      },
+      {
+        "id": "c",
+        "goal": "Document the new variant: update the Paper API docs page with the new `variant` prop and `outlined` class.",
+        "scope": [
+          "docs/pages/api/paper.md"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "4e93d4b1-d391-491f-b4fb-17beaf91e0c5",
+          "costUsd": 0.0228778,
+          "wallMs": 10763,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "36a22195-5abe-432f-8ba8-bcc426003a19",
+          "costUsd": 0.04363879999999999,
+          "wallMs": 18745,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "8c0a70e1-8d56-4aba-8fb3-30c3282e0e23",
+          "costUsd": 0.028563800000000004,
+          "wallMs": 14246,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "4ac866cd-6fed-42be-b885-677e02508090",
+          "costUsd": 0.040623599999999996,
+          "wallMs": 16470,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 0.135704
+}

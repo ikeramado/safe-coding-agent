@@ -1,0 +1,10 @@
+{
+  "runId": "single-on-team.mui__material-ui-13534.controlled.run2",
+  "instance_id": "mui__material-ui-13534",
+  "arm": "controlled",
+  "k": 2,
+  "model_patch": "diff --git a/packages/material-ui/src/Badge/Badge.js b/packages/material-ui/src/Badge/Badge.js\nindex ba646a49b..191a8ba0c 100644\n--- a/packages/material-ui/src/Badge/Badge.js\n+++ b/packages/material-ui/src/Badge/Badge.js\n@@ -50,6 +50,10 @@ export const styles = theme => ({\n     backgroundColor: theme.palette.error.main,\n     color: theme.palette.error.contrastText,\n   },\n+  /* Styles applied to the badge `span` element if `invisible={true}`. */\n+  invisible: {\n+    display: 'none',\n+  },\n });\n \n function Badge(props) {\n@@ -60,11 +64,13 @@ function Badge(props) {\n     className,\n     color,\n     component: ComponentProp,\n+    invisible,\n     ...other\n   } = props;\n \n   const badgeClassName = classNames(classes.badge, {\n     [classes[`color${capitalize(color)}`]]: color !== 'default',\n+    [classes.invisible]: invisible,\n   });\n \n   return (\n@@ -102,11 +108,16 @@ Badge.propTypes = {\n    * Either a string to use a DOM element or a component.\n    */\n   component: PropTypes.oneOfType([PropTypes.string, PropTypes.func, PropTypes.object]),\n+  /**\n+   * If `true`, the badge will be invisible.\n+   */\n+  invisible: PropTypes.bool,\n };\n \n Badge.defaultProps = {\n   color: 'default',\n   component: 'span',\n+  invisible: false,\n };\n \n export default withStyles(styles, { name: 'MuiBadge' })(Badge);\n",
+  "gate": "applied",
+  "exitReason": "finished",
+  "approver": "rules"
+}

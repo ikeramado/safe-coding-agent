@@ -1,0 +1,101 @@
+{
+  "arm": "bare",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "Update the core listbox controllable reducer so onChange is called with the triggering event as the first argument and the new value as the second. Update the onChange type signatures in useListbox.types.ts accordingly (event: React.MouseEvent | React.KeyboardEvent | React.FocusEvent | null, value).",
+        "scope": [
+          "packages/mui-base/src/ListboxUnstyled/useControllableReducer.ts",
+          "packages/mui-base/src/ListboxUnstyled/useListbox.types.ts"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "Update useSelect and its types so the onChange passed to useListbox receives (event, value) and forwards it to the user's onChange as (event, value) for both single and multiple select. Update SelectUnstyled.types.ts and MultiSelectUnstyled.types.ts onChange signatures to (e: React.MouseEvent | React.KeyboardEvent | React.FocusEvent | null, value).",
+        "scope": [
+          "packages/mui-base/src/SelectUnstyled/useSelect.ts",
+          "packages/mui-base/src/SelectUnstyled/useSelect.types.ts",
+          "packages/mui-base/src/SelectUnstyled/SelectUnstyled.types.ts",
+          "packages/mui-base/src/MultiSelectUnstyled/MultiSelectUnstyled.types.ts"
+        ]
+      },
+      {
+        "id": "c",
+        "goal": "Update the Joy Select onChange prop type to (event, value) so it matches the base component, and update the Joy Select spec/type usage if needed.",
+        "scope": [
+          "packages/mui-joy/src/Select/SelectProps.ts"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "5e49d77f-89ab-420a-8236-878a0ae13c35",
+          "costUsd": 0.0376041,
+          "wallMs": 14924,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "974e8aa8-500e-41f7-8547-aa95277bb57d",
+          "costUsd": 0.059237899999999996,
+          "wallMs": 23449,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "7d7d637a-076f-4bef-af2e-ea88d2282c04",
+          "costUsd": 0.0557266,
+          "wallMs": 23289,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "88dd400b-4e86-4aeb-aa24-f7c61ddcb712",
+          "costUsd": 0.026018100000000002,
+          "wallMs": 13924,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 0.1785867
+}

@@ -49,3 +49,30 @@ test("a controlled container has no network, and diff works", { skip, timeout: 2
   assert.match(seen.stdout, /^\+added by the agent$/m);
   assert.match((await sandbox.diff()).toString("utf8"), /^\+added by the agent$/m);
 });
+
+test("each writer owns its granted file, and a writer that owns nothing still passes the tests", { skip, timeout: 2_400_000 }, async (t) => {
+  const id: string =
+    process.env["O_DOCKER_TASK"] || JSON.parse(readFileSync("data/tasks.lock.json", "utf8")).ids[0];
+  const row = loadDataset("data/polybench-verified.jsonl").rows.find((each) => each.instance_id === id);
+  assert.ok(row, `task not in the dataset: ${id}`);
+  const file = /^diff --git a\/(\S+) b\//m.exec(row.patch)?.[1];
+  assert.ok(file, "the gold patch names no file");
+  const testCommand = (row as unknown as { test_command: string }).test_command;
+  assert.equal(typeof testCommand, "string");
+
+  const sandbox = new DockerSandbox(row as TaskRow & DockerTask, "controlled", `integration-own-${process.pid}`);
+  await sandbox.start();
+  t.after(() => sandbox.stop());
+  await sandbox.grant([{ uid: 10002, id: "w1", paths: [file] }, { uid: 10003, id: "w2", paths: [] }]);
+  const one = attach(sandbox.specFor({ uid: 10002, id: "w1" }));
+  const two = attach(sandbox.specFor({ uid: 10003, id: "w2" }));
+
+  const appended = await one.exec(`echo '// owner' >> '${file}'`, { timeoutMs: 60_000 });
+  assert.equal(appended.code, 0, appended.stderr);
+  const other = await two.exec(`echo '// other' >> '${file}'`, { timeoutMs: 60_000 });
+  assert.notEqual(other.code, 0, "another writer wrote the file");
+  const atRoot = await two.exec("touch o-root-file", { timeoutMs: 60_000 });
+  assert.notEqual(atRoot.code, 0, "another writer created a file at the repo root");
+  const tests = await two.exec(testCommand, { timeoutMs: 1_800_000 });
+  assert.equal(tests.code, 0, tests.stderr.slice(-2_000));
+});

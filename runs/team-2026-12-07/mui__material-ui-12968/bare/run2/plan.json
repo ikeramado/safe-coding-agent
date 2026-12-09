@@ -1,0 +1,25 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "Fix the NotchedOutline component so it behaves correctly and matches its test expectations (fieldset with aria-hidden, a single legend child, rtl/ltr padding and legend width handling, props spread). Adjust the implementation as needed.",
+      "scope": [
+        "packages/material-ui/src/OutlinedInput/NotchedOutline.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Document that the FormControl `variant` prop only applies to TextField, and that FilledInput or OutlinedInput must be used instead of Input for filled or outlined styles. Update the FormControl prop description.",
+      "scope": [
+        "packages/material-ui/src/FormControl/FormControl.js"
+      ]
+    },
+    {
+      "id": "c",
+      "goal": "Update the text-fields demo documentation to explain that FilledInput and OutlinedInput are needed instead of Input for filled and outlined text fields when using FormControl.",
+      "scope": [
+        "docs/src/pages/demos/text-fields/text-fields.md"
+      ]
+    }
+  ]
+}

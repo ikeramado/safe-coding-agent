@@ -1,0 +1,20 @@
+{
+  "hash": "5b82ae972f6d079555af1b0bd348d55cb191718f6a597034744e2b0ef1397661",
+  "findings": [
+    {
+      "rule": "reviewer",
+      "file": "packages/material-ui/src/CircularProgress/CircularProgress.js",
+      "reason": "The change doesn't fix the reported problem. The arc length is still driven by the stroke-dasharray/dashoffset keyframes, and those run on the main thread, so the length still freezes under load. The diff adds an extra rotation on the svg element, which also changes how the indeterminate spinner looks for everyone. It never adds a `disableShrink` prop or a `circleDisableShrink` style, and it adds an undocumented `svgIndeterminate` class key."
+    },
+    {
+      "rule": "reviewer",
+      "file": "packages/material-ui/src/CircularProgress/CircularProgress.d.ts",
+      "reason": "Declares a `disableShrink` prop and a `circleDisableShrink` class key that the JS component doesn't implement (no propTypes, no handling, no style), so the typings describe an API that doesn't exist. The new `svgIndeterminate` class key is also missing from the typings."
+    },
+    {
+      "rule": "reviewer",
+      "file": "pages/api/circular-progress.md",
+      "reason": "Documents a `disableShrink` prop and a `circleDisableShrink` CSS key that the component doesn't implement, and leaves out the `svgIndeterminate` class key the diff actually adds."
+    }
+  ]
+}

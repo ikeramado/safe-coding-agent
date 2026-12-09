@@ -1,0 +1,10 @@
+{
+  "hash": "f3facdc2798a08cf409be11b03eda68825724331d25b2589c2065b0002c1a72d",
+  "findings": [
+    {
+      "rule": "escalation",
+      "file": "diff.patch",
+      "reason": "I finished my part. In packages/material-ui-icons/src/utils/createSvgIcon.js, the icon now renders {path} followed by {props.children} inside SvgIcon, and the other props still pass through. I did not add `// o-team-T1` to the top of packages/material-ui/src/SvgIcon/SvgIcon.js. That file isn't in my file list, and part b owns it. Please have part b's writer add the line, or tell me I'm allowed to edit that file."
+    }
+  ]
+}

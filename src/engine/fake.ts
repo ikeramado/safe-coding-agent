@@ -11,7 +11,18 @@ export interface FakeScript {
    * itself: it starts a grandchild, and writes the grandchild's pid to `pidFile`.
    */
   end?: { exit: number } | { hang: { pidFile: string } };
+  /** The `structured` of the end. */
+  structured?: unknown;
+  /** A wait before each call, in ms, so that a test can pace the run; default none. */
+  delayMs?: number;
+  /** The `costUsd` of the end; default 0. */
+  costUsd?: number;
+  /** The `budget` of the end; default false. */
+  budget?: boolean;
 }
+
+/** The session id of every fake run. */
+export const FAKE_SESSION_ID = "fake-session";
 
 /**
  * A driver for tests: it replays scripted tool calls through an MCP client on the config's
@@ -22,12 +33,16 @@ export interface FakeScript {
  */
 export class FakeDriver implements Driver {
   readonly #script: FakeScript;
+  /** Every request this driver got, in order. */
+  readonly requests: DriverRequest[] = [];
 
   constructor(script: FakeScript) {
     this.#script = script;
   }
 
-  async run({ mcpConfigPath, wallLimitMs }: DriverRequest): Promise<DriverEnd> {
+  async run(request: DriverRequest): Promise<DriverEnd> {
+    this.requests.push(request);
+    const { mcpConfigPath, wallLimitMs, signal } = request;
     const config = JSON.parse(readFileSync(mcpConfigPath, "utf8")) as {
       mcpServers: { o: { command: string; args: string[] } };
     };
@@ -37,9 +52,23 @@ export class FakeDriver implements Driver {
       const deadline = Date.now() + wallLimitMs;
       const left = (): number => Math.max(1, deadline - Date.now());
       for (const { name, args } of this.#script.calls) {
+        if (signal?.aborted) break;
+        if (this.#script.delayMs !== undefined) {
+          await new Promise((done) => setTimeout(done, this.#script.delayMs));
+          if (signal?.aborted) break;
+        }
         await client.callTool({ name, arguments: args }, undefined, { timeout: left() });
       }
       const end = this.#script.end ?? { exit: 0 };
+      const done = {
+        maxTurns: false,
+        usage: { ...NO_USAGE },
+        costUsd: this.#script.costUsd ?? 0,
+        sessionId: FAKE_SESSION_ID,
+        budget: this.#script.budget ?? false,
+        ...(this.#script.structured === undefined ? {} : { structured: this.#script.structured }),
+      };
+      if (signal?.aborted) return { ...done, timedOut: false, code: 137, aborted: true };
       const command =
         "hang" in end
           ? ["-c", 'sleep 600 & echo $! > "$1"; wait', "sh", end.hang.pidFile]
@@ -50,7 +79,7 @@ export class FakeDriver implements Driver {
         onStdout: () => {},
         onStderr: () => {},
       });
-      return { timedOut: ended.timedOut, code: ended.code, maxTurns: false, usage: { ...NO_USAGE } };
+      return { ...done, timedOut: ended.timedOut, code: ended.code, aborted: signal?.aborted === true };
     } finally {
       await client.close();
     }

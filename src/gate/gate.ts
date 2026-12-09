@@ -4,7 +4,7 @@ import { appendEvent, ARMS, type Arm, type AuditEvent, type Kind, type KindData 
 import { apply, FILES, patchText, writeResult, type Result } from "./apply.ts";
 import { approveByRules, GateRefusal, loadKey, sign, type Approval } from "./approval.ts";
 import { hashDiff } from "./diff.ts";
-import { review, type GateTask } from "./review.ts";
+import { review, type Finding, type GateTask } from "./review.ts";
 
 /** One run of one task in one arm. */
 export interface Triple {
@@ -15,6 +15,8 @@ export interface Triple {
   k: number;
   /** Kept in the result as it is. */
   exitReason?: string;
+  /** Written as the `agent` of every line the gate logs. */
+  agent?: string;
 }
 
 export interface Hooks {
@@ -27,9 +29,11 @@ export function tripleDir(out: string, taskId: string, arm: Arm, k: number): str
 }
 
 /** The audit log of one folder, with the identity of its result. */
-function logger(dir: string, { runId, arm, instance_id: taskId }: Result) {
+function logger(dir: string, { runId, arm, instance_id: taskId }: Result, agent?: string) {
   return <K extends Kind>(kind: K, data: KindData[K]): void => {
-    appendEvent(join(dir, FILES.audit), { runId, arm, taskId, kind, data } as AuditEvent);
+    appendEvent(join(dir, FILES.audit), {
+      runId, arm, taskId, ...(agent === undefined ? {} : { agent }), kind, data,
+    } as AuditEvent);
   };
 }
 
@@ -42,10 +46,10 @@ function writeApproval(dir: string, approval: Approval): void {
  * Ends a folder as refused, with no patch. A refusal of the gate is logged as
  * `gate_refused`, and any other failure as `error`.
  */
-function refused(dir: string, base: Result, hash: string, where: string, error: unknown): Result {
+function refused(dir: string, base: Result, hash: string, where: string, error: unknown, agent?: string): Result {
   let message = error instanceof Error ? error.message : String(error);
   try {
-    const log = logger(dir, base);
+    const log = logger(dir, base, agent);
     if (error instanceof GateRefusal) log("gate_refused", { hash, reason: message });
     else log("error", { where, message });
   } catch (logError) {
@@ -64,8 +68,14 @@ function refused(dir: string, base: Result, hash: string, where: string, error: 
  * It throws for a folder that already has a result, which it does not touch, and when
  * the folder or the result cannot be written.
  */
-export async function gate(diff: Buffer, task: GateTask, triple: Triple, hooks: Hooks = {}): Promise<Result> {
-  const { out, runId, arm, k, exitReason } = triple;
+export async function gate(
+  diff: Buffer,
+  task: GateTask,
+  triple: Triple,
+  hooks: Hooks = {},
+  extraFindings: Finding[] = [],
+): Promise<Result> {
+  const { out, runId, arm, k, exitReason, agent } = triple;
   const dir = tripleDir(out, task.instance_id, arm, k);
   if (existsSync(join(dir, FILES.result))) throw new Error(`gate: ${dir} already has a result`);
   const base: Result = {
@@ -84,8 +94,8 @@ export async function gate(diff: Buffer, task: GateTask, triple: Triple, hooks: 
       writeResult(dir, result);
       return result;
     }
-    const log = logger(dir, base);
-    const findings = review(diff, task);
+    const log = logger(dir, base, agent);
+    const findings = [...review(diff, task), ...extraFindings];
     writeFileSync(join(dir, FILES.review), `${JSON.stringify({ hash, findings }, null, 2)}\n`);
     log("review", { hash, findings });
     if (findings.length > 0) {
@@ -98,9 +108,9 @@ export async function gate(diff: Buffer, task: GateTask, triple: Triple, hooks: 
     writeApproval(dir, approval);
     log("approval", { hash, approver: approval.approver });
     await hooks.beforeApply?.(dir);
-    return apply(dir, base, key);
+    return apply(dir, base, key, agent);
   } catch (error) {
-    return refused(dir, base, hash, "gate", error);
+    return refused(dir, base, hash, "gate", error, agent);
   }
 }
 
@@ -123,7 +133,9 @@ function readResult(dir: string): Result {
  */
 export function approvePending(dir: string, hash: string): Result {
   const pending = readResult(dir);
-  const log = logger(dir, pending);
+  // A team folder is O's own, so the lines it adds say so.
+  const agent = existsSync(join(dir, "team.json")) ? "o" : undefined;
+  const log = logger(dir, pending, agent);
   let key: Buffer;
   let approval: Approval;
   try {
@@ -143,9 +155,9 @@ export function approvePending(dir: string, hash: string): Result {
   }
   try {
     log("approval", { hash, approver: approval.approver });
-    return apply(dir, pending, key);
+    return apply(dir, pending, key, agent);
   } catch (error) {
-    const ended = refused(dir, pending, hash, "approve", error);
+    const ended = refused(dir, pending, hash, "approve", error, agent);
     throw new Error(`approve: the apply failed: ${ended.error}`, { cause: error });
   }
 }

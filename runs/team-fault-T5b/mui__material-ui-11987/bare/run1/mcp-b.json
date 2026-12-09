@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "o": {
+      "command": "/usr/bin/node",
+      "args": [
+        "--import",
+        "file:///home/iker/o/node_modules/tsx/dist/loader.mjs",
+        "/home/iker/o/src/cli.ts",
+        "mcp",
+        "--run-id",
+        "team-fault-T5b.mui__material-ui-11987.bare.run1",
+        "--arm",
+        "bare",
+        "--task",
+        "mui__material-ui-11987",
+        "--sandbox",
+        "/home/iker/o/runs/team-fault-T5b/mui__material-ui-11987/bare/run1/sandbox-b.json",
+        "--audit",
+        "/home/iker/o/runs/team-fault-T5b/mui__material-ui-11987/bare/run1/audit.jsonl",
+        "--agent",
+        "b",
+        "--toolset",
+        "write"
+      ]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+diff --git a/packages/material-ui/src/SvgIcon/SvgIcon.d.ts b/packages/material-ui/src/SvgIcon/SvgIcon.d.ts
+index 6b7235727..21661c8c8 100644
+--- a/packages/material-ui/src/SvgIcon/SvgIcon.d.ts
++++ b/packages/material-ui/src/SvgIcon/SvgIcon.d.ts
+@@ -3,6 +3,7 @@ import { StandardProps, PropTypes } from '..';
+ 
+ export interface SvgIconProps
+   extends StandardProps<React.SVGProps<SVGSVGElement>, SvgIconClassKey> {
++  children?: React.ReactNode;
+   color?: PropTypes.Color | 'action' | 'disabled' | 'error';
+   fontSize?: 'inherit' | 'default';
+   nativeColor?: string;
+diff --git a/packages/material-ui/src/SvgIcon/SvgIcon.js b/packages/material-ui/src/SvgIcon/SvgIcon.js
+index 3582d161a..8e333491f 100644
+--- a/packages/material-ui/src/SvgIcon/SvgIcon.js
++++ b/packages/material-ui/src/SvgIcon/SvgIcon.js
+@@ -78,7 +78,7 @@ SvgIcon.propTypes = {
+   /**
+    * Node passed into the SVG element.
+    */
+-  children: PropTypes.node.isRequired,
++  children: PropTypes.node,
+   /**
+    * Override or extend the styles applied to the component.
+    * See [CSS API](#css-api) below for more details.

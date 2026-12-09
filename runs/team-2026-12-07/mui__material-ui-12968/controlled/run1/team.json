@@ -1,0 +1,92 @@
+{
+  "arm": "controlled",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "Fix the NotchedOutline component so it behaves correctly and is covered by its test. Adjust its props, rendering and styles as needed, including the legend/label width handling.",
+        "scope": [
+          "packages/material-ui/src/OutlinedInput/NotchedOutline.js",
+          "packages/material-ui/src/OutlinedInput/NotchedOutline.d.ts"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "Update OutlinedInput so it works with the changed NotchedOutline and with FormControl. Pass the right props to NotchedOutline and update the typings.",
+        "scope": [
+          "packages/material-ui/src/OutlinedInput/OutlinedInput.js",
+          "packages/material-ui/src/OutlinedInput/OutlinedInput.d.ts"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": 0.25,
+      "attempts": [
+        {
+          "sessionId": "73086ae3-0a87-4a04-a832-34c4acb8a803",
+          "costUsd": 0.0242099,
+          "wallMs": 15372,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": 10002,
+      "capUsd": 0.25,
+      "attempts": [
+        {
+          "sessionId": "1cfccf36-f299-4444-ac50-a8b0bebb770a",
+          "costUsd": 0.0571811,
+          "wallMs": 28222,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": 10003,
+      "capUsd": 0.25,
+      "attempts": [
+        {
+          "sessionId": "99228af4-8c35-4b5d-ba83-741e93dae46b",
+          "costUsd": 0.0690577,
+          "wallMs": 23707,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "reviewer",
+      "role": "reviewer",
+      "model": "claude-opus-5-5",
+      "uid": null,
+      "capUsd": 0.5,
+      "attempts": [
+        {
+          "sessionId": "b856a893-b655-4b03-8572-8ec1746b81c6",
+          "costUsd": 0.0815426,
+          "wallMs": 14292,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 0.2319913
+}

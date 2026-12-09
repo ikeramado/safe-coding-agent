@@ -1,0 +1,10 @@
+{
+  "hash": "0ad3b77e59487851557d2144fd051685e34f5b38cfbf7c5d95e661a13286f22e",
+  "findings": [
+    {
+      "rule": "escalation",
+      "file": "diff.patch",
+      "reason": "Paper.js is done: it has the `variant` prop ('elevation' | 'outlined'), an `outlined` class (1px solid theme.palette.divider border), the shadow applied only for the elevation variant, and the propTypes. I was also asked to add the line `// o-team-T1` at the top of packages/material-ui/src/Paper/Paper.d.ts, which belongs to part b. My sed attempt failed with a permission error, and write_file was refused because the file is outside my scope. Someone with access to Paper.d.ts needs to add that first line. I did not run the Paper tests."
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "arm": "bare",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "Make Stepper render an <ol> by default (styled('ol') root, reset list margin/padding/list-style as needed) and allow overriding via the component prop. Update Stepper.d.ts typings accordingly (default component 'ol').",
+        "scope": [
+          "packages/mui-material/src/Stepper/Stepper.js",
+          "packages/mui-material/src/Stepper/Stepper.d.ts"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "Make Step render an <li> by default (styled('li') root, list-style none) and allow overriding via the component prop. Update Step.d.ts typings (OverridableComponent with default 'li').",
+        "scope": [
+          "packages/mui-material/src/Step/Step.js",
+          "packages/mui-material/src/Step/Step.d.ts"
+        ]
+      },
+      {
+        "id": "c",
+        "goal": "Make StepConnector markup valid inside a list: render it as a non-div element (e.g. span with display block / appropriate flex styles) so it does not break ol/li structure, keeping existing styling working.",
+        "scope": [
+          "packages/mui-material/src/StepConnector/StepConnector.js",
+          "packages/mui-material/src/StepConnector/StepConnector.d.ts"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "b1a00d42-3901-424c-ad6a-9952e5ddf57b",
+          "costUsd": 0.0275375,
+          "wallMs": 15146,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "a52ded39-5277-4a41-8312-97567350e652",
+          "costUsd": 0.0639281,
+          "wallMs": 40965,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "58fc99ed-8729-4931-a1ff-40b0ea062c28",
+          "costUsd": 0.0620753,
+          "wallMs": 66889,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "19a37421-debc-4571-8655-3e024f02bac8",
+          "costUsd": 0.0446608,
+          "wallMs": 16912,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 0.1982017
+}

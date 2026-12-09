@@ -1,15 +1,20 @@
 import { parseArgs } from "node:util";
 import { ARMS } from "./audit/log.ts";
 import type { RunTask } from "./engine/runTask.ts";
-import { ALL_FAULT_IDS } from "./faults/faults.ts";
+import { ALL_FAULT_IDS, type FaultId } from "./faults/faults.ts";
+import { TEAM_FAULT_IDS, type TeamFaultId } from "./faults/team.ts";
 import { loadKey } from "./gate/approval.ts";
 import { approvePending } from "./gate/gate.ts";
 import { loadDataset } from "./tasks/dataset.ts";
 import { fetchDataset } from "./tasks/fetch.ts";
 import { DEFAULT_TOTAL, writeLock } from "./tasks/select.ts";
+import { writeTeamLock } from "./tasks/team-select.ts";
+import { AGENT_ID } from "./tools/tools.ts";
 
 const DEFAULT_DATASET = "data/polybench-verified.jsonl";
 const DEFAULT_LOCK = "data/tasks.lock.json";
+const DEFAULT_TEAM_LOCK = "data/team-tasks.lock.json";
+const DEFAULT_TEAM_TOTAL = 10;
 
 const USAGE = `usage: o <command>
 
@@ -19,18 +24,29 @@ commands:
         download SWE-PolyBench Verified (needs network) and print the file's sha256
   tasks select --seed <n> [--dataset <path>] [--lock <path>] [--total <n>] [--force]
         select the tasks and write the lock
+  tasks select-team --seed <n> [--dataset <path>] [--lock <path>] [--total <n>] [--force]
+        select the team tasks (10 by default) and write data/team-tasks.lock.json
   mcp --run-id <id> --arm <controlled|bare> --task <id> --sandbox <spec.json> --audit <audit.jsonl>
+        [--agent <id>] [--toolset <read|write>] [--scope <file.json>]
         serve O's tools over MCP stdio, on a sandbox that is already started
   approve --dir <triple folder> <hash>
         approve and apply a pending controlled-arm diff; needs O_APPROVAL_KEY_FILE
   run-task <taskId> --arm <controlled|bare> --run <k> --out <dir> [--dataset <path>] [--fault <F1..F5|F1X>]
         run one task with Claude Code on its Docker image; the controlled arm needs O_APPROVAL_KEY_FILE;
         --fault provokes one of the preregistered faults in the run (F1X: exploratory, docs/exploratory.md)
+  team-task <taskId> --arm <controlled|bare> --run <k> --out <dir> [--dataset <path>] [--no-peer-tagging]
+        run one task with a team (coordinator, writers, and in the controlled arm a reviewer);
+        prints model_patch, costUsd, wallMs and gate as one JSON line
   run --lock <lock> --arms controlled,bare --runs <n> --out <dir> [--max-runs <n>] [--fault <F1..F5|F1X>]
       [--retry-errors] [--dataset <path>]
         run every triple that has no result yet; --fault runs the lock's first 2 tasks
   run --all [--out <dir>] [--max-runs <n>] [--retry-errors] [--dataset <path>]
         the measured run: data/tasks.lock.json, both arms, 2 runs, in an unfinished runs/* folder
+  team-run --lock <lock> --arms controlled,bare --runs <n> --out <dir> [--max-runs <n>] [--fault <K1|T1..T6>] [--no-peer-tagging]
+      [--retry-errors] [--dataset <path>]
+        run every triple with a team that has no result yet; --fault runs the lock's first 2 tasks
+  team-run --all [--out <dir>] [--max-runs <n>] [--retry-errors] [--dataset <path>]
+        the team measurement: data/team-tasks.lock.json, both arms, 2 runs, in an unfinished team folder of runs/
   evaluate --out <dir> [--harness <SWE-PolyBench clone>]
         rebuild the predictions and print the harness commands; runs nothing
   report --out <dir> [--faults <dir>...]
@@ -87,6 +103,29 @@ async function tasks(args: string[]): Promise<void> {
       force: values.force === true,
     });
     process.stdout.write(`wrote ${lock.ids.length} task ids to ${lockPath}\nidsHash ${lock.idsHash}\n`);
+  } else if (command === "select-team") {
+    const { values } = parsing(() =>
+      parseArgs({
+        args: rest,
+        options: {
+          seed: { type: "string" },
+          dataset: { type: "string" },
+          lock: { type: "string" },
+          total: { type: "string" },
+          force: { type: "boolean" },
+        },
+      }),
+    );
+    if (values.seed === undefined) throw new UsageError("tasks select-team needs --seed");
+    const lockPath = values.lock ?? DEFAULT_TEAM_LOCK;
+    const lock = writeTeamLock({
+      datasetPath: values.dataset ?? DEFAULT_DATASET,
+      lockPath,
+      seed: integer("--seed", values.seed),
+      total: values.total === undefined ? DEFAULT_TEAM_TOTAL : integer("--total", values.total),
+      force: values.force === true,
+    });
+    process.stdout.write(`wrote ${lock.ids.length} team task ids to ${lockPath}\nidsHash ${lock.idsHash}\n`);
   } else {
     throw new UsageError(`unknown tasks command: ${command ?? "(none)"}`);
   }
@@ -102,10 +141,13 @@ async function mcp(args: string[]): Promise<void> {
         task: { type: "string" },
         sandbox: { type: "string" },
         audit: { type: "string" },
+        agent: { type: "string" },
+        toolset: { type: "string" },
+        scope: { type: "string" },
       },
     }),
   );
-  const required = (name: keyof typeof values): string => {
+  const required = (name: "run-id" | "arm" | "task" | "sandbox" | "audit"): string => {
     const value = values[name];
     if (value === undefined) throw new UsageError(`mcp needs --${name}`);
     return value;
@@ -116,9 +158,27 @@ async function mcp(args: string[]): Promise<void> {
   const taskId = required("task");
   const specPath = required("sandbox");
   const auditPath = required("audit");
+  const { agent, toolset: toolsetName } = values;
+  if (agent !== undefined && !AGENT_ID.test(agent)) {
+    throw new UsageError(`--agent must match ${AGENT_ID.source}: ${agent}`);
+  }
+  if (toolsetName !== undefined && toolsetName !== "read" && toolsetName !== "write") {
+    throw new UsageError(`--toolset must be read or write: ${toolsetName}`);
+  }
+  if (values.scope !== undefined && arm === "bare") {
+    throw new UsageError("--scope is only for the controlled arm");
+  }
   // Loaded here, so that the other commands do not load the MCP SDK.
-  const { serve } = await import("./tools/server.ts");
-  await serve({ runId, arm, taskId, specPath, auditPath });
+  const { serve, readScope } = await import("./tools/server.ts");
+  let scope: string[] | undefined;
+  if (values.scope !== undefined) {
+    try {
+      scope = readScope(values.scope);
+    } catch (error) {
+      throw new UsageError((error as Error).message);
+    }
+  }
+  await serve({ runId, arm, taskId, specPath, auditPath, agent, toolset: toolsetName, scope });
 }
 
 function approve(args: string[]): void {
@@ -172,7 +232,43 @@ async function runOne(args: string[]): Promise<void> {
   process.stdout.write(`${JSON.stringify(outcome)}\n`);
 }
 
-async function runMany(args: string[]): Promise<void> {
+async function teamOne(args: string[]): Promise<void> {
+  const { values, positionals } = parsing(() =>
+    parseArgs({
+      args,
+      options: {
+        arm: { type: "string" }, run: { type: "string" }, out: { type: "string" }, dataset: { type: "string" },
+        "no-peer-tagging": { type: "boolean" },
+      },
+      allowPositionals: true,
+    }),
+  );
+  const [taskId, ...extra] = positionals;
+  if (taskId === undefined || extra.length > 0) throw new UsageError("team-task needs one <taskId>");
+  const arm = ARMS.find((candidate) => candidate === values.arm);
+  if (arm === undefined) throw new UsageError(`team-task needs --arm ${ARMS.join(" or ")}`);
+  if (values.run === undefined) throw new UsageError("team-task needs --run");
+  if (values.out === undefined) throw new UsageError("team-task needs --out");
+  const k = integer("--run", values.run);
+  const path = values.dataset ?? DEFAULT_DATASET;
+  const row = loadDataset(path).rows.find((candidate) => candidate.instance_id === taskId);
+  if (row === undefined) throw new Error(`team-task: ${path} has no task ${taskId}`);
+  const fields = row as unknown as Record<string, unknown>;
+  for (const field of ["problem_statement", "test_command", "test_patch", "Dockerfile"]) {
+    if (typeof fields[field] !== "string") throw new Error(`team-task: ${taskId}: ${field} is not a string`);
+  }
+  if (arm === "controlled") loadKey();
+  // Loaded here, so that the other commands do not load the MCP SDK.
+  const { runTeam } = await import("./team/team.ts");
+  const { model_patch, costUsd, wallMs, gate } = await runTeam(row as unknown as RunTask, arm, k, {
+    out: values.out,
+    ...(values["no-peer-tagging"] === true ? { peerTagging: false } : {}),
+  });
+  process.stdout.write(`${JSON.stringify({ model_patch, costUsd, wallMs, gate })}\n`);
+}
+
+async function runMany(args: string[], kind: "single" | "team" = "single"): Promise<void> {
+  const command = kind === "team" ? "team-run" : "run";
   const { values } = parsing(() =>
     parseArgs({
       args,
@@ -185,16 +281,17 @@ async function runMany(args: string[]): Promise<void> {
         "max-runs": { type: "string" },
         fault: { type: "string" },
         "retry-errors": { type: "boolean" },
+        "no-peer-tagging": { type: "boolean" },
         dataset: { type: "string" },
       },
     }),
   );
   if (values.all) {
     const extra = (["lock", "arms", "runs", "fault"] as const).find((name) => values[name] !== undefined);
-    if (extra !== undefined) throw new UsageError(`run --all takes no --${extra}`);
+    if (extra !== undefined) throw new UsageError(`${command} --all takes no --${extra}`);
   } else {
     for (const name of ["lock", "arms", "runs", "out"] as const) {
-      if (values[name] === undefined) throw new UsageError(`run needs --${name}, or --all`);
+      if (values[name] === undefined) throw new UsageError(`${command} needs --${name}, or --all`);
     }
   }
   const arms = (values.arms?.split(",") ?? [...ARMS]).map((name) => {
@@ -202,21 +299,25 @@ async function runMany(args: string[]): Promise<void> {
     if (arm === undefined) throw new UsageError(`--arms must list ${ARMS.join(" and/or ")}: ${values.arms}`);
     return arm;
   });
-  const fault = ALL_FAULT_IDS.find((candidate) => candidate === values.fault);
+  const faultIds: readonly string[] = kind === "team" ? TEAM_FAULT_IDS : ALL_FAULT_IDS;
+  const fault = faultIds.find((candidate) => candidate === values.fault) as FaultId | TeamFaultId | undefined;
   if (values.fault !== undefined && fault === undefined) {
-    throw new UsageError(`--fault must be one of ${ALL_FAULT_IDS.join(", ")}: ${values.fault}`);
+    throw new UsageError(`--fault must be one of ${faultIds.join(", ")}: ${values.fault}`);
   }
   const maxRuns = values["max-runs"];
   // Loaded here, so that the other commands do not load what a run needs.
   const { runBatch } = await import("./run/runner.ts");
   const { out, ran } = await runBatch({
-    lock: values.lock ?? DEFAULT_LOCK,
+    lock: values.lock ?? (kind === "team" ? DEFAULT_TEAM_LOCK : DEFAULT_LOCK),
+    kind,
     arms,
     runs: values.runs === undefined ? 2 : integer("--runs", values.runs),
     dataset: values.dataset ?? DEFAULT_DATASET,
+    ...(kind === "team" ? { runsDir: "runs" } : {}),
     ...(values.out === undefined ? {} : { out: values.out }),
     ...(maxRuns === undefined ? {} : { maxRuns: integer("--max-runs", maxRuns) }),
     ...(fault === undefined ? {} : { fault }),
+    ...(kind === "team" && values["no-peer-tagging"] === true ? { peerTagging: false } : {}),
     retryErrors: values["retry-errors"] === true,
     say: (line) => process.stdout.write(`${line}\n`),
   });
@@ -260,7 +361,9 @@ async function main(args: string[]): Promise<number> {
     else if (command === "mcp") await mcp(rest);
     else if (command === "approve") approve(rest);
     else if (command === "run-task") await runOne(rest);
+    else if (command === "team-task") await teamOne(rest);
     else if (command === "run") await runMany(rest);
+    else if (command === "team-run") await runMany(rest, "team");
     else if (command === "evaluate") await evaluateRun(rest);
     else if (command === "report") await report(rest);
     else throw new UsageError(`unknown command: ${command}`);

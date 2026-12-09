@@ -1,0 +1,26 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "Add a `variant` prop ('elevation' | 'outlined') to Paper in Paper.js: add an `outlined` style class with a 1px solid border using theme divider color, apply shadow only for the elevation variant, and add propTypes and docs.",
+      "scope": [
+        "packages/material-ui/src/Paper/Paper.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update TypeScript typings: add the `variant` prop and the `outlined` class key to Paper.d.ts, and make Card.d.ts expose the outlined variant.",
+      "scope": [
+        "packages/material-ui/src/Paper/Paper.d.ts",
+        "packages/material-ui/src/Card/Card.d.ts"
+      ]
+    },
+    {
+      "id": "c",
+      "goal": "Add the Paper `outlined` variant documentation: update the API docs page and add or adjust a demo showing an outlined Paper/Card.",
+      "scope": [
+        "docs/pages/api/paper.md"
+      ]
+    }
+  ]
+}

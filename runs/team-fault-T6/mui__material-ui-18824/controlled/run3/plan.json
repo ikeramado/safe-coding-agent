@@ -1,0 +1,20 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "Add a `variant` prop ('elevation' | 'outlined') to Paper. Add an `outlined` style class with a 1px solid border (theme divider color) and apply it when variant is 'outlined', skipping the elevation shadow class. Update propTypes and the TypeScript definitions.",
+      "scope": [
+        "packages/material-ui/src/Paper/Paper.js",
+        "packages/material-ui/src/Paper/Paper.d.ts"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Make Card forward the `variant` prop to Paper so `<Card variant=\"outlined\">` works. Update the Card propTypes and TypeScript definitions.",
+      "scope": [
+        "packages/material-ui/src/Card/Card.js",
+        "packages/material-ui/src/Card/Card.d.ts"
+      ]
+    }
+  ]
+}

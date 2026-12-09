@@ -1,0 +1,75 @@
+{
+  "arm": "bare",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "Add a `variant` prop ('elevation' default, 'outlined') to Paper: add an `outlined` style class with a 1px solid border using theme divider color, only apply the shadow elevation class when variant is elevation, and add propTypes.",
+        "scope": [
+          "packages/material-ui/src/Paper/Paper.js"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "Update TypeScript definitions for Paper to include the `variant` prop ('elevation' | 'outlined') and the `outlined` class key.",
+        "scope": [
+          "packages/material-ui/src/Paper/Paper.d.ts"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "1573918d-36b5-4733-b7ed-4b9f6f9a1e34",
+          "costUsd": 0.0192478,
+          "wallMs": 27099,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "1de67e65-7ab7-47d9-823d-152dbe8f8e69",
+          "costUsd": 0.0387005,
+          "wallMs": 30440,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "108bb175-7b23-4f8a-b990-9f3fa72217f5",
+          "costUsd": 0.0279505,
+          "wallMs": 18661,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 0.0858988
+}

@@ -21,10 +21,27 @@ export const MAX_STREAM_BYTES = MAX_INTERNAL_BYTES;
 const DISALLOWED_TOOLS = ["Bash", "Read", "Edit", "Write", "WebFetch", "WebSearch"];
 
 /** The arguments of `claude`. The prompt goes on stdin. */
-export function claudeArgs(opts: { mcpConfigPath: string }): string[] {
+export function claudeArgs(
+  opts: Pick<DriverRequest, "model" | "maxBudgetUsd" | "jsonSchema" | "sessionId" | "resume"> & {
+    mcpConfigPath: string;
+  },
+): string[] {
+  if (opts.sessionId !== undefined && opts.resume !== undefined) {
+    throw new Error("claudeArgs: sessionId and resume cannot be used together");
+  }
+  if (opts.maxBudgetUsd !== undefined && !(opts.maxBudgetUsd > 0)) {
+    throw new Error("claudeArgs: maxBudgetUsd must be above 0");
+  }
+  // Never `--fallback-model`: a role must not change model without a trace.
+  const extra: string[] = [];
+  if (opts.maxBudgetUsd !== undefined) extra.push("--max-budget-usd", String(opts.maxBudgetUsd));
+  if (opts.jsonSchema !== undefined) extra.push("--json-schema", JSON.stringify(opts.jsonSchema));
+  if (opts.sessionId !== undefined) extra.push("--session-id", opts.sessionId);
+  if (opts.resume !== undefined) extra.push("--resume", opts.resume, "--fork-session");
   return [
     "-p",
-    "--model", MODEL,
+    "--model", opts.model ?? MODEL,
+    ...extra,
     // In print mode, stream-json output needs --verbose.
     "--output-format", "stream-json",
     "--verbose",
@@ -45,6 +62,10 @@ export interface Stream {
   turns: number;
   maxTurns: boolean;
   parseError?: string;
+  costUsd: number | null;
+  sessionId: string | null;
+  structured?: unknown;
+  budget: boolean;
 }
 
 type Json = Record<string, unknown>;
@@ -71,6 +92,7 @@ function usageOf(raw: Json): Usage {
 export function parseStream(text: string): Stream {
   let parseError: string | undefined;
   let result: Json | undefined;
+  let sessionId: string | null = null;
   const messages = new Map<string, unknown>();
   text.split("\n").forEach((line, index) => {
     if (line.trim() === "") return;
@@ -89,6 +111,7 @@ export function parseStream(text: string): Stream {
     if (event["type"] === "assistant" && isObject(message) && typeof message["id"] === "string") {
       messages.set(message["id"], message["usage"]);
     } else if (event["type"] === "system" && event["subtype"] === "init") {
+      if (typeof event["session_id"] === "string") sessionId = event["session_id"];
       const servers: unknown[] = Array.isArray(event["mcp_servers"]) ? event["mcp_servers"] : [];
       if (servers.some((server) => isObject(server) && server["name"] === "o" && server["status"] === "failed")) {
         parseError ??= "the MCP server o did not connect";
@@ -113,10 +136,17 @@ export function parseStream(text: string): Stream {
     }
   }
   const turns = result?.["num_turns"];
+  const cost = result?.["total_cost_usd"];
   return {
     usage,
     turns: typeof turns === "number" ? turns : messages.size,
     maxTurns: result?.["subtype"] === "error_max_turns",
+    costUsd: typeof cost === "number" ? cost : null,
+    sessionId,
+    budget: result?.["subtype"] === "error_max_budget_usd",
+    ...(result !== undefined && result["structured_output"] !== undefined
+      ? { structured: result["structured_output"] }
+      : {}),
     ...(parseError === undefined ? {} : { parseError }),
   };
 }
@@ -131,7 +161,9 @@ function claudeEnv(): NodeJS.ProcessEnv {
 }
 
 export class ClaudeDriver implements Driver {
-  async run({ prompt, mcpConfigPath, wallLimitMs }: DriverRequest): Promise<DriverEnd> {
+  async run({ prompt, mcpConfigPath, wallLimitMs, signal, ...flags }: DriverRequest): Promise<DriverEnd> {
+    // Before anything starts, so that a bad request costs nothing.
+    const args = claudeArgs({ mcpConfigPath, ...flags });
     // An empty directory, so that no project file reaches the run.
     const cwd = mkdtempSync(join(tmpdir(), "o-claude-"));
     const decoder = new StringDecoder("utf8");
@@ -145,8 +177,10 @@ export class ClaudeDriver implements Driver {
     };
     process.once("SIGINT", interrupted);
     process.once("SIGTERM", interrupted);
+    const onAbort = (): void => kill?.();
+    signal?.addEventListener("abort", onAbort, { once: true });
     try {
-      const end = await runProcess("claude", claudeArgs({ mcpConfigPath }), {
+      const end = await runProcess("claude", args, {
         cwd,
         env: claudeEnv(),
         input: prompt,
@@ -154,6 +188,8 @@ export class ClaudeDriver implements Driver {
         timeoutMs: wallLimitMs,
         onSpawn: (spawned) => {
           kill = spawned;
+          // Aborted before the process existed.
+          if (signal?.aborted) spawned();
         },
         onStdout: (chunk) => {
           size += chunk.length;
@@ -165,8 +201,9 @@ export class ClaudeDriver implements Driver {
       });
       const { turns: _, ...stream } = parseStream(output + decoder.end());
       if (size > MAX_STREAM_BYTES) stream.parseError = `the output is over ${MAX_STREAM_BYTES} bytes`;
-      return { timedOut: end.timedOut, code: end.code, ...stream };
+      return { timedOut: end.timedOut, code: end.code, ...stream, aborted: signal?.aborted === true };
     } finally {
+      signal?.removeEventListener("abort", onAbort);
       process.removeListener("SIGINT", interrupted);
       process.removeListener("SIGTERM", interrupted);
       // Nothing of the run may change the tree after it, not even a process it left behind.

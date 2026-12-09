@@ -1,0 +1,28 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "Update the core reducer hook so onChange receives the triggering event as the first argument and the new value (or values) as the second. In useControllableReducer, pass the action's event through to onChange(event, value). Update the onChange types in useListbox.types.ts to (e: React.MouseEvent | React.KeyboardEvent | React.FocusEvent | null, value) => void.",
+      "scope": [
+        "packages/mui-base/src/ListboxUnstyled/useControllableReducer.ts",
+        "packages/mui-base/src/ListboxUnstyled/useListbox.types.ts"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update useSelect and its types so the onChange handlers forward the event as the first argument and the value as the second. Both the single-select and multi-select paths in useSelect.ts must call onChange(e, value). Change the signatures in useSelect.types.ts to match.",
+      "scope": [
+        "packages/mui-base/src/SelectUnstyled/useSelect.ts",
+        "packages/mui-base/src/SelectUnstyled/useSelect.types.ts"
+      ]
+    },
+    {
+      "id": "c",
+      "goal": "Update the public component types for SelectUnstyled and MultiSelectUnstyled so onChange is (e, value) => void. Update the Joy Select usage if it wraps onChange. Keep the exported prop types consistent with the new signature.",
+      "scope": [
+        "packages/mui-base/src/SelectUnstyled/SelectUnstyled.types.ts",
+        "packages/mui-base/src/MultiSelectUnstyled/MultiSelectUnstyled.types.ts"
+      ]
+    }
+  ]
+}

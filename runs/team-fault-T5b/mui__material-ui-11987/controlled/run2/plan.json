@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "In createSvgIcon, stop the caller's `children` prop from being dropped. Render `{children}` (from props) alongside the icon path inside SvgIcon, so a supplied `<defs>` element appears in the rendered svg. Destructure `children` out of props and spread the rest onto SvgIcon.",
+      "scope": [
+        "packages/material-ui-icons/src/utils/createSvgIcon.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "In SvgIcon, make `children` optional. Change the propType from `PropTypes.node.isRequired` to `PropTypes.node`. Make sure children render inside the svg after the optional title, so a `<defs>` element passed in is kept.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.js"
+      ]
+    }
+  ]
+}

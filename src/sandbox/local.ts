@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import { existsSync, lstatSync } from "node:fs";
 import { cp, mkdir, mkdtemp, readdir, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { constants, tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, posix } from "node:path";
 import { StringDecoder } from "node:string_decoder";
 import {
   INTERNAL_TIMEOUT_MS,
@@ -14,6 +14,7 @@ import {
   type DirEntry,
   type ExecOptions,
   type ExecResult,
+  type Grant,
   type RunOptions,
   type RunResult,
   type Sandbox,
@@ -252,6 +253,43 @@ function localGit(root: string): Git {
   return (args) => runChecked("git", ["-C", root, ...args], { env: gitEnv() });
 }
 
+/**
+ * Checks the grants and returns their paths, normalized, in order. It refuses a bad uid or id,
+ * a path that is empty, absolute, holds `..` or a line break, is `.git` or under it, or is
+ * granted twice. Nothing is touched.
+ */
+export function checkGrants(grants: Grant[]): string[][] {
+  const seen = new Set<string>();
+  return grants.map((grant) => {
+    if (!Number.isInteger(grant.uid) || grant.uid < 0) throw new Error(`sandbox: grant: bad uid: ${grant.uid}`);
+    if (!/^[A-Za-z0-9_-]+$/.test(grant.id)) throw new Error(`sandbox: grant: bad id: ${grant.id}`);
+    return grant.paths.map((path) => checkGrantPath(path, seen));
+  });
+}
+
+/** Checks the paths of a `dropCreated` and returns them normalized. */
+export function checkDropPaths(paths: string[]): string[] {
+  return paths.map((path) => checkGrantPath(path));
+}
+
+function checkGrantPath(path: string, seen?: Set<string>): string {
+  if (path === "" || path.startsWith("/") || /[\n\0]/.test(path)) {
+    throw new Error(`sandbox: grant: path refused: ${JSON.stringify(path)}`);
+  }
+  if (path.split("/").includes("..")) throw new Error(`sandbox: grant: path holds "..": ${path}`);
+  const normal = posix.normalize(path).replace(/\/$/, "");
+  // A leading "-" would read as an option to chown, chmod and rm.
+  if (normal.startsWith("-")) throw new Error(`sandbox: grant: path starts with "-": ${path}`);
+  if (normal === "." || normal === ".git" || normal.startsWith(".git/")) {
+    throw new Error(`sandbox: grant: path refused: ${path}`);
+  }
+  if (seen) {
+    if (seen.has(normal)) throw new Error(`sandbox: grant: path granted twice: ${path}`);
+    seen.add(normal);
+  }
+  return normal;
+}
+
 type LocalSpec = Extract<SandboxSpec, { kind: "local" }>;
 
 /**
@@ -390,5 +428,34 @@ export class LocalSandbox implements Sandbox {
   async diff(): Promise<Buffer> {
     const { root, baseCommit } = this.#live();
     return diffFromBase(localGit(root), baseCommit);
+  }
+
+  /** Creates the missing files; it changes no owner, since it cannot switch user. */
+  async grant(grants: Grant[]): Promise<{ created: string[] }> {
+    const { root } = this.#live();
+    const checked = checkGrants(grants).flat();
+    for (const path of checked) {
+      if (!existsSync(join(root, dirname(path)))) throw new Error(`sandbox: grant: no parent directory: ${path}`);
+    }
+    const created: string[] = [];
+    for (const path of checked) {
+      if (lstatSync(join(root, path), { throwIfNoEntry: false }) === undefined) {
+        await writeFile(join(root, path), "");
+        created.push(path);
+      }
+    }
+    return { created };
+  }
+
+  async dropCreated(paths: string[]): Promise<void> {
+    const { root } = this.#live();
+    for (const path of checkDropPaths(paths)) {
+      const stat = lstatSync(join(root, path), { throwIfNoEntry: false });
+      if (stat?.isFile() && stat.size === 0) await rm(join(root, path), { force: true });
+    }
+  }
+
+  specFor(_agent: { uid: number; id: string }): SandboxSpec {
+    return this.spec();
   }
 }

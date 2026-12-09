@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "Update the SvgIcon component so children such as a <defs> element (e.g. a linearGradient) are rendered inside the <svg>. Keep the titleAccess <title> and the children together in the output. Update the children propType comment to say that arbitrary SVG nodes, including defs, are supported.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update the TypeScript typings for SvgIcon so the children prop is declared as an optional React node. This lets users pass <defs> or other SVG content.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.d.ts"
+      ]
+    }
+  ]
+}

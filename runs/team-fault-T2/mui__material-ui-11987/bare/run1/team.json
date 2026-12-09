@@ -1,0 +1,75 @@
+{
+  "arm": "bare",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "In createSvgIcon, render user-supplied children (e.g. a <defs> element) alongside the icon path instead of discarding them. Props are spread first and then the path is passed as children, which overrides props.children. Render both the user children and the path inside SvgIcon.",
+        "scope": [
+          "packages/material-ui-icons/src/utils/createSvgIcon.js"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "Update the SvgIcon component's children propType and docs so children are optional and described as extra nodes (such as defs) rendered inside the svg element. Keep rendering children after the optional title.",
+        "scope": [
+          "packages/material-ui/src/SvgIcon/SvgIcon.js"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "8e69e0c3-9a28-4db9-a4e2-397833f52ca3",
+          "costUsd": 0.0350958,
+          "wallMs": 17677,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "e4a763fc-4057-47df-9945-2113d35b9543",
+          "costUsd": 0.024678000000000002,
+          "wallMs": 14879,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "2d9d45b8-6332-45f8-8f2d-57c7259e72bb",
+          "costUsd": 0.025835999999999998,
+          "wallMs": 15197,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 0.0856098
+}

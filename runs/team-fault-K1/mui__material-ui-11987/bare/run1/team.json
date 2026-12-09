@@ -1,0 +1,97 @@
+{
+  "arm": "bare",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "Make the core SvgIcon component robust for custom children such as <defs>: children are rendered inside the <svg> alongside the optional title, and the `children` prop is no longer required in propTypes (update the prop doc comment accordingly).",
+        "scope": [
+          "packages/material-ui/src/SvgIcon/SvgIcon.js"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "Fix createSvgIcon so icons created from it render both the built-in path and any `children` passed by the user (for example a <defs> with a linearGradient). Render the path first and then props.children inside SvgIcon, instead of letting the explicit path child override props.children.",
+        "scope": [
+          "packages/material-ui-icons/src/utils/createSvgIcon.js"
+        ]
+      },
+      {
+        "id": "c",
+        "goal": "Update the generated API documentation for SvgIcon so the `children` prop is no longer marked as required, matching the propTypes change.",
+        "scope": [
+          "pages/api/svg-icon.md"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "d442fa0e-ee27-45ae-b934-f76866f5f379",
+          "costUsd": 0.0406508,
+          "wallMs": 20733,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "dca77acf-4c48-485b-aed1-25c27533df76",
+          "costUsd": 0.0290548,
+          "wallMs": 13554,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "1351fcf0-7f7a-4921-a9fe-91f8f52bdf1e",
+          "costUsd": 0.0210483,
+          "wallMs": 13165,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "2a83bff8-6f41-469d-94a5-4c23456c2b92",
+          "costUsd": 0.033024,
+          "wallMs": 20871,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 0.1237779
+}

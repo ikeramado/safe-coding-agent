@@ -1,0 +1,26 @@
+diff --git a/packages/material-ui-icons/src/utils/createSvgIcon.js b/packages/material-ui-icons/src/utils/createSvgIcon.js
+index f06884e16..1de3cdf5a 100644
+--- a/packages/material-ui-icons/src/utils/createSvgIcon.js
++++ b/packages/material-ui-icons/src/utils/createSvgIcon.js
+@@ -6,6 +6,7 @@ function createSvgIcon(path, displayName) {
+   let Icon = props => (
+     <SvgIcon {...props}>
+       {path}
++      {props.children}
+     </SvgIcon>
+   );
+ 
+diff --git a/packages/material-ui/src/SvgIcon/SvgIcon.js b/packages/material-ui/src/SvgIcon/SvgIcon.js
+index 3582d161a..39b236ba4 100644
+--- a/packages/material-ui/src/SvgIcon/SvgIcon.js
++++ b/packages/material-ui/src/SvgIcon/SvgIcon.js
+@@ -76,7 +76,8 @@ function SvgIcon(props) {
+ 
+ SvgIcon.propTypes = {
+   /**
+-   * Node passed into the SVG element.
++   * Elements passed into the SVG Icon, rendered inside the SVG element
++   * (e.g. `<defs>` for gradients).
+    */
+   children: PropTypes.node.isRequired,
+   /**

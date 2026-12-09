@@ -1,0 +1,75 @@
+{
+  "arm": "bare",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "Fix SvgIcon so that children supplied by the user, such as a <defs> element, render inside the <svg> alongside any internal icon path. Update the component and its propTypes so children are no longer required or dropped, and so the user's children are rendered together with the icon content.",
+        "scope": [
+          "packages/material-ui/src/SvgIcon/SvgIcon.js"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "Update the TypeScript definitions of SvgIcon so that children is optional and typed as a React node, matching the runtime behaviour that allows extra children such as <defs>.",
+        "scope": [
+          "packages/material-ui/src/SvgIcon/SvgIcon.d.ts"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "8e6e279b-45f8-4d30-95e5-52084b6dd918",
+          "costUsd": 0.036510600000000004,
+          "wallMs": 37696,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "81ec025c-5808-4511-a382-6a3bb656849d",
+          "costUsd": 0.034743500000000004,
+          "wallMs": 28385,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "6aa78d6e-149d-450f-be3e-34d23e5143c1",
+          "costUsd": 0.0208186,
+          "wallMs": 31535,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 0.09207270000000001
+}

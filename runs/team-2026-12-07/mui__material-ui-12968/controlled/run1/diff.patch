@@ -1,0 +1,95 @@
+diff --git a/packages/material-ui/src/OutlinedInput/NotchedOutline.d.ts b/packages/material-ui/src/OutlinedInput/NotchedOutline.d.ts
+index f9e99c9f8..0daa98903 100644
+--- a/packages/material-ui/src/OutlinedInput/NotchedOutline.d.ts
++++ b/packages/material-ui/src/OutlinedInput/NotchedOutline.d.ts
+@@ -6,8 +6,8 @@ export interface NotchedOutlineProps
+   disabled?: boolean;
+   error?: boolean;
+   focused?: boolean;
+-  labelWidth: number;
+-  notched: boolean;
++  labelWidth?: number;
++  notched?: boolean;
+ }
+ 
+ export type NotchedOutlineClassKey = 'root' | 'legend' | 'focused' | 'error' | 'disabled';
+diff --git a/packages/material-ui/src/OutlinedInput/NotchedOutline.js b/packages/material-ui/src/OutlinedInput/NotchedOutline.js
+index 959695b31..7d365194e 100644
+--- a/packages/material-ui/src/OutlinedInput/NotchedOutline.js
++++ b/packages/material-ui/src/OutlinedInput/NotchedOutline.js
+@@ -72,8 +72,8 @@ function NotchedOutline(props) {
+     disabled,
+     error,
+     focused,
+-    labelWidth,
+-    notched,
++    labelWidth = 0,
++    notched = false,
+     style,
+     theme,
+     ...other
+@@ -137,11 +137,11 @@ NotchedOutline.propTypes = {
+   /**
+    * The width of the legend.
+    */
+-  labelWidth: PropTypes.number.isRequired,
++  labelWidth: PropTypes.number,
+   /**
+    * If `true`, the outline is notched to accommodate the label.
+    */
+-  notched: PropTypes.bool.isRequired,
++  notched: PropTypes.bool,
+   /**
+    * @ignore
+    */
+diff --git a/packages/material-ui/src/OutlinedInput/OutlinedInput.d.ts b/packages/material-ui/src/OutlinedInput/OutlinedInput.d.ts
+index 729211b69..42a940ab7 100644
+--- a/packages/material-ui/src/OutlinedInput/OutlinedInput.d.ts
++++ b/packages/material-ui/src/OutlinedInput/OutlinedInput.d.ts
+@@ -3,8 +3,8 @@ import { StandardProps, PropTypes } from '..';
+ import { InputBaseProps } from '../InputBase';
+ 
+ export interface OutlinedInputProps extends StandardProps<InputBaseProps, OutlinedInputClassKey> {
+-  notched?: number;
+   labelWidth: number;
++  notched?: boolean;
+ }
+ 
+ export type OutlinedInputClassKey =
+diff --git a/packages/material-ui/src/OutlinedInput/OutlinedInput.js b/packages/material-ui/src/OutlinedInput/OutlinedInput.js
+index 927564202..634f52c8a 100644
+--- a/packages/material-ui/src/OutlinedInput/OutlinedInput.js
++++ b/packages/material-ui/src/OutlinedInput/OutlinedInput.js
+@@ -15,11 +15,22 @@ export const styles = theme => {
+       '&:hover:not($disabled):not($focused):not($error) $notchedOutline': {
+         borderColor: theme.palette.text.primary,
+       },
++      '&$focused $notchedOutline': {
++        borderColor: theme.palette.primary.main,
++        borderWidth: 2,
++      },
++      '&$error $notchedOutline': {
++        borderColor: theme.palette.error.main,
++      },
++      '&$disabled $notchedOutline': {
++        borderColor: theme.palette.action.disabled,
++      },
+     },
+     /* Styles applied to the root element if the component is focused. */
+     focused: {},
+     /* Styles applied to the root element if `disabled={true}`. */
+     disabled: {},
++
+     /* Styles applied to the root element if `startAdornment` is provided. */
+     adornedStart: {
+       paddingLeft: 14,
+@@ -72,9 +83,6 @@ function OutlinedInput(props) {
+       renderPrefix={state => (
+         <NotchedOutline
+           className={classes.notchedOutline}
+-          disabled={state.disabled}
+-          error={state.error}
+-          focused={state.focused}
+           labelWidth={labelWidth}
+           notched={
+             typeof notched !== 'undefined'

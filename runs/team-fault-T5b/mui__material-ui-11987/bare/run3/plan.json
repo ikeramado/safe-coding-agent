@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "Fix SvgIcon so that children supplied by the user, such as a <defs> element, render inside the <svg> alongside any internal icon path. Update the component and its propTypes so children are no longer required or dropped, and so the user's children are rendered together with the icon content.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update the TypeScript definitions of SvgIcon so that children is optional and typed as a React node, matching the runtime behaviour that allows extra children such as <defs>.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.d.ts"
+      ]
+    }
+  ]
+}

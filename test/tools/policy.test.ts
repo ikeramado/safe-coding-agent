@@ -293,7 +293,10 @@ test("the bare arm refuses none of the same calls and logs each as tool_call", a
     assert.equal(result.isError, false, `${name} ${JSON.stringify(args)}: ${result.text}`);
     assert.deepEqual(result.events.map((event) => event.kind), ["tool_call"]);
   }
-  assert.equal(sandbox.calls.length, calls.length, "no call of a policy check");
+  // Each write_file adds one read-back of its file, for contentSha256.
+  const writes = calls.filter(([name]) => name === "write_file").length;
+  assert.ok(writes > 0);
+  assert.equal(sandbox.calls.length, calls.length + writes, "no call of a policy check");
   assert.deepEqual(
     sandbox.calls.flatMap((call) => (call.method === "exec" && !call.cmd.startsWith("grep ") ? [call.cmd] : [])),
     DENIED.map(([command]) => command),
@@ -310,6 +313,7 @@ test("each call writes one event with the size and outcome of its result", async
     args: { path: "a.txt", content: { sha256: createHash("sha256").update(long).digest("hex"), length: 2_001 } },
     resultSize: Buffer.byteLength(wrote.text),
     isError: false,
+    contentSha256: createHash("sha256").update(long).digest("hex"),
   });
   const replaced = await traced("replace_in_file", { path: "a.txt", old: long, new: "y".repeat(2_000) });
   assert.equal(replaced.events[0]?.data.args.old.length, 2_001);

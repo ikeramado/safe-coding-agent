@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "Fix createSvgIcon so that children passed to a generated icon are not discarded. Render the icon's built-in path followed by props.children inside SvgIcon, so a <defs> element with a linearGradient shows up in the output. Make sure the explicit children do not override the spread props in a way that loses either one.",
+      "scope": [
+        "packages/material-ui-icons/src/utils/createSvgIcon.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update the core SvgIcon component and its docs so that children (including <defs>) are documented and rendered. Children should render before the title, or after it, without being dropped. Relax the children propType from required if needed, since generated icons supply their own path. Keep the behavior of the existing props unchanged.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.js"
+      ]
+    }
+  ]
+}

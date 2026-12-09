@@ -1,0 +1,13 @@
+diff --git a/packages/material-ui/src/CircularProgress/CircularProgress.js b/packages/material-ui/src/CircularProgress/CircularProgress.js
+index bf32f7798..ceb66b79f 100644
+--- a/packages/material-ui/src/CircularProgress/CircularProgress.js
++++ b/packages/material-ui/src/CircularProgress/CircularProgress.js
+@@ -35,6 +35,8 @@ export const styles = theme => ({
+   /* Styles applied to the root element if `variant="indeterminate"`. */
+   indeterminate: {
+     animation: 'mui-progress-circular-rotate 1.4s linear infinite',
++    // Promote to its own compositor layer so the rotation stays smooth under main-thread load.
++    willChange: 'transform',
+   },
+   /* Styles applied to the root element if `color="primary"`. */
+   colorPrimary: {

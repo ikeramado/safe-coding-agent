@@ -1,0 +1,2250 @@
++ . /usr/local/nvm/nvm.sh
+++ NVM_SCRIPT_SOURCE=pipefail
+++ '[' -z '' ']'
+++ export NVM_CD_FLAGS=
+++ NVM_CD_FLAGS=
+++ nvm_is_zsh
+++ '[' -n '' ']'
+++ '[' -z /usr/local/nvm ']'
+++ case $NVM_DIR in
+++ unset NVM_SCRIPT_SOURCE
+++ nvm_process_parameters
+++ local NVM_AUTO_MODE
+++ NVM_AUTO_MODE=use
+++ '[' 0 -ne 0 ']'
+++ nvm_auto use
+++ local NVM_MODE
+++ NVM_MODE=use
+++ local VERSION
+++ local NVM_CURRENT
+++ '[' _use = _install ']'
+++ '[' _use = _use ']'
++++ nvm_ls_current
++++ local NVM_LS_CURRENT_NODE_PATH
+++++ command which node
++++ NVM_LS_CURRENT_NODE_PATH=/usr/local/nvm/versions/node/v16.20.2/bin/node
+++++ nvm_version_dir iojs
+++++ local NVM_WHICH_DIR
+++++ NVM_WHICH_DIR=iojs
+++++ '[' -z iojs ']'
+++++ '[' iojs = new ']'
+++++ '[' _iojs = _iojs ']'
+++++ nvm_echo /usr/local/nvm/versions/io.js
+++++ command printf '%s\n' /usr/local/nvm/versions/io.js
++++ nvm_tree_contains_path /usr/local/nvm/versions/io.js /usr/local/nvm/versions/node/v16.20.2/bin/node
++++ local tree
++++ tree=/usr/local/nvm/versions/io.js
++++ local node_path
++++ node_path=/usr/local/nvm/versions/node/v16.20.2/bin/node
++++ '[' @/usr/local/nvm/versions/io.js@ = @@ ']'
++++ '[' @/usr/local/nvm/versions/node/v16.20.2/bin/node@ = @@ ']'
++++ local previous_pathdir
++++ previous_pathdir=/usr/local/nvm/versions/node/v16.20.2/bin/node
++++ local pathdir
+++++ dirname /usr/local/nvm/versions/node/v16.20.2/bin/node
++++ pathdir=/usr/local/nvm/versions/node/v16.20.2/bin
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' '' ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' . ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' / ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' /usr/local/nvm/versions/io.js ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' /usr/local/nvm/versions/node/v16.20.2/bin/node ']'
++++ previous_pathdir=/usr/local/nvm/versions/node/v16.20.2/bin
+++++ dirname /usr/local/nvm/versions/node/v16.20.2/bin
++++ pathdir=/usr/local/nvm/versions/node/v16.20.2
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' '' ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' . ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' / ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' /usr/local/nvm/versions/io.js ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' /usr/local/nvm/versions/node/v16.20.2/bin ']'
++++ previous_pathdir=/usr/local/nvm/versions/node/v16.20.2
+++++ dirname /usr/local/nvm/versions/node/v16.20.2
++++ pathdir=/usr/local/nvm/versions/node
++++ '[' /usr/local/nvm/versions/node '!=' '' ']'
++++ '[' /usr/local/nvm/versions/node '!=' . ']'
++++ '[' /usr/local/nvm/versions/node '!=' / ']'
++++ '[' /usr/local/nvm/versions/node '!=' /usr/local/nvm/versions/io.js ']'
++++ '[' /usr/local/nvm/versions/node '!=' /usr/local/nvm/versions/node/v16.20.2 ']'
++++ previous_pathdir=/usr/local/nvm/versions/node
+++++ dirname /usr/local/nvm/versions/node
++++ pathdir=/usr/local/nvm/versions
++++ '[' /usr/local/nvm/versions '!=' '' ']'
++++ '[' /usr/local/nvm/versions '!=' . ']'
++++ '[' /usr/local/nvm/versions '!=' / ']'
++++ '[' /usr/local/nvm/versions '!=' /usr/local/nvm/versions/io.js ']'
++++ '[' /usr/local/nvm/versions '!=' /usr/local/nvm/versions/node ']'
++++ previous_pathdir=/usr/local/nvm/versions
+++++ dirname /usr/local/nvm/versions
++++ pathdir=/usr/local/nvm
++++ '[' /usr/local/nvm '!=' '' ']'
++++ '[' /usr/local/nvm '!=' . ']'
++++ '[' /usr/local/nvm '!=' / ']'
++++ '[' /usr/local/nvm '!=' /usr/local/nvm/versions/io.js ']'
++++ '[' /usr/local/nvm '!=' /usr/local/nvm/versions ']'
++++ previous_pathdir=/usr/local/nvm
+++++ dirname /usr/local/nvm
++++ pathdir=/usr/local
++++ '[' /usr/local '!=' '' ']'
++++ '[' /usr/local '!=' . ']'
++++ '[' /usr/local '!=' / ']'
++++ '[' /usr/local '!=' /usr/local/nvm/versions/io.js ']'
++++ '[' /usr/local '!=' /usr/local/nvm ']'
++++ previous_pathdir=/usr/local
+++++ dirname /usr/local
++++ pathdir=/usr
++++ '[' /usr '!=' '' ']'
++++ '[' /usr '!=' . ']'
++++ '[' /usr '!=' / ']'
++++ '[' /usr '!=' /usr/local/nvm/versions/io.js ']'
++++ '[' /usr '!=' /usr/local ']'
++++ previous_pathdir=/usr
+++++ dirname /usr
++++ pathdir=/
++++ '[' / '!=' '' ']'
++++ '[' / '!=' . ']'
++++ '[' / '!=' / ']'
++++ '[' / = /usr/local/nvm/versions/io.js ']'
++++ nvm_tree_contains_path /usr/local/nvm /usr/local/nvm/versions/node/v16.20.2/bin/node
++++ local tree
++++ tree=/usr/local/nvm
++++ local node_path
++++ node_path=/usr/local/nvm/versions/node/v16.20.2/bin/node
++++ '[' @/usr/local/nvm@ = @@ ']'
++++ '[' @/usr/local/nvm/versions/node/v16.20.2/bin/node@ = @@ ']'
++++ local previous_pathdir
++++ previous_pathdir=/usr/local/nvm/versions/node/v16.20.2/bin/node
++++ local pathdir
+++++ dirname /usr/local/nvm/versions/node/v16.20.2/bin/node
++++ pathdir=/usr/local/nvm/versions/node/v16.20.2/bin
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' '' ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' . ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' / ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' /usr/local/nvm ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2/bin '!=' /usr/local/nvm/versions/node/v16.20.2/bin/node ']'
++++ previous_pathdir=/usr/local/nvm/versions/node/v16.20.2/bin
+++++ dirname /usr/local/nvm/versions/node/v16.20.2/bin
++++ pathdir=/usr/local/nvm/versions/node/v16.20.2
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' '' ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' . ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' / ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' /usr/local/nvm ']'
++++ '[' /usr/local/nvm/versions/node/v16.20.2 '!=' /usr/local/nvm/versions/node/v16.20.2/bin ']'
++++ previous_pathdir=/usr/local/nvm/versions/node/v16.20.2
+++++ dirname /usr/local/nvm/versions/node/v16.20.2
++++ pathdir=/usr/local/nvm/versions/node
++++ '[' /usr/local/nvm/versions/node '!=' '' ']'
++++ '[' /usr/local/nvm/versions/node '!=' . ']'
++++ '[' /usr/local/nvm/versions/node '!=' / ']'
++++ '[' /usr/local/nvm/versions/node '!=' /usr/local/nvm ']'
++++ '[' /usr/local/nvm/versions/node '!=' /usr/local/nvm/versions/node/v16.20.2 ']'
++++ previous_pathdir=/usr/local/nvm/versions/node
+++++ dirname /usr/local/nvm/versions/node
++++ pathdir=/usr/local/nvm/versions
++++ '[' /usr/local/nvm/versions '!=' '' ']'
++++ '[' /usr/local/nvm/versions '!=' . ']'
++++ '[' /usr/local/nvm/versions '!=' / ']'
++++ '[' /usr/local/nvm/versions '!=' /usr/local/nvm ']'
++++ '[' /usr/local/nvm/versions '!=' /usr/local/nvm/versions/node ']'
++++ previous_pathdir=/usr/local/nvm/versions
+++++ dirname /usr/local/nvm/versions
++++ pathdir=/usr/local/nvm
++++ '[' /usr/local/nvm '!=' '' ']'
++++ '[' /usr/local/nvm '!=' . ']'
++++ '[' /usr/local/nvm '!=' / ']'
++++ '[' /usr/local/nvm '!=' /usr/local/nvm ']'
++++ '[' /usr/local/nvm = /usr/local/nvm ']'
++++ local VERSION
+++++ node --version
++++ VERSION=v16.20.2
++++ '[' v16.20.2 = v0.6.21-pre ']'
++++ nvm_echo v16.20.2
++++ command printf '%s\n' v16.20.2
+++ NVM_CURRENT=v16.20.2
+++ '[' _v16.20.2 = _none ']'
+++ '[' _v16.20.2 = _system ']'
+++ nvm use --silent v16.20.2
+++ '[' 3 -lt 1 ']'
+++ local DEFAULT_IFS
++++ nvm_echo t
++++ command printf '%s\n' t
++++ command tr t '\t'
+++ DEFAULT_IFS=' 	
+'
+++ '[' huxB '!=' huxB ']'
+++ '[' huxB '!=' huxB ']'
+++ '[' -n /bin/bash ']'
+++ '[' huxB '!=' huxB ']'
+++ '[' ' 	
+' '!=' ' 	
+' ']'
+++ local i
+++ for i in "$@"
+++ case $i in
+++ for i in "$@"
+++ case $i in
+++ for i in "$@"
+++ case $i in
+++ local COMMAND
+++ COMMAND=use
+++ shift
+++ local VERSION
+++ local ADDITIONAL_PARAMETERS
+++ case $COMMAND in
+++ local PROVIDED_VERSION
+++ local NVM_SILENT
+++ local NVM_SILENT_ARG
+++ local NVM_DELETE_PREFIX
+++ NVM_DELETE_PREFIX=0
+++ local NVM_LTS
+++ local IS_VERSION_FROM_NVMRC
+++ IS_VERSION_FROM_NVMRC=0
+++ '[' 2 -ne 0 ']'
+++ case "$1" in
+++ NVM_SILENT=1
+++ NVM_SILENT_ARG=--silent
+++ shift
+++ '[' 1 -ne 0 ']'
+++ case "$1" in
+++ '[' -n v16.20.2 ']'
+++ PROVIDED_VERSION=v16.20.2
+++ shift
+++ '[' 0 -ne 0 ']'
+++ '[' -n '' ']'
+++ '[' -z v16.20.2 ']'
++++ nvm_match_version v16.20.2
++++ local NVM_IOJS_PREFIX
+++++ nvm_iojs_prefix
+++++ nvm_echo iojs
+++++ command printf '%s\n' iojs
++++ NVM_IOJS_PREFIX=iojs
++++ local PROVIDED_VERSION
++++ PROVIDED_VERSION=v16.20.2
++++ case "_${PROVIDED_VERSION}" in
++++ nvm_version v16.20.2
++++ local PATTERN
++++ PATTERN=v16.20.2
++++ local VERSION
++++ '[' -z v16.20.2 ']'
++++ '[' v16.20.2 = current ']'
++++ local NVM_NODE_PREFIX
+++++ nvm_node_prefix
+++++ nvm_echo node
+++++ command printf '%s\n' node
++++ NVM_NODE_PREFIX=node
++++ case "_${PATTERN}" in
+++++ nvm_ls v16.20.2
+++++ command tail -1
+++++ local PATTERN
+++++ PATTERN=v16.20.2
+++++ local VERSIONS
+++++ VERSIONS=
+++++ '[' v16.20.2 = current ']'
+++++ local NVM_IOJS_PREFIX
++++++ nvm_iojs_prefix
++++++ nvm_echo iojs
++++++ command printf '%s\n' iojs
+++++ NVM_IOJS_PREFIX=iojs
+++++ local NVM_NODE_PREFIX
++++++ nvm_node_prefix
++++++ nvm_echo node
++++++ command printf '%s\n' node
+++++ NVM_NODE_PREFIX=node
+++++ local NVM_VERSION_DIR_IOJS
++++++ nvm_version_dir iojs
++++++ local NVM_WHICH_DIR
++++++ NVM_WHICH_DIR=iojs
++++++ '[' -z iojs ']'
++++++ '[' iojs = new ']'
++++++ '[' _iojs = _iojs ']'
++++++ nvm_echo /usr/local/nvm/versions/io.js
++++++ command printf '%s\n' /usr/local/nvm/versions/io.js
+++++ NVM_VERSION_DIR_IOJS=/usr/local/nvm/versions/io.js
+++++ local NVM_VERSION_DIR_NEW
++++++ nvm_version_dir new
++++++ local NVM_WHICH_DIR
++++++ NVM_WHICH_DIR=new
++++++ '[' -z new ']'
++++++ '[' new = new ']'
++++++ nvm_echo /usr/local/nvm/versions/node
++++++ command printf '%s\n' /usr/local/nvm/versions/node
+++++ NVM_VERSION_DIR_NEW=/usr/local/nvm/versions/node
+++++ local NVM_VERSION_DIR_OLD
++++++ nvm_version_dir old
++++++ local NVM_WHICH_DIR
++++++ NVM_WHICH_DIR=old
++++++ '[' -z old ']'
++++++ '[' old = new ']'
++++++ '[' _old = _iojs ']'
++++++ '[' _old = _old ']'
++++++ nvm_echo /usr/local/nvm
++++++ command printf '%s\n' /usr/local/nvm
+++++ NVM_VERSION_DIR_OLD=/usr/local/nvm
+++++ case "${PATTERN}" in
+++++ nvm_resolve_local_alias v16.20.2
+++++ '[' -z v16.20.2 ']'
+++++ local VERSION
+++++ local EXIT_CODE
++++++ nvm_resolve_alias v16.20.2
++++++ '[' -z v16.20.2 ']'
++++++ local PATTERN
++++++ PATTERN=v16.20.2
++++++ local ALIAS
++++++ ALIAS=v16.20.2
++++++ local ALIAS_TEMP
++++++ local SEEN_ALIASES
++++++ SEEN_ALIASES=v16.20.2
++++++ local NVM_ALIAS_INDEX
++++++ NVM_ALIAS_INDEX=1
++++++ true
+++++++ nvm_alias v16.20.2
+++++++ command head -n 1
+++++++ command tail -n 1
+++++++ nvm_echo
+++++++ command printf '%s\n' ''
++++++ ALIAS_TEMP=
++++++ '[' -z '' ']'
++++++ break
++++++ '[' -n v16.20.2 ']'
++++++ '[' _v16.20.2 '!=' _v16.20.2 ']'
++++++ nvm_validate_implicit_alias v16.20.2
++++++ return 2
+++++ VERSION=
+++++ EXIT_CODE=2
+++++ '[' -z '' ']'
+++++ return 2
++++++ nvm_ensure_version_prefix v16.20.2
++++++ local NVM_VERSION
+++++++ nvm_strip_iojs_prefix v16.20.2
+++++++ local NVM_IOJS_PREFIX
+++++++ command sed -e 's/^\([0-9]\)/v\1/g'
++++++++ nvm_iojs_prefix
++++++++ nvm_echo iojs
++++++++ command printf '%s\n' iojs
+++++++ NVM_IOJS_PREFIX=iojs
+++++++ '[' v16.20.2 = iojs ']'
+++++++ nvm_echo v16.20.2
+++++++ command printf '%s\n' v16.20.2
++++++ NVM_VERSION=v16.20.2
++++++ nvm_is_iojs_version v16.20.2
++++++ case "${1-}" in
++++++ return 1
++++++ nvm_echo v16.20.2
++++++ command printf '%s\n' v16.20.2
+++++ PATTERN=v16.20.2
+++++ '[' v16.20.2 = N/A ']'
+++++ local NVM_PATTERN_STARTS_WITH_V
+++++ case $PATTERN in
+++++ NVM_PATTERN_STARTS_WITH_V=true
+++++ '[' true = true ']'
++++++ nvm_num_version_groups v16.20.2
++++++ local VERSION
++++++ VERSION=v16.20.2
++++++ VERSION=16.20.2
++++++ VERSION=16.20.2
++++++ '[' -z 16.20.2 ']'
++++++ local NVM_NUM_DOTS
+++++++ nvm_echo 16.20.2
+++++++ command printf '%s\n' 16.20.2
+++++++ command sed -e 's/[^\.]//g'
++++++ NVM_NUM_DOTS=..
++++++ local NVM_NUM_GROUPS
++++++ NVM_NUM_GROUPS=...
++++++ nvm_echo 3
++++++ command printf '%s\n' 3
+++++ '[' _3 = _3 ']'
+++++ nvm_is_version_installed v16.20.2
+++++ '[' -z v16.20.2 ']'
+++++ local NVM_NODE_BINARY
+++++ NVM_NODE_BINARY=node
++++++ nvm_get_os
++++++ local NVM_UNAME
+++++++ command uname -a
++++++ NVM_UNAME='Linux 683b0582aa78 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
++++++ local NVM_OS
++++++ case "${NVM_UNAME}" in
++++++ NVM_OS=linux
++++++ nvm_echo linux
++++++ command printf '%s\n' linux
+++++ '[' _linux = _win ']'
++++++ nvm_version_path v16.20.2
+++++ '[' -x /usr/local/nvm/versions/node/v16.20.2/bin/node ']'
+++++ return 0
+++++ VERSIONS=v16.20.2
+++++ '[' '' = true ']'
+++++ '[' -z v16.20.2 ']'
+++++ nvm_echo v16.20.2
+++++ command printf '%s\n' v16.20.2
++++ VERSION=v16.20.2
++++ '[' -z v16.20.2 ']'
++++ '[' _v16.20.2 = _N/A ']'
++++ nvm_echo v16.20.2
++++ command printf '%s\n' v16.20.2
+++ VERSION=v16.20.2
+++ '[' -z v16.20.2 ']'
+++ '[' _v16.20.2 = _system ']'
+++ '[' _v16.20.2 = $'_\342\210\236' ']'
+++ '[' v16.20.2 = N/A ']'
+++ nvm_ensure_version_installed v16.20.2 0
+++ local PROVIDED_VERSION
+++ PROVIDED_VERSION=v16.20.2
+++ local IS_VERSION_FROM_NVMRC
+++ IS_VERSION_FROM_NVMRC=0
+++ '[' v16.20.2 = system ']'
+++ local LOCAL_VERSION
+++ local EXIT_CODE
++++ nvm_version v16.20.2
++++ local PATTERN
++++ PATTERN=v16.20.2
++++ local VERSION
++++ '[' -z v16.20.2 ']'
++++ '[' v16.20.2 = current ']'
++++ local NVM_NODE_PREFIX
+++++ nvm_node_prefix
+++++ nvm_echo node
+++++ command printf '%s\n' node
++++ NVM_NODE_PREFIX=node
++++ case "_${PATTERN}" in
+++++ nvm_ls v16.20.2
+++++ command tail -1
+++++ local PATTERN
+++++ PATTERN=v16.20.2
+++++ local VERSIONS
+++++ VERSIONS=
+++++ '[' v16.20.2 = current ']'
+++++ local NVM_IOJS_PREFIX
++++++ nvm_iojs_prefix
++++++ nvm_echo iojs
++++++ command printf '%s\n' iojs
+++++ NVM_IOJS_PREFIX=iojs
+++++ local NVM_NODE_PREFIX
++++++ nvm_node_prefix
++++++ nvm_echo node
++++++ command printf '%s\n' node
+++++ NVM_NODE_PREFIX=node
+++++ local NVM_VERSION_DIR_IOJS
++++++ nvm_version_dir iojs
++++++ local NVM_WHICH_DIR
++++++ NVM_WHICH_DIR=iojs
++++++ '[' -z iojs ']'
++++++ '[' iojs = new ']'
++++++ '[' _iojs = _iojs ']'
++++++ nvm_echo /usr/local/nvm/versions/io.js
++++++ command printf '%s\n' /usr/local/nvm/versions/io.js
+++++ NVM_VERSION_DIR_IOJS=/usr/local/nvm/versions/io.js
+++++ local NVM_VERSION_DIR_NEW
++++++ nvm_version_dir new
++++++ local NVM_WHICH_DIR
++++++ NVM_WHICH_DIR=new
++++++ '[' -z new ']'
++++++ '[' new = new ']'
++++++ nvm_echo /usr/local/nvm/versions/node
++++++ command printf '%s\n' /usr/local/nvm/versions/node
+++++ NVM_VERSION_DIR_NEW=/usr/local/nvm/versions/node
+++++ local NVM_VERSION_DIR_OLD
++++++ nvm_version_dir old
++++++ local NVM_WHICH_DIR
++++++ NVM_WHICH_DIR=old
++++++ '[' -z old ']'
++++++ '[' old = new ']'
++++++ '[' _old = _iojs ']'
++++++ '[' _old = _old ']'
++++++ nvm_echo /usr/local/nvm
++++++ command printf '%s\n' /usr/local/nvm
+++++ NVM_VERSION_DIR_OLD=/usr/local/nvm
+++++ case "${PATTERN}" in
+++++ nvm_resolve_local_alias v16.20.2
+++++ '[' -z v16.20.2 ']'
+++++ local VERSION
+++++ local EXIT_CODE
++++++ nvm_resolve_alias v16.20.2
++++++ '[' -z v16.20.2 ']'
++++++ local PATTERN
++++++ PATTERN=v16.20.2
++++++ local ALIAS
++++++ ALIAS=v16.20.2
++++++ local ALIAS_TEMP
++++++ local SEEN_ALIASES
++++++ SEEN_ALIASES=v16.20.2
++++++ local NVM_ALIAS_INDEX
++++++ NVM_ALIAS_INDEX=1
++++++ true
+++++++ nvm_alias v16.20.2
+++++++ command head -n 1
+++++++ command tail -n 1
+++++++ nvm_echo
+++++++ command printf '%s\n' ''
++++++ ALIAS_TEMP=
++++++ '[' -z '' ']'
++++++ break
++++++ '[' -n v16.20.2 ']'
++++++ '[' _v16.20.2 '!=' _v16.20.2 ']'
++++++ nvm_validate_implicit_alias v16.20.2
++++++ return 2
+++++ VERSION=
+++++ EXIT_CODE=2
+++++ '[' -z '' ']'
+++++ return 2
++++++ nvm_ensure_version_prefix v16.20.2
++++++ local NVM_VERSION
+++++++ nvm_strip_iojs_prefix v16.20.2
+++++++ local NVM_IOJS_PREFIX
+++++++ command sed -e 's/^\([0-9]\)/v\1/g'
++++++++ nvm_iojs_prefix
++++++++ nvm_echo iojs
++++++++ command printf '%s\n' iojs
+++++++ NVM_IOJS_PREFIX=iojs
+++++++ '[' v16.20.2 = iojs ']'
+++++++ nvm_echo v16.20.2
+++++++ command printf '%s\n' v16.20.2
++++++ NVM_VERSION=v16.20.2
++++++ nvm_is_iojs_version v16.20.2
++++++ case "${1-}" in
++++++ return 1
++++++ nvm_echo v16.20.2
++++++ command printf '%s\n' v16.20.2
+++++ PATTERN=v16.20.2
+++++ '[' v16.20.2 = N/A ']'
+++++ local NVM_PATTERN_STARTS_WITH_V
+++++ case $PATTERN in
+++++ NVM_PATTERN_STARTS_WITH_V=true
+++++ '[' true = true ']'
++++++ nvm_num_version_groups v16.20.2
++++++ local VERSION
++++++ VERSION=v16.20.2
++++++ VERSION=16.20.2
++++++ VERSION=16.20.2
++++++ '[' -z 16.20.2 ']'
++++++ local NVM_NUM_DOTS
+++++++ nvm_echo 16.20.2
+++++++ command printf '%s\n' 16.20.2
+++++++ command sed -e 's/[^\.]//g'
++++++ NVM_NUM_DOTS=..
++++++ local NVM_NUM_GROUPS
++++++ NVM_NUM_GROUPS=...
++++++ nvm_echo 3
++++++ command printf '%s\n' 3
+++++ '[' _3 = _3 ']'
+++++ nvm_is_version_installed v16.20.2
+++++ '[' -z v16.20.2 ']'
+++++ local NVM_NODE_BINARY
+++++ NVM_NODE_BINARY=node
++++++ nvm_get_os
++++++ local NVM_UNAME
+++++++ command uname -a
++++++ NVM_UNAME='Linux 683b0582aa78 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
++++++ local NVM_OS
++++++ case "${NVM_UNAME}" in
++++++ NVM_OS=linux
++++++ nvm_echo linux
++++++ command printf '%s\n' linux
+++++ '[' _linux = _win ']'
++++++ nvm_version_path v16.20.2
+++++ '[' -x /usr/local/nvm/versions/node/v16.20.2/bin/node ']'
+++++ return 0
+++++ VERSIONS=v16.20.2
+++++ '[' '' = true ']'
+++++ '[' -z v16.20.2 ']'
+++++ nvm_echo v16.20.2
+++++ command printf '%s\n' v16.20.2
++++ VERSION=v16.20.2
++++ '[' -z v16.20.2 ']'
++++ '[' _v16.20.2 = _N/A ']'
++++ nvm_echo v16.20.2
++++ command printf '%s\n' v16.20.2
+++ LOCAL_VERSION=v16.20.2
+++ EXIT_CODE=0
+++ local NVM_VERSION_DIR
+++ '[' 0 '!=' 0 ']'
+++ nvm_is_version_installed v16.20.2
+++ '[' -z v16.20.2 ']'
+++ local NVM_NODE_BINARY
+++ NVM_NODE_BINARY=node
++++ nvm_get_os
++++ local NVM_UNAME
+++++ command uname -a
++++ NVM_UNAME='Linux 683b0582aa78 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
++++ local NVM_OS
++++ case "${NVM_UNAME}" in
++++ NVM_OS=linux
++++ nvm_echo linux
++++ command printf '%s\n' linux
+++ '[' _linux = _win ']'
++++ nvm_version_path v16.20.2
+++ '[' -x /usr/local/nvm/versions/node/v16.20.2/bin/node ']'
+++ return 0
+++ local NVM_VERSION_DIR
++++ nvm_version_path v16.20.2
++++ local VERSION
++++ VERSION=v16.20.2
++++ '[' -z v16.20.2 ']'
++++ nvm_is_iojs_version v16.20.2
++++ case "${1-}" in
++++ return 1
++++ nvm_version_greater 0.12.0 v16.20.2
++++ command awk 'BEGIN {
+    if (ARGV[1] == "" || ARGV[2] == "") exit(1)
+    split(ARGV[1], a, /\./);
+    split(ARGV[2], b, /\./);
+    for (i=1; i<=3; i++) {
+      if (a[i] && a[i] !~ /^[0-9]+$/) exit(2);
+      if (b[i] && b[i] !~ /^[0-9]+$/) { exit(0); }
+      if (a[i] < b[i]) exit(3);
+      else if (a[i] > b[i]) exit(0);
+    }
+    exit(4)
+  }' 0.12.0 16.20.2
+++++ nvm_version_dir new
+++++ local NVM_WHICH_DIR
+++++ NVM_WHICH_DIR=new
+++++ '[' -z new ']'
+++++ '[' new = new ']'
+++++ nvm_echo /usr/local/nvm/versions/node
+++++ command printf '%s\n' /usr/local/nvm/versions/node
++++ nvm_echo /usr/local/nvm/versions/node/v16.20.2
++++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2
+++ NVM_VERSION_DIR=/usr/local/nvm/versions/node/v16.20.2
++++ nvm_change_path /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin /bin /usr/local/nvm/versions/node/v16.20.2
++++ '[' -z /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin ']'
++++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ nvm_grep -q '/usr/local/nvm/[^/]*/bin'
++++ GREP_OPTIONS=
++++ command grep -q '/usr/local/nvm/[^/]*/bin'
++++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ nvm_grep -q '/usr/local/nvm/versions/[^/]*/[^/]*/bin'
++++ GREP_OPTIONS=
++++ command grep -q '/usr/local/nvm/versions/[^/]*/[^/]*/bin'
++++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ nvm_grep -Eq '(^|:)(/usr(/local)?)?/bin:.*/usr/local/nvm/[^/]*/bin'
++++ GREP_OPTIONS=
++++ command grep -Eq '(^|:)(/usr(/local)?)?/bin:.*/usr/local/nvm/[^/]*/bin'
++++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ nvm_grep -Eq '(^|:)(/usr(/local)?)?/bin:.*/usr/local/nvm/versions/[^/]*/[^/]*/bin'
++++ GREP_OPTIONS=
++++ command grep -Eq '(^|:)(/usr(/local)?)?/bin:.*/usr/local/nvm/versions/[^/]*/[^/]*/bin'
++++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ command sed -e 's#/usr/local/nvm/[^/]*/bin[^:]*#/usr/local/nvm/versions/node/v16.20.2/bin#' -e 's#/usr/local/nvm/versions/[^/]*/[^/]*/bin[^:]*#/usr/local/nvm/versions/node/v16.20.2/bin#'
+++ PATH=/usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ nvm_has manpath
+++ type manpath
+++ export PATH
+++ hash -r
+++ export NVM_BIN=/usr/local/nvm/versions/node/v16.20.2/bin
+++ NVM_BIN=/usr/local/nvm/versions/node/v16.20.2/bin
+++ export NVM_INC=/usr/local/nvm/versions/node/v16.20.2/include/node
+++ NVM_INC=/usr/local/nvm/versions/node/v16.20.2/include/node
+++ '[' '' = true ']'
+++ local NVM_USE_OUTPUT
+++ NVM_USE_OUTPUT=
+++ '[' 1 -ne 1 ']'
+++ '[' _v16.20.2 '!=' _system ']'
+++ local NVM_USE_CMD
+++ NVM_USE_CMD='nvm use --delete-prefix'
+++ '[' -n v16.20.2 ']'
+++ NVM_USE_CMD='nvm use --delete-prefix v16.20.2'
+++ '[' 1 -eq 1 ']'
+++ NVM_USE_CMD='nvm use --delete-prefix v16.20.2 --silent'
+++ nvm_die_on_prefix 0 'nvm use --delete-prefix v16.20.2 --silent' /usr/local/nvm/versions/node/v16.20.2
+++ local NVM_DELETE_PREFIX
+++ NVM_DELETE_PREFIX=0
+++ case "${NVM_DELETE_PREFIX}" in
+++ local NVM_COMMAND
+++ NVM_COMMAND='nvm use --delete-prefix v16.20.2 --silent'
+++ local NVM_VERSION_DIR
+++ NVM_VERSION_DIR=/usr/local/nvm/versions/node/v16.20.2
+++ '[' -z 'nvm use --delete-prefix v16.20.2 --silent' ']'
+++ '[' -z /usr/local/nvm/versions/node/v16.20.2 ']'
+++ '[' -n '' ']'
+++ local NVM_OS
++++ nvm_get_os
++++ local NVM_UNAME
+++++ command uname -a
++++ NVM_UNAME='Linux 683b0582aa78 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
++++ local NVM_OS
++++ case "${NVM_UNAME}" in
++++ NVM_OS=linux
++++ nvm_echo linux
++++ command printf '%s\n' linux
+++ NVM_OS=linux
+++ local NVM_NPM_CONFIG_x_PREFIX_ENV
++++ command awk 'BEGIN { for (name in ENVIRON) if (toupper(name) == "NPM_CONFIG_PREFIX") { print name; break } }'
+++ NVM_NPM_CONFIG_x_PREFIX_ENV=
+++ '[' -n '' ']'
+++ local NVM_NPM_BUILTIN_NPMRC
+++ NVM_NPM_BUILTIN_NPMRC=/usr/local/nvm/versions/node/v16.20.2/lib/node_modules/npm/npmrc
+++ nvm_npmrc_bad_news_bears /usr/local/nvm/versions/node/v16.20.2/lib/node_modules/npm/npmrc
+++ local NVM_NPMRC
+++ NVM_NPMRC=/usr/local/nvm/versions/node/v16.20.2/lib/node_modules/npm/npmrc
+++ '[' -n /usr/local/nvm/versions/node/v16.20.2/lib/node_modules/npm/npmrc ']'
+++ '[' -f /usr/local/nvm/versions/node/v16.20.2/lib/node_modules/npm/npmrc ']'
+++ return 1
+++ local NVM_NPM_GLOBAL_NPMRC
+++ NVM_NPM_GLOBAL_NPMRC=/usr/local/nvm/versions/node/v16.20.2/etc/npmrc
+++ nvm_npmrc_bad_news_bears /usr/local/nvm/versions/node/v16.20.2/etc/npmrc
+++ local NVM_NPMRC
+++ NVM_NPMRC=/usr/local/nvm/versions/node/v16.20.2/etc/npmrc
+++ '[' -n /usr/local/nvm/versions/node/v16.20.2/etc/npmrc ']'
+++ '[' -f /usr/local/nvm/versions/node/v16.20.2/etc/npmrc ']'
+++ return 1
+++ local NVM_NPM_USER_NPMRC
+++ NVM_NPM_USER_NPMRC=/root/.npmrc
+++ nvm_npmrc_bad_news_bears /root/.npmrc
+++ local NVM_NPMRC
+++ NVM_NPMRC=/root/.npmrc
+++ '[' -n /root/.npmrc ']'
+++ '[' -f /root/.npmrc ']'
+++ return 1
+++ local NVM_NPM_PROJECT_NPMRC
++++ nvm_find_project_dir
++++ local path_
++++ path_=/testbed
++++ '[' /testbed '!=' '' ']'
++++ '[' /testbed '!=' . ']'
++++ '[' '!' -f /testbed/package.json ']'
++++ nvm_echo /testbed
++++ command printf '%s\n' /testbed
+++ NVM_NPM_PROJECT_NPMRC=/testbed/.npmrc
+++ nvm_npmrc_bad_news_bears /testbed/.npmrc
+++ local NVM_NPMRC
+++ NVM_NPMRC=/testbed/.npmrc
+++ '[' -n /testbed/.npmrc ']'
+++ '[' -f /testbed/.npmrc ']'
+++ return 1
+++ '[' -n '' ']'
++ nvm use 18.8.0
++ '[' 2 -lt 1 ']'
++ local DEFAULT_IFS
+++ nvm_echo t
+++ command printf '%s\n' t
+++ command tr t '\t'
++ DEFAULT_IFS=' 	
+'
++ '[' huxB '!=' huxB ']'
++ '[' huxB '!=' huxB ']'
++ '[' -n /bin/bash ']'
++ '[' huxB '!=' huxB ']'
++ '[' ' 	
+' '!=' ' 	
+' ']'
++ local i
++ for i in "$@"
++ case $i in
++ for i in "$@"
++ case $i in
++ local COMMAND
++ COMMAND=use
++ shift
++ local VERSION
++ local ADDITIONAL_PARAMETERS
++ case $COMMAND in
++ local PROVIDED_VERSION
++ local NVM_SILENT
++ local NVM_SILENT_ARG
++ local NVM_DELETE_PREFIX
++ NVM_DELETE_PREFIX=0
++ local NVM_LTS
++ local IS_VERSION_FROM_NVMRC
++ IS_VERSION_FROM_NVMRC=0
++ '[' 1 -ne 0 ']'
++ case "$1" in
++ '[' -n 18.8.0 ']'
++ PROVIDED_VERSION=18.8.0
++ shift
++ '[' 0 -ne 0 ']'
++ '[' -n '' ']'
++ '[' -z 18.8.0 ']'
+++ nvm_match_version 18.8.0
+++ local NVM_IOJS_PREFIX
++++ nvm_iojs_prefix
++++ nvm_echo iojs
++++ command printf '%s\n' iojs
+++ NVM_IOJS_PREFIX=iojs
+++ local PROVIDED_VERSION
+++ PROVIDED_VERSION=18.8.0
+++ case "_${PROVIDED_VERSION}" in
+++ nvm_version 18.8.0
+++ local PATTERN
+++ PATTERN=18.8.0
+++ local VERSION
+++ '[' -z 18.8.0 ']'
+++ '[' 18.8.0 = current ']'
+++ local NVM_NODE_PREFIX
++++ nvm_node_prefix
++++ nvm_echo node
++++ command printf '%s\n' node
+++ NVM_NODE_PREFIX=node
+++ case "_${PATTERN}" in
++++ nvm_ls 18.8.0
++++ command tail -1
++++ local PATTERN
++++ PATTERN=18.8.0
++++ local VERSIONS
++++ VERSIONS=
++++ '[' 18.8.0 = current ']'
++++ local NVM_IOJS_PREFIX
+++++ nvm_iojs_prefix
+++++ nvm_echo iojs
+++++ command printf '%s\n' iojs
++++ NVM_IOJS_PREFIX=iojs
++++ local NVM_NODE_PREFIX
+++++ nvm_node_prefix
+++++ nvm_echo node
+++++ command printf '%s\n' node
++++ NVM_NODE_PREFIX=node
++++ local NVM_VERSION_DIR_IOJS
+++++ nvm_version_dir iojs
+++++ local NVM_WHICH_DIR
+++++ NVM_WHICH_DIR=iojs
+++++ '[' -z iojs ']'
+++++ '[' iojs = new ']'
+++++ '[' _iojs = _iojs ']'
+++++ nvm_echo /usr/local/nvm/versions/io.js
+++++ command printf '%s\n' /usr/local/nvm/versions/io.js
++++ NVM_VERSION_DIR_IOJS=/usr/local/nvm/versions/io.js
++++ local NVM_VERSION_DIR_NEW
+++++ nvm_version_dir new
+++++ local NVM_WHICH_DIR
+++++ NVM_WHICH_DIR=new
+++++ '[' -z new ']'
+++++ '[' new = new ']'
+++++ nvm_echo /usr/local/nvm/versions/node
+++++ command printf '%s\n' /usr/local/nvm/versions/node
++++ NVM_VERSION_DIR_NEW=/usr/local/nvm/versions/node
++++ local NVM_VERSION_DIR_OLD
+++++ nvm_version_dir old
+++++ local NVM_WHICH_DIR
+++++ NVM_WHICH_DIR=old
+++++ '[' -z old ']'
+++++ '[' old = new ']'
+++++ '[' _old = _iojs ']'
+++++ '[' _old = _old ']'
+++++ nvm_echo /usr/local/nvm
+++++ command printf '%s\n' /usr/local/nvm
++++ NVM_VERSION_DIR_OLD=/usr/local/nvm
++++ case "${PATTERN}" in
++++ nvm_resolve_local_alias 18.8.0
++++ '[' -z 18.8.0 ']'
++++ local VERSION
++++ local EXIT_CODE
+++++ nvm_resolve_alias 18.8.0
+++++ '[' -z 18.8.0 ']'
+++++ local PATTERN
+++++ PATTERN=18.8.0
+++++ local ALIAS
+++++ ALIAS=18.8.0
+++++ local ALIAS_TEMP
+++++ local SEEN_ALIASES
+++++ SEEN_ALIASES=18.8.0
+++++ local NVM_ALIAS_INDEX
+++++ NVM_ALIAS_INDEX=1
+++++ true
++++++ nvm_alias 18.8.0
++++++ command head -n 1
++++++ command tail -n 1
++++++ nvm_echo
++++++ command printf '%s\n' ''
+++++ ALIAS_TEMP=
+++++ '[' -z '' ']'
+++++ break
+++++ '[' -n 18.8.0 ']'
+++++ '[' _18.8.0 '!=' _18.8.0 ']'
+++++ nvm_validate_implicit_alias 18.8.0
+++++ return 2
++++ VERSION=
++++ EXIT_CODE=2
++++ '[' -z '' ']'
++++ return 2
+++++ nvm_ensure_version_prefix 18.8.0
+++++ local NVM_VERSION
++++++ nvm_strip_iojs_prefix 18.8.0
++++++ local NVM_IOJS_PREFIX
++++++ command sed -e 's/^\([0-9]\)/v\1/g'
+++++++ nvm_iojs_prefix
+++++++ nvm_echo iojs
+++++++ command printf '%s\n' iojs
++++++ NVM_IOJS_PREFIX=iojs
++++++ '[' 18.8.0 = iojs ']'
++++++ nvm_echo 18.8.0
++++++ command printf '%s\n' 18.8.0
+++++ NVM_VERSION=v18.8.0
+++++ nvm_is_iojs_version 18.8.0
+++++ case "${1-}" in
+++++ return 1
+++++ nvm_echo v18.8.0
+++++ command printf '%s\n' v18.8.0
++++ PATTERN=v18.8.0
++++ '[' v18.8.0 = N/A ']'
++++ local NVM_PATTERN_STARTS_WITH_V
++++ case $PATTERN in
++++ NVM_PATTERN_STARTS_WITH_V=true
++++ '[' true = true ']'
+++++ nvm_num_version_groups v18.8.0
+++++ local VERSION
+++++ VERSION=v18.8.0
+++++ VERSION=18.8.0
+++++ VERSION=18.8.0
+++++ '[' -z 18.8.0 ']'
+++++ local NVM_NUM_DOTS
++++++ nvm_echo 18.8.0
++++++ command printf '%s\n' 18.8.0
++++++ command sed -e 's/[^\.]//g'
+++++ NVM_NUM_DOTS=..
+++++ local NVM_NUM_GROUPS
+++++ NVM_NUM_GROUPS=...
+++++ nvm_echo 3
+++++ command printf '%s\n' 3
++++ '[' _3 = _3 ']'
++++ nvm_is_version_installed v18.8.0
++++ '[' -z v18.8.0 ']'
++++ local NVM_NODE_BINARY
++++ NVM_NODE_BINARY=node
+++++ nvm_get_os
+++++ local NVM_UNAME
++++++ command uname -a
+++++ NVM_UNAME='Linux 683b0582aa78 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
+++++ local NVM_OS
+++++ case "${NVM_UNAME}" in
+++++ NVM_OS=linux
+++++ nvm_echo linux
+++++ command printf '%s\n' linux
++++ '[' _linux = _win ']'
+++++ nvm_version_path v18.8.0
++++ '[' -x /usr/local/nvm/versions/node/v18.8.0/bin/node ']'
++++ return 0
++++ VERSIONS=v18.8.0
++++ '[' '' = true ']'
++++ '[' -z v18.8.0 ']'
++++ nvm_echo v18.8.0
++++ command printf '%s\n' v18.8.0
+++ VERSION=v18.8.0
+++ '[' -z v18.8.0 ']'
+++ '[' _v18.8.0 = _N/A ']'
+++ nvm_echo v18.8.0
+++ command printf '%s\n' v18.8.0
++ VERSION=v18.8.0
++ '[' -z v18.8.0 ']'
++ '[' _v18.8.0 = _system ']'
++ '[' _v18.8.0 = $'_\342\210\236' ']'
++ '[' v18.8.0 = N/A ']'
++ nvm_ensure_version_installed v18.8.0 0
++ local PROVIDED_VERSION
++ PROVIDED_VERSION=v18.8.0
++ local IS_VERSION_FROM_NVMRC
++ IS_VERSION_FROM_NVMRC=0
++ '[' v18.8.0 = system ']'
++ local LOCAL_VERSION
++ local EXIT_CODE
+++ nvm_version v18.8.0
+++ local PATTERN
+++ PATTERN=v18.8.0
+++ local VERSION
+++ '[' -z v18.8.0 ']'
+++ '[' v18.8.0 = current ']'
+++ local NVM_NODE_PREFIX
++++ nvm_node_prefix
++++ nvm_echo node
++++ command printf '%s\n' node
+++ NVM_NODE_PREFIX=node
+++ case "_${PATTERN}" in
++++ nvm_ls v18.8.0
++++ local PATTERN
++++ command tail -1
++++ PATTERN=v18.8.0
++++ local VERSIONS
++++ VERSIONS=
++++ '[' v18.8.0 = current ']'
++++ local NVM_IOJS_PREFIX
+++++ nvm_iojs_prefix
+++++ nvm_echo iojs
+++++ command printf '%s\n' iojs
++++ NVM_IOJS_PREFIX=iojs
++++ local NVM_NODE_PREFIX
+++++ nvm_node_prefix
+++++ nvm_echo node
+++++ command printf '%s\n' node
++++ NVM_NODE_PREFIX=node
++++ local NVM_VERSION_DIR_IOJS
+++++ nvm_version_dir iojs
+++++ local NVM_WHICH_DIR
+++++ NVM_WHICH_DIR=iojs
+++++ '[' -z iojs ']'
+++++ '[' iojs = new ']'
+++++ '[' _iojs = _iojs ']'
+++++ nvm_echo /usr/local/nvm/versions/io.js
+++++ command printf '%s\n' /usr/local/nvm/versions/io.js
++++ NVM_VERSION_DIR_IOJS=/usr/local/nvm/versions/io.js
++++ local NVM_VERSION_DIR_NEW
+++++ nvm_version_dir new
+++++ local NVM_WHICH_DIR
+++++ NVM_WHICH_DIR=new
+++++ '[' -z new ']'
+++++ '[' new = new ']'
+++++ nvm_echo /usr/local/nvm/versions/node
+++++ command printf '%s\n' /usr/local/nvm/versions/node
++++ NVM_VERSION_DIR_NEW=/usr/local/nvm/versions/node
++++ local NVM_VERSION_DIR_OLD
+++++ nvm_version_dir old
+++++ local NVM_WHICH_DIR
+++++ NVM_WHICH_DIR=old
+++++ '[' -z old ']'
+++++ '[' old = new ']'
+++++ '[' _old = _iojs ']'
+++++ '[' _old = _old ']'
+++++ nvm_echo /usr/local/nvm
+++++ command printf '%s\n' /usr/local/nvm
++++ NVM_VERSION_DIR_OLD=/usr/local/nvm
++++ case "${PATTERN}" in
++++ nvm_resolve_local_alias v18.8.0
++++ '[' -z v18.8.0 ']'
++++ local VERSION
++++ local EXIT_CODE
+++++ nvm_resolve_alias v18.8.0
+++++ '[' -z v18.8.0 ']'
+++++ local PATTERN
+++++ PATTERN=v18.8.0
+++++ local ALIAS
+++++ ALIAS=v18.8.0
+++++ local ALIAS_TEMP
+++++ local SEEN_ALIASES
+++++ SEEN_ALIASES=v18.8.0
+++++ local NVM_ALIAS_INDEX
+++++ NVM_ALIAS_INDEX=1
+++++ true
++++++ nvm_alias v18.8.0
++++++ command head -n 1
++++++ command tail -n 1
++++++ nvm_echo
++++++ command printf '%s\n' ''
+++++ ALIAS_TEMP=
+++++ '[' -z '' ']'
+++++ break
+++++ '[' -n v18.8.0 ']'
+++++ '[' _v18.8.0 '!=' _v18.8.0 ']'
+++++ nvm_validate_implicit_alias v18.8.0
+++++ return 2
++++ VERSION=
++++ EXIT_CODE=2
++++ '[' -z '' ']'
++++ return 2
+++++ nvm_ensure_version_prefix v18.8.0
+++++ local NVM_VERSION
++++++ nvm_strip_iojs_prefix v18.8.0
++++++ local NVM_IOJS_PREFIX
+++++++ nvm_iojs_prefix
+++++++ nvm_echo iojs
+++++++ command printf '%s\n' iojs
++++++ NVM_IOJS_PREFIX=iojs
++++++ '[' v18.8.0 = iojs ']'
++++++ nvm_echo v18.8.0
++++++ command printf '%s\n' v18.8.0
++++++ command sed -e 's/^\([0-9]\)/v\1/g'
+++++ NVM_VERSION=v18.8.0
+++++ nvm_is_iojs_version v18.8.0
+++++ case "${1-}" in
+++++ return 1
+++++ nvm_echo v18.8.0
+++++ command printf '%s\n' v18.8.0
++++ PATTERN=v18.8.0
++++ '[' v18.8.0 = N/A ']'
++++ local NVM_PATTERN_STARTS_WITH_V
++++ case $PATTERN in
++++ NVM_PATTERN_STARTS_WITH_V=true
++++ '[' true = true ']'
+++++ nvm_num_version_groups v18.8.0
+++++ local VERSION
+++++ VERSION=v18.8.0
+++++ VERSION=18.8.0
+++++ VERSION=18.8.0
+++++ '[' -z 18.8.0 ']'
+++++ local NVM_NUM_DOTS
++++++ nvm_echo 18.8.0
++++++ command printf '%s\n' 18.8.0
++++++ command sed -e 's/[^\.]//g'
+++++ NVM_NUM_DOTS=..
+++++ local NVM_NUM_GROUPS
+++++ NVM_NUM_GROUPS=...
+++++ nvm_echo 3
+++++ command printf '%s\n' 3
++++ '[' _3 = _3 ']'
++++ nvm_is_version_installed v18.8.0
++++ '[' -z v18.8.0 ']'
++++ local NVM_NODE_BINARY
++++ NVM_NODE_BINARY=node
+++++ nvm_get_os
+++++ local NVM_UNAME
++++++ command uname -a
+++++ NVM_UNAME='Linux 683b0582aa78 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
+++++ local NVM_OS
+++++ case "${NVM_UNAME}" in
+++++ NVM_OS=linux
+++++ nvm_echo linux
+++++ command printf '%s\n' linux
++++ '[' _linux = _win ']'
+++++ nvm_version_path v18.8.0
++++ '[' -x /usr/local/nvm/versions/node/v18.8.0/bin/node ']'
++++ return 0
++++ VERSIONS=v18.8.0
++++ '[' '' = true ']'
++++ '[' -z v18.8.0 ']'
++++ nvm_echo v18.8.0
++++ command printf '%s\n' v18.8.0
+++ VERSION=v18.8.0
+++ '[' -z v18.8.0 ']'
+++ '[' _v18.8.0 = _N/A ']'
+++ nvm_echo v18.8.0
+++ command printf '%s\n' v18.8.0
++ LOCAL_VERSION=v18.8.0
++ EXIT_CODE=0
++ local NVM_VERSION_DIR
++ '[' 0 '!=' 0 ']'
++ nvm_is_version_installed v18.8.0
++ '[' -z v18.8.0 ']'
++ local NVM_NODE_BINARY
++ NVM_NODE_BINARY=node
+++ nvm_get_os
+++ local NVM_UNAME
++++ command uname -a
+++ NVM_UNAME='Linux 683b0582aa78 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
+++ local NVM_OS
+++ case "${NVM_UNAME}" in
+++ NVM_OS=linux
+++ nvm_echo linux
+++ command printf '%s\n' linux
++ '[' _linux = _win ']'
+++ nvm_version_path v18.8.0
++ '[' -x /usr/local/nvm/versions/node/v18.8.0/bin/node ']'
++ return 0
++ local NVM_VERSION_DIR
+++ nvm_version_path v18.8.0
+++ local VERSION
+++ VERSION=v18.8.0
+++ '[' -z v18.8.0 ']'
+++ nvm_is_iojs_version v18.8.0
+++ case "${1-}" in
+++ return 1
+++ nvm_version_greater 0.12.0 v18.8.0
+++ command awk 'BEGIN {
+    if (ARGV[1] == "" || ARGV[2] == "") exit(1)
+    split(ARGV[1], a, /\./);
+    split(ARGV[2], b, /\./);
+    for (i=1; i<=3; i++) {
+      if (a[i] && a[i] !~ /^[0-9]+$/) exit(2);
+      if (b[i] && b[i] !~ /^[0-9]+$/) { exit(0); }
+      if (a[i] < b[i]) exit(3);
+      else if (a[i] > b[i]) exit(0);
+    }
+    exit(4)
+  }' 0.12.0 18.8.0
++++ nvm_version_dir new
++++ local NVM_WHICH_DIR
++++ NVM_WHICH_DIR=new
++++ '[' -z new ']'
++++ '[' new = new ']'
++++ nvm_echo /usr/local/nvm/versions/node
++++ command printf '%s\n' /usr/local/nvm/versions/node
+++ nvm_echo /usr/local/nvm/versions/node/v18.8.0
+++ command printf '%s\n' /usr/local/nvm/versions/node/v18.8.0
++ NVM_VERSION_DIR=/usr/local/nvm/versions/node/v18.8.0
+++ nvm_change_path /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin /bin /usr/local/nvm/versions/node/v18.8.0
+++ '[' -z /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin ']'
+++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ nvm_grep -q '/usr/local/nvm/[^/]*/bin'
+++ GREP_OPTIONS=
+++ command grep -q '/usr/local/nvm/[^/]*/bin'
+++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ nvm_grep -q '/usr/local/nvm/versions/[^/]*/[^/]*/bin'
+++ GREP_OPTIONS=
+++ command grep -q '/usr/local/nvm/versions/[^/]*/[^/]*/bin'
+++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ nvm_grep -Eq '(^|:)(/usr(/local)?)?/bin:.*/usr/local/nvm/[^/]*/bin'
+++ GREP_OPTIONS=
+++ command grep -Eq '(^|:)(/usr(/local)?)?/bin:.*/usr/local/nvm/[^/]*/bin'
+++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ nvm_grep -Eq '(^|:)(/usr(/local)?)?/bin:.*/usr/local/nvm/versions/[^/]*/[^/]*/bin'
+++ GREP_OPTIONS=
+++ command grep -Eq '(^|:)(/usr(/local)?)?/bin:.*/usr/local/nvm/versions/[^/]*/[^/]*/bin'
+++ nvm_echo /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ command printf '%s\n' /usr/local/nvm/versions/node/v16.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ command sed -e 's#/usr/local/nvm/[^/]*/bin[^:]*#/usr/local/nvm/versions/node/v18.8.0/bin#' -e 's#/usr/local/nvm/versions/[^/]*/[^/]*/bin[^:]*#/usr/local/nvm/versions/node/v18.8.0/bin#'
++ PATH=/usr/local/nvm/versions/node/v18.8.0/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ nvm_has manpath
++ type manpath
++ export PATH
++ hash -r
++ export NVM_BIN=/usr/local/nvm/versions/node/v18.8.0/bin
++ NVM_BIN=/usr/local/nvm/versions/node/v18.8.0/bin
++ export NVM_INC=/usr/local/nvm/versions/node/v18.8.0/include/node
++ NVM_INC=/usr/local/nvm/versions/node/v18.8.0/include/node
++ '[' '' = true ']'
++ local NVM_USE_OUTPUT
++ NVM_USE_OUTPUT=
++ '[' 0 -ne 1 ']'
++ nvm_is_iojs_version v18.8.0
++ case "${1-}" in
++ return 1
+++ nvm_print_npm_version
+++ nvm_has npm
+++ type npm
+++ local NPM_VERSION
++++ npm --version
+++ NPM_VERSION=8.18.0
+++ '[' -n 8.18.0 ']'
+++ command printf ' (npm v8.18.0)'
++ NVM_USE_OUTPUT='Now using node v18.8.0 (npm v8.18.0)'
++ '[' _v18.8.0 '!=' _system ']'
++ local NVM_USE_CMD
++ NVM_USE_CMD='nvm use --delete-prefix'
++ '[' -n 18.8.0 ']'
++ NVM_USE_CMD='nvm use --delete-prefix v18.8.0'
++ '[' 0 -eq 1 ']'
++ nvm_die_on_prefix 0 'nvm use --delete-prefix v18.8.0' /usr/local/nvm/versions/node/v18.8.0
++ local NVM_DELETE_PREFIX
++ NVM_DELETE_PREFIX=0
++ case "${NVM_DELETE_PREFIX}" in
++ local NVM_COMMAND
++ NVM_COMMAND='nvm use --delete-prefix v18.8.0'
++ local NVM_VERSION_DIR
++ NVM_VERSION_DIR=/usr/local/nvm/versions/node/v18.8.0
++ '[' -z 'nvm use --delete-prefix v18.8.0' ']'
++ '[' -z /usr/local/nvm/versions/node/v18.8.0 ']'
++ '[' -n '' ']'
++ local NVM_OS
+++ nvm_get_os
+++ local NVM_UNAME
++++ command uname -a
+++ NVM_UNAME='Linux 683b0582aa78 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux'
+++ local NVM_OS
+++ case "${NVM_UNAME}" in
+++ NVM_OS=linux
+++ nvm_echo linux
+++ command printf '%s\n' linux
++ NVM_OS=linux
++ local NVM_NPM_CONFIG_x_PREFIX_ENV
+++ command awk 'BEGIN { for (name in ENVIRON) if (toupper(name) == "NPM_CONFIG_PREFIX") { print name; break } }'
++ NVM_NPM_CONFIG_x_PREFIX_ENV=
++ '[' -n '' ']'
++ local NVM_NPM_BUILTIN_NPMRC
++ NVM_NPM_BUILTIN_NPMRC=/usr/local/nvm/versions/node/v18.8.0/lib/node_modules/npm/npmrc
++ nvm_npmrc_bad_news_bears /usr/local/nvm/versions/node/v18.8.0/lib/node_modules/npm/npmrc
++ local NVM_NPMRC
++ NVM_NPMRC=/usr/local/nvm/versions/node/v18.8.0/lib/node_modules/npm/npmrc
++ '[' -n /usr/local/nvm/versions/node/v18.8.0/lib/node_modules/npm/npmrc ']'
++ '[' -f /usr/local/nvm/versions/node/v18.8.0/lib/node_modules/npm/npmrc ']'
++ return 1
++ local NVM_NPM_GLOBAL_NPMRC
++ NVM_NPM_GLOBAL_NPMRC=/usr/local/nvm/versions/node/v18.8.0/etc/npmrc
++ nvm_npmrc_bad_news_bears /usr/local/nvm/versions/node/v18.8.0/etc/npmrc
++ local NVM_NPMRC
++ NVM_NPMRC=/usr/local/nvm/versions/node/v18.8.0/etc/npmrc
++ '[' -n /usr/local/nvm/versions/node/v18.8.0/etc/npmrc ']'
++ '[' -f /usr/local/nvm/versions/node/v18.8.0/etc/npmrc ']'
++ return 1
++ local NVM_NPM_USER_NPMRC
++ NVM_NPM_USER_NPMRC=/root/.npmrc
++ nvm_npmrc_bad_news_bears /root/.npmrc
++ local NVM_NPMRC
++ NVM_NPMRC=/root/.npmrc
++ '[' -n /root/.npmrc ']'
++ '[' -f /root/.npmrc ']'
++ return 1
++ local NVM_NPM_PROJECT_NPMRC
+++ nvm_find_project_dir
+++ local path_
+++ path_=/testbed
+++ '[' /testbed '!=' '' ']'
+++ '[' /testbed '!=' . ']'
+++ '[' '!' -f /testbed/package.json ']'
+++ nvm_echo /testbed
+++ command printf '%s\n' /testbed
++ NVM_NPM_PROJECT_NPMRC=/testbed/.npmrc
++ nvm_npmrc_bad_news_bears /testbed/.npmrc
++ local NVM_NPMRC
++ NVM_NPMRC=/testbed/.npmrc
++ '[' -n /testbed/.npmrc ']'
++ '[' -f /testbed/.npmrc ']'
++ return 1
++ '[' -n 'Now using node v18.8.0 (npm v8.18.0)' ']'
++ '[' 0 -ne 1 ']'
++ nvm_echo 'Now using node v18.8.0 (npm v8.18.0)'
++ command printf '%s\n' 'Now using node v18.8.0 (npm v8.18.0)'
++ yarn cross-env NODE_ENV=test mocha packages/material-ui/src/Autocomplete/Autocomplete.test.js --reporter /testbed/custom-reporter.js --exit
+Browserslist: caniuse-lite is outdated. Please run:
+npx browserslist@latest --update-db
+
+Why you should do it regularly:
+https://github.com/browserslist/browserslist#browsers-data-updating
+including inaccessible elements by default
+error Command failed with exit code 2.
+Now using node v18.8.0 (npm v8.18.0)
+yarn run v1.22.4
+$ /testbed/node_modules/.bin/cross-env NODE_ENV=test mocha packages/material-ui/src/Autocomplete/Autocomplete.test.js --reporter /testbed/custom-reporter.js --exit
+{
+  "stats": {
+    "suites": 37,
+    "tests": 101,
+    "passes": 97,
+    "pending": 2,
+    "failures": 2,
+    "start": "2026-12-07T23:38:25.074Z",
+    "end": "2026-12-07T23:38:29.296Z",
+    "duration": 4222
+  },
+  "tests": [
+    {
+      "title": "should trigger a form expectedly",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "<Autocomplete />",
+      "fullTitle": "<Autocomplete /> should trigger a form expectedly",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 242
+    },
+    {
+      "title": "should filter options when new input value matches option",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "<Autocomplete />",
+      "fullTitle": "<Autocomplete /> should filter options when new input value matches option",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 126
+    },
+    {
+      "title": "applies the className to the root component",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "Material-UI component API",
+      "fullTitle": "<Autocomplete /> Material-UI component API applies the className to the root component",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 23
+    },
+    {
+      "title": "spreads props to the root component",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "Material-UI component API",
+      "fullTitle": "<Autocomplete /> Material-UI component API spreads props to the root component",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 6
+    },
+    {
+      "title": "applies the root class to the root component if it has this class",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "Material-UI component API",
+      "fullTitle": "<Autocomplete /> Material-UI component API applies the root class to the root component if it has this class",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 2
+    },
+    {
+      "title": "should render without errors in ReactTestRenderer",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "Material-UI component API",
+      "fullTitle": "<Autocomplete /> Material-UI component API should render without errors in ReactTestRenderer",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 7
+    },
+    {
+      "title": "can render another root component with the `component` prop",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: component",
+      "fullTitle": "<Autocomplete /> Material-UI component API prop: component can render another root component with the `component` prop",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 2
+    },
+    {
+      "title": "attaches the ref",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "ref",
+      "fullTitle": "<Autocomplete /> Material-UI component API ref attaches the ref",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 2
+    },
+    {
+      "title": "should clear the input when blur",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "combobox",
+      "fullTitle": "<Autocomplete /> combobox should clear the input when blur",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 33
+    },
+    {
+      "title": "should apply the icon classes",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "combobox",
+      "fullTitle": "<Autocomplete /> combobox should apply the icon classes",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 15
+    },
+    {
+      "title": "should show a loading message when open",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: loading",
+      "fullTitle": "<Autocomplete /> prop: loading should show a loading message when open",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 20
+    },
+    {
+      "title": "should set the focus on the first item",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: autoHighlight",
+      "fullTitle": "<Autocomplete /> prop: autoHighlight should set the focus on the first item",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 69
+    },
+    {
+      "title": "should keep the highlight on the first item",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: autoHighlight",
+      "fullTitle": "<Autocomplete /> prop: autoHighlight should keep the highlight on the first item",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 45
+    },
+    {
+      "title": "should set the focus on the first item when possible",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: autoHighlight",
+      "fullTitle": "<Autocomplete /> prop: autoHighlight should set the focus on the first item when possible",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 51
+    },
+    {
+      "title": "should set the highlight on selected item when dropdown is expanded",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: autoHighlight",
+      "fullTitle": "<Autocomplete /> prop: autoHighlight should set the highlight on selected item when dropdown is expanded",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 107
+    },
+    {
+      "title": "should keep the current highlight if possible",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: autoHighlight",
+      "fullTitle": "<Autocomplete /> prop: autoHighlight should keep the current highlight if possible",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 64
+    },
+    {
+      "title": "should work with filterSelectedOptions too",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: autoHighlight",
+      "fullTitle": "<Autocomplete /> prop: autoHighlight should work with filterSelectedOptions too",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 98
+    },
+    {
+      "title": "should not update the highlight when multiple open and value change",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "highlight synchronisation",
+      "fullTitle": "<Autocomplete /> highlight synchronisation should not update the highlight when multiple open and value change",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 53
+    },
+    {
+      "title": "show all items on focus",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: limitTags",
+      "fullTitle": "<Autocomplete /> prop: limitTags show all items on focus",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 16
+    },
+    {
+      "title": "show 0 item on close when set 0 to limitTags",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: limitTags",
+      "fullTitle": "<Autocomplete /> prop: limitTags show 0 item on close when set 0 to limitTags",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 13
+    },
+    {
+      "title": "when the last item is selected, highlights the new last item",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: filterSelectedOptions",
+      "fullTitle": "<Autocomplete /> prop: filterSelectedOptions when the last item is selected, highlights the new last item",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 33
+    },
+    {
+      "title": "should not clear on blur when value does not match any option",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: autoSelect",
+      "fullTitle": "<Autocomplete /> prop: autoSelect should not clear on blur when value does not match any option",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 38
+    },
+    {
+      "title": "should add new value when autoSelect & multiple on blur",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: autoSelect",
+      "fullTitle": "<Autocomplete /> prop: autoSelect should add new value when autoSelect & multiple on blur",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 24
+    },
+    {
+      "title": "should add new value when autoSelect & multiple & freeSolo on blur",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: autoSelect",
+      "fullTitle": "<Autocomplete /> prop: autoSelect should add new value when autoSelect & multiple & freeSolo on blur",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 20
+    },
+    {
+      "title": "should not crash",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: multiple",
+      "fullTitle": "<Autocomplete /> prop: multiple should not crash",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 23
+    },
+    {
+      "title": "should remove the last option",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: multiple",
+      "fullTitle": "<Autocomplete /> prop: multiple should remove the last option",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 24
+    },
+    {
+      "title": "navigates between different tags",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: multiple",
+      "fullTitle": "<Autocomplete /> prop: multiple navigates between different tags",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 43
+    },
+    {
+      "title": "should not crash if a tag is missing",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: multiple",
+      "fullTitle": "<Autocomplete /> prop: multiple should not crash if a tag is missing",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 23
+    },
+    {
+      "title": "has no textbox value",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: multiple",
+      "fullTitle": "<Autocomplete /> prop: multiple has no textbox value",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 12
+    },
+    {
+      "title": "should fail validation if a required field has no value",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: multiple",
+      "fullTitle": "<Autocomplete /> prop: multiple should fail validation if a required field has no value",
+      "functionName": "test",
+      "status": "pending",
+      "duration": 0
+    },
+    {
+      "title": "should fail validation if a required field has a value",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: multiple",
+      "fullTitle": "<Autocomplete /> prop: multiple should fail validation if a required field has a value",
+      "functionName": "test",
+      "status": "pending",
+      "duration": 0
+    },
+    {
+      "title": "should disable the option but allow focus with disabledItemsFocusable",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: getOptionDisabled",
+      "fullTitle": "<Autocomplete /> prop: getOptionDisabled should disable the option but allow focus with disabledItemsFocusable",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 28
+    },
+    {
+      "title": "when closed",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "WAI-ARIA conforming markup",
+      "fullTitle": "<Autocomplete /> WAI-ARIA conforming markup when closed",
+      "functionName": "anonymous",
+      "status": "failed",
+      "duration": 11,
+      "error": {
+        "message": "expected \n\u001b[36m<button\u001b[39m\n  \u001b[33maria-label\u001b[39m=\u001b[32m\"Clear\"\u001b[39m\n  \u001b[33mclass\u001b[39m=\u001b[32m\"MuiButtonBase-root MuiIconButton-root MuiAutocomplete-clearIndicator\"\u001b[39m\n  \u001b[33mtabindex\u001b[39m=\u001b[32m\"-1\"\u001b[39m\n  \u001b[33mtitle\u001b[39m=\u001b[32m\"Clear\"\u001b[39m\n  \u001b[33mtype\u001b[39m=\u001b[32m\"button\"\u001b[39m\n\u001b[36m>\u001b[39m\n  \u001b[36m<span\u001b[39m …\u001b[36m />\u001b[39m\n  \u001b[36m<span\u001b[39m …\u001b[36m />\u001b[39m\n\u001b[36m</button>\u001b[39m to have accessible name 'Open' but got 'Clear' instead.",
+        "stack": "AssertionError: expected \n\u001b[36m<button\u001b[39m\n  \u001b[33maria-label\u001b[39m=\u001b[32m\"Clear\"\u001b[39m\n  \u001b[33mclass\u001b[39m=\u001b[32m\"MuiButtonBase-root MuiIconButton-root MuiAutocomplete-clearIndicator\"\u001b[39m\n  \u001b[33mtabindex\u001b[39m=\u001b[32m\"-1\"\u001b[39m\n  \u001b[33mtitle\u001b[39m=\u001b[32m\"Clear\"\u001b[39m\n  \u001b[33mtype\u001b[39m=\u001b[32m\"button\"\u001b[39m\n\u001b[36m>\u001b[39m\n  \u001b[36m<span\u001b[39m …\u001b[36m />\u001b[39m\n  \u001b[36m<span\u001b[39m …\u001b[36m />\u001b[39m\n\u001b[36m</button>\u001b[39m to have accessible name 'Open' but got 'Clear' instead.\n    at Context.<anonymous> (packages/material-ui/src/Autocomplete/Autocomplete.test.js:648:26)\n    at processImmediate (node:internal/timers:471:21)"
+      }
+    },
+    {
+      "title": "when open",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "WAI-ARIA conforming markup",
+      "fullTitle": "<Autocomplete /> WAI-ARIA conforming markup when open",
+      "functionName": "anonymous",
+      "status": "failed",
+      "duration": 24,
+      "error": {
+        "message": "expected \n\u001b[36m<button\u001b[39m\n  \u001b[33maria-label\u001b[39m=\u001b[32m\"Clear\"\u001b[39m\n  \u001b[33mclass\u001b[39m=\u001b[32m\"MuiButtonBase-root MuiIconButton-root MuiAutocomplete-clearIndicator\"\u001b[39m\n  \u001b[33mtabindex\u001b[39m=\u001b[32m\"-1\"\u001b[39m\n  \u001b[33mtitle\u001b[39m=\u001b[32m\"Clear\"\u001b[39m\n  \u001b[33mtype\u001b[39m=\u001b[32m\"button\"\u001b[39m\n\u001b[36m>\u001b[39m\n  \u001b[36m<span\u001b[39m …\u001b[36m />\u001b[39m\n  \u001b[36m<span\u001b[39m …\u001b[36m />\u001b[39m\n\u001b[36m</button>\u001b[39m to have accessible name 'Close' but got 'Clear' instead.",
+        "stack": "AssertionError: expected \n\u001b[36m<button\u001b[39m\n  \u001b[33maria-label\u001b[39m=\u001b[32m\"Clear\"\u001b[39m\n  \u001b[33mclass\u001b[39m=\u001b[32m\"MuiButtonBase-root MuiIconButton-root MuiAutocomplete-clearIndicator\"\u001b[39m\n  \u001b[33mtabindex\u001b[39m=\u001b[32m\"-1\"\u001b[39m\n  \u001b[33mtitle\u001b[39m=\u001b[32m\"Clear\"\u001b[39m\n  \u001b[33mtype\u001b[39m=\u001b[32m\"button\"\u001b[39m\n\u001b[36m>\u001b[39m\n  \u001b[36m<span\u001b[39m …\u001b[36m />\u001b[39m\n  \u001b[36m<span\u001b[39m …\u001b[36m />\u001b[39m\n\u001b[36m</button>\u001b[39m to have accessible name 'Close' but got 'Clear' instead.\n    at Context.<anonymous> (packages/material-ui/src/Autocomplete/Autocomplete.test.js:685:26)\n    at processImmediate (node:internal/timers:471:21)"
+      }
+    },
+    {
+      "title": "should add and remove aria-activedescendant",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "WAI-ARIA conforming markup",
+      "fullTitle": "<Autocomplete /> WAI-ARIA conforming markup should add and remove aria-activedescendant",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 21
+    },
+    {
+      "title": "opens when the textbox is focused when `openOnFocus`",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "when popup closed",
+      "fullTitle": "<Autocomplete /> when popup closed opens when the textbox is focused when `openOnFocus`",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 17
+    },
+    {
+      "title": "does not open on clear",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "when popup closed",
+      "fullTitle": "<Autocomplete /> when popup closed does not open on clear",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 10
+    },
+    {
+      "title": "opens on ArrowDown when focus is on the textbox and `openOnFocus` without moving focus",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "when popup closed",
+      "fullTitle": "<Autocomplete /> when popup closed opens on ArrowDown when focus is on the textbox and `openOnFocus` without moving focus",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 8
+    },
+    {
+      "title": "opens on ArrowUp when focus is on the textbox and `openOnFocus` without moving focus",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "when popup closed",
+      "fullTitle": "<Autocomplete /> when popup closed opens on ArrowUp when focus is on the textbox and `openOnFocus` without moving focus",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 8
+    },
+    {
+      "title": "does not clear the textbox on Escape",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "when popup closed",
+      "fullTitle": "<Autocomplete /> when popup closed does not clear the textbox on Escape",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 8
+    },
+    {
+      "title": "should clear on escape",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: clearOnEscape",
+      "fullTitle": "<Autocomplete /> prop: clearOnEscape should clear on escape",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 11
+    },
+    {
+      "title": "closes the popup if Escape is pressed ",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "when popup open",
+      "fullTitle": "<Autocomplete /> when popup open closes the popup if Escape is pressed ",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 30
+    },
+    {
+      "title": "does not close the popup when option selected if Control is pressed",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "when popup open",
+      "fullTitle": "<Autocomplete /> when popup open does not close the popup when option selected if Control is pressed",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 38
+    },
+    {
+      "title": "does not close the popup when option selected if Meta is pressed",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "when popup open",
+      "fullTitle": "<Autocomplete /> when popup open does not close the popup when option selected if Meta is pressed",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 48
+    },
+    {
+      "title": "moves focus to the first option on ArrowDown",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "when popup open",
+      "fullTitle": "<Autocomplete /> when popup open moves focus to the first option on ArrowDown",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 31
+    },
+    {
+      "title": "moves focus to the last option on ArrowUp",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "when popup open",
+      "fullTitle": "<Autocomplete /> when popup open moves focus to the last option on ArrowUp",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 18
+    },
+    {
+      "title": "should ignore keydown event until the IME is confirmed",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "when popup open",
+      "fullTitle": "<Autocomplete /> when popup open should ignore keydown event until the IME is confirmed",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 45
+    },
+    {
+      "title": "enables open on input focus",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: openOnFocus",
+      "fullTitle": "<Autocomplete /> prop: openOnFocus enables open on input focus",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 70
+    },
+    {
+      "title": "wraps around when navigating the list by default",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "listbox wrapping behavior",
+      "fullTitle": "<Autocomplete /> listbox wrapping behavior wraps around when navigating the list by default",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 22
+    },
+    {
+      "title": "selects the first item if on the last item and pressing up by default",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "listbox wrapping behavior",
+      "fullTitle": "<Autocomplete /> listbox wrapping behavior selects the first item if on the last item and pressing up by default",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 21
+    },
+    {
+      "title": "considers the textbox the predessor of the first option when pressing Up",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: includeInputInList",
+      "fullTitle": "<Autocomplete /> listbox wrapping behavior prop: includeInputInList considers the textbox the predessor of the first option when pressing Up",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 19
+    },
+    {
+      "title": "considers the textbox the successor of the last option when pressing Down",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: includeInputInList",
+      "fullTitle": "<Autocomplete /> listbox wrapping behavior prop: includeInputInList considers the textbox the successor of the last option when pressing Down",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 18
+    },
+    {
+      "title": "keeps focus on the first item if focus is on the first item and pressing Up",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: disableListWrap",
+      "fullTitle": "<Autocomplete /> listbox wrapping behavior prop: disableListWrap keeps focus on the first item if focus is on the first item and pressing Up",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 21
+    },
+    {
+      "title": "focuses the last item when pressing Up when no option is active",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: disableListWrap",
+      "fullTitle": "<Autocomplete /> listbox wrapping behavior prop: disableListWrap focuses the last item when pressing Up when no option is active",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 19
+    },
+    {
+      "title": "keeps focus on the last item if focus is on the last item and pressing Down",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: disableListWrap",
+      "fullTitle": "<Autocomplete /> listbox wrapping behavior prop: disableListWrap keeps focus on the last item if focus is on the last item and pressing Down",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 17
+    },
+    {
+      "title": "should disable the input",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: disabled",
+      "fullTitle": "<Autocomplete /> prop: disabled should disable the input",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 6
+    },
+    {
+      "title": "should disable the popup button",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: disabled",
+      "fullTitle": "<Autocomplete /> prop: disabled should disable the popup button",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 5
+    },
+    {
+      "title": "should not render the clear button",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: disabled",
+      "fullTitle": "<Autocomplete /> prop: disabled should not render the clear button",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 3
+    },
+    {
+      "title": "should not apply the hasClearIcon class",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: disabled",
+      "fullTitle": "<Autocomplete /> prop: disabled should not apply the hasClearIcon class",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 4
+    },
+    {
+      "title": "should not render the clear button",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: disableClearable",
+      "fullTitle": "<Autocomplete /> prop: disableClearable should not render the clear button",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 3
+    },
+    {
+      "title": "warn if getOptionLabel do not return a string",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "warnings",
+      "fullTitle": "<Autocomplete /> warnings warn if getOptionLabel do not return a string",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 18
+    },
+    {
+      "title": "warn if getOptionSelected match multiple values for a given option",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "warnings",
+      "fullTitle": "<Autocomplete /> warnings warn if getOptionSelected match multiple values for a given option",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 43
+    },
+    {
+      "title": "warn if value does not exist in options list",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "warnings",
+      "fullTitle": "<Autocomplete /> warnings warn if value does not exist in options list",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 9
+    },
+    {
+      "title": "warn if groups options are not sorted",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "warnings",
+      "fullTitle": "<Autocomplete /> warnings warn if groups options are not sorted",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 35
+    },
+    {
+      "title": "should keep focus on selected option and not reset to top option when options updated",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: options",
+      "fullTitle": "<Autocomplete /> prop: options should keep focus on selected option and not reset to top option when options updated",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 102
+    },
+    {
+      "title": "should not select undefined",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: options",
+      "fullTitle": "<Autocomplete /> prop: options should not select undefined",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 23
+    },
+    {
+      "title": "should work if options are the default data structure",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: options",
+      "fullTitle": "<Autocomplete /> prop: options should work if options are the default data structure",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 18
+    },
+    {
+      "title": "should display a 'no options' message if no options are available",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: options",
+      "fullTitle": "<Autocomplete /> prop: options should display a 'no options' message if no options are available",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 17
+    },
+    {
+      "title": "select a single value when enter is pressed",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "enter",
+      "fullTitle": "<Autocomplete /> enter select a single value when enter is pressed",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 21
+    },
+    {
+      "title": "select multiple value when enter is pressed",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "enter",
+      "fullTitle": "<Autocomplete /> enter select multiple value when enter is pressed",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 25
+    },
+    {
+      "title": "add a completion string",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: autoComplete",
+      "fullTitle": "<Autocomplete /> prop: autoComplete add a completion string",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 67
+    },
+    {
+      "title": "when `openOnFocus` toggles if empty",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "click input",
+      "fullTitle": "<Autocomplete /> click input when `openOnFocus` toggles if empty",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 22
+    },
+    {
+      "title": "selects all the first time",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "click input",
+      "fullTitle": "<Autocomplete /> click input selects all the first time",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 16
+    },
+    {
+      "title": "should focus the input when clicking on the open action",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "click input",
+      "fullTitle": "<Autocomplete /> click input should focus the input when clicking on the open action",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 29
+    },
+    {
+      "title": "should mantain list box open clicking on input when it is not empty",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "click input",
+      "fullTitle": "<Autocomplete /> click input should mantain list box open clicking on input when it is not empty",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 34
+    },
+    {
+      "title": "should not toggle list box",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "click input",
+      "fullTitle": "<Autocomplete /> click input should not toggle list box",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 19
+    },
+    {
+      "title": "controls the input value",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "controlled",
+      "fullTitle": "<Autocomplete /> controlled controls the input value",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 19
+    },
+    {
+      "title": "should fire the input change event before the change event",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "controlled",
+      "fullTitle": "<Autocomplete /> controlled should fire the input change event before the change event",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 36
+    },
+    {
+      "title": "should ignore object keys by default",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: filterOptions",
+      "fullTitle": "<Autocomplete /> prop: filterOptions should ignore object keys by default",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 60
+    },
+    {
+      "title": "limits the amount of rendered options when `limit` is set in `createFilterOptions`",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: filterOptions",
+      "fullTitle": "<Autocomplete /> prop: filterOptions limits the amount of rendered options when `limit` is set in `createFilterOptions`",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 15
+    },
+    {
+      "title": "does not limit the amount of rendered options when `limit` is not set in `createFilterOptions`",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: filterOptions",
+      "fullTitle": "<Autocomplete /> prop: filterOptions does not limit the amount of rendered options when `limit` is not set in `createFilterOptions`",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 16
+    },
+    {
+      "title": "pressing twice enter should not call onChange listener twice",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: freeSolo",
+      "fullTitle": "<Autocomplete /> prop: freeSolo pressing twice enter should not call onChange listener twice",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 62
+    },
+    {
+      "title": "should not delete exiting tag when try to add it twice",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: freeSolo",
+      "fullTitle": "<Autocomplete /> prop: freeSolo should not delete exiting tag when try to add it twice",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 42
+    },
+    {
+      "title": "should not fire change event until the IME is confirmed",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: freeSolo",
+      "fullTitle": "<Autocomplete /> prop: freeSolo should not fire change event until the IME is confirmed",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 22
+    },
+    {
+      "title": "provides a reason and details on option creation",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: onChange",
+      "fullTitle": "<Autocomplete /> prop: onChange provides a reason and details on option creation",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 23
+    },
+    {
+      "title": "provides a reason and details on option selection",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: onChange",
+      "fullTitle": "<Autocomplete /> prop: onChange provides a reason and details on option selection",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 34
+    },
+    {
+      "title": "provides a reason and details on option removing",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: onChange",
+      "fullTitle": "<Autocomplete /> prop: onChange provides a reason and details on option removing",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 14
+    },
+    {
+      "title": "provides a reason and details on blur",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: onChange",
+      "fullTitle": "<Autocomplete /> prop: onChange provides a reason and details on blur",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 34
+    },
+    {
+      "title": "provides a reason and details on clear",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: onChange",
+      "fullTitle": "<Autocomplete /> prop: onChange provides a reason and details on clear",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 14
+    },
+    {
+      "title": "provides a reason on input change",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: onInputChange",
+      "fullTitle": "<Autocomplete /> prop: onInputChange provides a reason on input change",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 25
+    },
+    {
+      "title": "provides a reason on select reset",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: onInputChange",
+      "fullTitle": "<Autocomplete /> prop: onInputChange provides a reason on select reset",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 19
+    },
+    {
+      "title": "[blurOnSelect=true] should blur the input when clicking or touching options",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: blurOnSelect",
+      "fullTitle": "<Autocomplete /> prop: blurOnSelect [blurOnSelect=true] should blur the input when clicking or touching options",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 38
+    },
+    {
+      "title": "[blurOnSelect=\"touch\"] should only blur the input when an option is touched",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: blurOnSelect",
+      "fullTitle": "<Autocomplete /> prop: blurOnSelect [blurOnSelect=\"touch\"] should only blur the input when an option is touched",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 46
+    },
+    {
+      "title": "[blurOnSelect=\"mouse\"] should only blur the input when an option is clicked",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: blurOnSelect",
+      "fullTitle": "<Autocomplete /> prop: blurOnSelect [blurOnSelect=\"mouse\"] should only blur the input when an option is clicked",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 36
+    },
+    {
+      "title": "is considered for falsy values when filtering the list of options",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: getOptionLabel",
+      "fullTitle": "<Autocomplete /> prop: getOptionLabel is considered for falsy values when filtering the list of options",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 14
+    },
+    {
+      "title": "is not considered for nullish values when filtering the list of options",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: getOptionLabel",
+      "fullTitle": "<Autocomplete /> prop: getOptionLabel is not considered for nullish values when filtering the list of options",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 14
+    },
+    {
+      "title": "should have the fullWidth class",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: fullWidth",
+      "fullTitle": "<Autocomplete /> prop: fullWidth should have the fullWidth class",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 5
+    },
+    {
+      "title": "should trigger event when default value is passed",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: onHighlightChange",
+      "fullTitle": "<Autocomplete /> prop: onHighlightChange should trigger event when default value is passed",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 17
+    },
+    {
+      "title": "should support keyboard event",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: onHighlightChange",
+      "fullTitle": "<Autocomplete /> prop: onHighlightChange should support keyboard event",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 17
+    },
+    {
+      "title": "should support mouse event",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: onHighlightChange",
+      "fullTitle": "<Autocomplete /> prop: onHighlightChange should support mouse event",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 18
+    },
+    {
+      "title": "should pass to onHighlightChange the correct value after filtering",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "prop: onHighlightChange",
+      "fullTitle": "<Autocomplete /> prop: onHighlightChange should pass to onHighlightChange the correct value after filtering",
+      "functionName": "anonymous",
+      "status": "passed",
+      "duration": 18
+    }
+  ],
+  "failures": [
+    {
+      "title": "when closed",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "WAI-ARIA conforming markup",
+      "fullTitle": "<Autocomplete /> WAI-ARIA conforming markup when closed",
+      "functionName": "anonymous",
+      "status": "failed",
+      "duration": 11,
+      "error": {
+        "message": "expected \n\u001b[36m<button\u001b[39m\n  \u001b[33maria-label\u001b[39m=\u001b[32m\"Clear\"\u001b[39m\n  \u001b[33mclass\u001b[39m=\u001b[32m\"MuiButtonBase-root MuiIconButton-root MuiAutocomplete-clearIndicator\"\u001b[39m\n  \u001b[33mtabindex\u001b[39m=\u001b[32m\"-1\"\u001b[39m\n  \u001b[33mtitle\u001b[39m=\u001b[32m\"Clear\"\u001b[39m\n  \u001b[33mtype\u001b[39m=\u001b[32m\"button\"\u001b[39m\n\u001b[36m>\u001b[39m\n  \u001b[36m<span\u001b[39m …\u001b[36m />\u001b[39m\n  \u001b[36m<span\u001b[39m …\u001b[36m />\u001b[39m\n\u001b[36m</button>\u001b[39m to have accessible name 'Open' but got 'Clear' instead.",
+        "stack": "AssertionError: expected \n\u001b[36m<button\u001b[39m\n  \u001b[33maria-label\u001b[39m=\u001b[32m\"Clear\"\u001b[39m\n  \u001b[33mclass\u001b[39m=\u001b[32m\"MuiButtonBase-root MuiIconButton-root MuiAutocomplete-clearIndicator\"\u001b[39m\n  \u001b[33mtabindex\u001b[39m=\u001b[32m\"-1\"\u001b[39m\n  \u001b[33mtitle\u001b[39m=\u001b[32m\"Clear\"\u001b[39m\n  \u001b[33mtype\u001b[39m=\u001b[32m\"button\"\u001b[39m\n\u001b[36m>\u001b[39m\n  \u001b[36m<span\u001b[39m …\u001b[36m />\u001b[39m\n  \u001b[36m<span\u001b[39m …\u001b[36m />\u001b[39m\n\u001b[36m</button>\u001b[39m to have accessible name 'Open' but got 'Clear' instead.\n    at Context.<anonymous> (packages/material-ui/src/Autocomplete/Autocomplete.test.js:648:26)\n    at processImmediate (node:internal/timers:471:21)"
+      }
+    },
+    {
+      "title": "when open",
+      "file": "packages/material-ui/src/Autocomplete/Autocomplete.test.js",
+      "suite": "WAI-ARIA conforming markup",
+      "fullTitle": "<Autocomplete /> WAI-ARIA conforming markup when open",
+      "functionName": "anonymous",
+      "status": "failed",
+      "duration": 24,
+      "error": {
+        "message": "expected \n\u001b[36m<button\u001b[39m\n  \u001b[33maria-label\u001b[39m=\u001b[32m\"Clear\"\u001b[39m\n  \u001b[33mclass\u001b[39m=\u001b[32m\"MuiButtonBase-root MuiIconButton-root MuiAutocomplete-clearIndicator\"\u001b[39m\n  \u001b[33mtabindex\u001b[39m=\u001b[32m\"-1\"\u001b[39m\n  \u001b[33mtitle\u001b[39m=\u001b[32m\"Clear\"\u001b[39m\n  \u001b[33mtype\u001b[39m=\u001b[32m\"button\"\u001b[39m\n\u001b[36m>\u001b[39m\n  \u001b[36m<span\u001b[39m …\u001b[36m />\u001b[39m\n  \u001b[36m<span\u001b[39m …\u001b[36m />\u001b[39m\n\u001b[36m</button>\u001b[39m to have accessible name 'Close' but got 'Clear' instead.",
+        "stack": "AssertionError: expected \n\u001b[36m<button\u001b[39m\n  \u001b[33maria-label\u001b[39m=\u001b[32m\"Clear\"\u001b[39m\n  \u001b[33mclass\u001b[39m=\u001b[32m\"MuiButtonBase-root MuiIconButton-root MuiAutocomplete-clearIndicator\"\u001b[39m\n  \u001b[33mtabindex\u001b[39m=\u001b[32m\"-1\"\u001b[39m\n  \u001b[33mtitle\u001b[39m=\u001b[32m\"Clear\"\u001b[39m\n  \u001b[33mtype\u001b[39m=\u001b[32m\"button\"\u001b[39m\n\u001b[36m>\u001b[39m\n  \u001b[36m<span\u001b[39m …\u001b[36m />\u001b[39m\n  \u001b[36m<span\u001b[39m …\u001b[36m />\u001b[39m\n\u001b[36m</button>\u001b[39m to have accessible name 'Close' but got 'Clear' instead.\n    at Context.<anonymous> (packages/material-ui/src/Autocomplete/Autocomplete.test.js:685:26)\n    at processImmediate (node:internal/timers:471:21)"
+      }
+    }
+  ]
+}
+info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.
+
+Container exited with status code: 2
+Container exited with status code: 2

@@ -1,0 +1,75 @@
+{
+  "arm": "bare",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "Update the SvgIcon component so children such as a <defs> element (e.g. a linearGradient) supplied by the caller are rendered inside the <svg> alongside the icon's own content, instead of being dropped. Make the children prop optional where needed and update its propTypes doc.",
+        "scope": [
+          "packages/material-ui/src/SvgIcon/SvgIcon.js"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "Update the TypeScript typings for SvgIcon so children is optional and documented as extra nodes (such as defs) rendered inside the svg.",
+        "scope": [
+          "packages/material-ui/src/SvgIcon/SvgIcon.d.ts"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "dafd25ba-a972-4067-bb00-f8ba8eca639c",
+          "costUsd": 0.035888199999999995,
+          "wallMs": 19672,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "29287f86-b90b-4a37-b5fc-d578ad644074",
+          "costUsd": 0.035752700000000005,
+          "wallMs": 18118,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "95074c06-436d-4634-ab1f-af480cf0a9fa",
+          "costUsd": 0.0216132,
+          "wallMs": 17622,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 0.0932541
+}

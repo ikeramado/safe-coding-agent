@@ -1,0 +1,26 @@
+diff --git a/packages/material-ui/src/useAutocomplete/useAutocomplete.js b/packages/material-ui/src/useAutocomplete/useAutocomplete.js
+index 52d559872..a722fb46e 100644
+--- a/packages/material-ui/src/useAutocomplete/useAutocomplete.js
++++ b/packages/material-ui/src/useAutocomplete/useAutocomplete.js
+@@ -880,9 +880,20 @@ export default function useAutocomplete(props) {
+   };
+ 
+   // Focus the input when interacting with the combobox
+-  const handleClick = () => {
++  const handleClick = (event) => {
+     inputRef.current.focus();
+ 
++    // Clicking the empty area around the input (not the input, buttons or chips) toggles the popup.
++    const target = event && event.target;
++    if (
++      target &&
++      target !== inputRef.current &&
++      target.closest &&
++      !target.closest('button, [role="button"], input, label')
++    ) {
++      handlePopupIndicator(event);
++    }
++
+     if (
+       selectOnFocus &&
+       firstFocus.current &&

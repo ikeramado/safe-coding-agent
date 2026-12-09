@@ -1,0 +1,19 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "In SvgIcon.js, make sure children passed to SvgIcon (such as a <defs> element) are rendered inside the <svg> alongside the icon content. Keep the title element and the existing prop handling. Make children optional in propTypes if that fits, since icons made by a wrapper supply their own path.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update the SvgIcon TypeScript declarations so children are typed as an optional ReactNode that can be passed to the component. Also update the generated API docs for SvgIcon so the children description matches the code.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.d.ts",
+        "docs/src/pages/api/svg-icon.md"
+      ]
+    }
+  ]
+}

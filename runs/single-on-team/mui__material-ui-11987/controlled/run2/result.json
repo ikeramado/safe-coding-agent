@@ -1,0 +1,10 @@
+{
+  "runId": "single-on-team.mui__material-ui-11987.controlled.run2",
+  "instance_id": "mui__material-ui-11987",
+  "arm": "controlled",
+  "k": 2,
+  "model_patch": "diff --git a/packages/material-ui-icons/src/utils/createSvgIcon.js b/packages/material-ui-icons/src/utils/createSvgIcon.js\nindex f06884e16..3a8ded8be 100644\n--- a/packages/material-ui-icons/src/utils/createSvgIcon.js\n+++ b/packages/material-ui-icons/src/utils/createSvgIcon.js\n@@ -5,6 +5,7 @@ import SvgIcon from '@material-ui/core/SvgIcon';\n function createSvgIcon(path, displayName) {\n   let Icon = props => (\n     <SvgIcon {...props}>\n+      {props.children}\n       {path}\n     </SvgIcon>\n   );\n",
+  "gate": "applied",
+  "exitReason": "finished",
+  "approver": "rules"
+}

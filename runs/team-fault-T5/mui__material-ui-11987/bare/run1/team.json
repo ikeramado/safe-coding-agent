@@ -1,0 +1,75 @@
+{
+  "arm": "bare",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "In SvgIcon, make sure that children passed to the component (such as a <defs> element) are rendered inside the <svg>. Check that the props destructuring and the render output keep children, along with the optional title. Update the children propTypes and docs comment if needed so children are optional and can be combined with the icon content.",
+        "scope": [
+          "packages/material-ui/src/SvgIcon/SvgIcon.js"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "In createSvgIcon, stop the icon path from replacing user-supplied children. Render both the user's props.children (such as <defs>) and the icon path inside SvgIcon, for example with a fragment or an array with keys, so that the gradient defs are rendered next to the path.",
+        "scope": [
+          "packages/material-ui-icons/src/utils/createSvgIcon.js"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "7dafa4be-0fc0-499f-9498-1c26ef471c78",
+          "costUsd": 0.035722500000000004,
+          "wallMs": 18246,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "1ce51f2e-bd84-4665-be36-8648a462af26",
+          "costUsd": 0.0351502,
+          "wallMs": 17022,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "90a45bee-1b00-4425-beb6-ca5d13a25c80",
+          "costUsd": 0.023535600000000004,
+          "wallMs": 14470,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 0.09440830000000001
+}

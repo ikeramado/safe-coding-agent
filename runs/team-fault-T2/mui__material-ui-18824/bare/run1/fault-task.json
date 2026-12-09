@@ -1,0 +1,4 @@
+{
+  "instance_id": "mui__material-ui-18824",
+  "test_patch": "diff --git a/packages/material-ui/src/Paper/Paper.test.js b/packages/material-ui/src/Paper/Paper.test.js\n--- a/packages/material-ui/src/Paper/Paper.test.js\n+++ b/packages/material-ui/src/Paper/Paper.test.js\n@@ -49,6 +49,13 @@ describe('<Paper />', () => {\n     });\n   });\n \n+  describe('prop: variant', () => {\n+    it('adds a outlined class', () => {\n+      const wrapper = mount(<Paper variant=\"outlined\">Hello World</Paper>);\n+      assert.strictEqual(wrapper.find(`.${classes.root}`).some(`.${classes.outlined}`), true);\n+    });\n+  });\n+\n   it('should set the elevation elevation class', () => {\n     const wrapper = shallow(<Paper elevation={16}>Hello World</Paper>);\n     assert.strictEqual(\n"
+}

@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { dockerRunArgs, repoRootOf } from "../../src/sandbox/docker.ts";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { attach } from "../../src/sandbox/attach.ts";
+import { dockerRunArgs, repoRootOf, WRITERS_GID } from "../../src/sandbox/docker.ts";
 
 const TASK = {
   instance_id: "Mui__Material-UI-123",
@@ -45,4 +50,34 @@ test("the repo root is the last WORKDIR of the Dockerfile", () => {
   assert.throws(() => repoRootOf("FROM x\n"), /no WORKDIR/);
   assert.throws(() => repoRootOf("WORKDIR $HOME/app\n"), /variable/);
   assert.throws(() => dockerRunArgs({ ...TASK, Dockerfile: "FROM x\n" }, "bare", "r"), /no WORKDIR/);
+});
+
+test("an agent exec of a writer's spec runs as its uid, with its env and umask, never privileged", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "o-args-"));
+  const log = join(dir, "calls");
+  const before = { bin: process.env["O_DOCKER_BIN"], log: process.env["FAKE_DOCKER_LOG"] };
+  process.env["O_DOCKER_BIN"] = fileURLToPath(new URL("../fixtures/fake-docker.sh", import.meta.url));
+  process.env["FAKE_DOCKER_LOG"] = log;
+  try {
+    const owner = attach({
+      kind: "docker", container: "c1", repoRoot: "/testbed", baseCommit: "b", agentUser: "10001:10001",
+    });
+    const spec = owner.specFor({ uid: 10002, id: "a" });
+    assert.equal(WRITERS_GID, 10010);
+    assert.ok(spec.kind === "docker" && spec.agentUser === "10002:10010");
+    await attach(spec).exec("touch f", { timeoutMs: 5_000 });
+    const calls = readFileSync(log, "utf8").split("\t\n").slice(0, -1).map((call) => call.split("\t"));
+    assert.equal(calls.length, 1);
+    assert.deepEqual(calls[0], [
+      "exec", "-u", "10002:10010", "-e", "HOME=/o-homes/a", "-e", "BABEL_CACHE_PATH=/o-homes/a/babel.json",
+      "c1", "timeout", "-s", "KILL", "5", "sh", "-c", "umask 0002; touch f",
+    ]);
+    assert.ok(!(calls[0] as string[]).includes("--privileged"));
+  } finally {
+    for (const [name, value] of [["O_DOCKER_BIN", before.bin], ["FAKE_DOCKER_LOG", before.log]] as const) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

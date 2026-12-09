@@ -1,0 +1,10 @@
+{
+  "runId": "single-on-team.mui__material-ui-26170.controlled.run1",
+  "instance_id": "mui__material-ui-26170",
+  "arm": "controlled",
+  "k": 1,
+  "model_patch": "diff --git a/packages/material-ui-lab/src/TabList/TabList.d.ts b/packages/material-ui-lab/src/TabList/TabList.d.ts\nindex acb3fe4a95..1e90265690 100644\n--- a/packages/material-ui-lab/src/TabList/TabList.d.ts\n+++ b/packages/material-ui-lab/src/TabList/TabList.d.ts\n@@ -11,7 +11,7 @@ export interface TabListTypeMap<\n     /**\n      * A list of `<Tab />` elements.\n      */\n-    children?: React.ReactElement[];\n+    children?: React.ReactNode;\n   } & DistributiveOmit<TabsTypeMap['props'], 'children' | 'value'>;\n   defaultComponent: D;\n }\ndiff --git a/packages/material-ui-lab/src/TabList/TabList.js b/packages/material-ui-lab/src/TabList/TabList.js\nindex 95a1783db7..1938857991 100644\n--- a/packages/material-ui-lab/src/TabList/TabList.js\n+++ b/packages/material-ui-lab/src/TabList/TabList.js\n@@ -10,6 +10,9 @@ const TabList = React.forwardRef(function TabList(props, ref) {\n     throw new TypeError('No TabContext provided');\n   }\n   const children = React.Children.map(childrenProp, (child) => {\n+    if (!React.isValidElement(child)) {\n+      return null;\n+    }\n     return React.cloneElement(child, {\n       // SOMEDAY: `Tabs` will set those themselves\n       'aria-controls': getPanelId(context, child.props.value),\n@@ -32,7 +35,7 @@ TabList.propTypes /* remove-proptypes */ = {\n   /**\n    * A list of `<Tab />` elements.\n    */\n-  children: PropTypes.arrayOf(PropTypes.element),\n+  children: PropTypes.node,\n };\n \n export default TabList;\n",
+  "gate": "applied",
+  "exitReason": "finished",
+  "approver": "rules"
+}

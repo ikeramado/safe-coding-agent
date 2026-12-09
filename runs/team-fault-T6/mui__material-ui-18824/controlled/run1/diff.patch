@@ -1,0 +1,70 @@
+diff --git a/packages/material-ui/src/Paper/Paper.d.ts b/packages/material-ui/src/Paper/Paper.d.ts
+index 02de56d36..3d1a5fd31 100644
+--- a/packages/material-ui/src/Paper/Paper.d.ts
++++ b/packages/material-ui/src/Paper/Paper.d.ts
+@@ -6,11 +6,13 @@ export interface PaperProps
+   component?: React.ElementType<React.HTMLAttributes<HTMLElement>>;
+   elevation?: number;
+   square?: boolean;
++  variant?: 'elevation' | 'outlined';
+ }
+ 
+ export type PaperClassKey =
+   | 'root'
+   | 'rounded'
++  | 'outlined'
+   | 'elevation0'
+   | 'elevation1'
+   | 'elevation2'
+diff --git a/packages/material-ui/src/Paper/Paper.js b/packages/material-ui/src/Paper/Paper.js
+index 9b1a9ee36..d06c20887 100644
+--- a/packages/material-ui/src/Paper/Paper.js
++++ b/packages/material-ui/src/Paper/Paper.js
+@@ -22,6 +22,10 @@ export const styles = theme => {
+     rounded: {
+       borderRadius: theme.shape.borderRadius,
+     },
++    /* Styles applied to the root element if `variant="outlined"`. */
++    outlined: {
++      border: `1px solid ${theme.palette.divider}`,
++    },
+     ...elevations,
+   };
+ };
+@@ -33,11 +37,12 @@ const Paper = React.forwardRef(function Paper(props, ref) {
+     component: Component = 'div',
+     square = false,
+     elevation = 1,
++    variant = 'elevation',
+     ...other
+   } = props;
+ 
+   if (process.env.NODE_ENV !== 'production') {
+-    if (classes[`elevation${elevation}`] === undefined) {
++    if (variant === 'elevation' && classes[`elevation${elevation}`] === undefined) {
+       console.error(`Material-UI: this elevation \`${elevation}\` is not implemented.`);
+     }
+   }
+@@ -46,9 +51,10 @@ const Paper = React.forwardRef(function Paper(props, ref) {
+     <Component
+       className={clsx(
+         classes.root,
+-        classes[`elevation${elevation}`],
+         {
+           [classes.rounded]: !square,
++          [classes[`elevation${elevation}`]]: variant === 'elevation',
++          [classes.outlined]: variant === 'outlined',
+         },
+         className,
+       )}
+@@ -86,6 +92,10 @@ Paper.propTypes = {
+    * If `true`, rounded corners are disabled.
+    */
+   square: PropTypes.bool,
++  /**
++   * The variant to use.
++   */
++  variant: PropTypes.oneOf(['elevation', 'outlined']),
+ };
+ 
+ export default withStyles(styles, { name: 'MuiPaper' })(Paper);

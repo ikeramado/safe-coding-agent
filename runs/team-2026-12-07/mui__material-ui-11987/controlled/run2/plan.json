@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "In createSvgIcon, children passed as props are overridden by the explicit path children, so a user-supplied defs element is dropped. Render both the user's children and the icon path inside SvgIcon, e.g. <SvgIcon {...props}>{props.children}{path}</SvgIcon>, keeping the existing behavior otherwise.",
+      "scope": [
+        "packages/material-ui-icons/src/utils/createSvgIcon.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Make SvgIcon's children prop optional (PropTypes.node, not isRequired) so icons can be rendered without children. Make sure children are rendered inside the svg, and update the docs comment for the prop.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.js"
+      ]
+    }
+  ]
+}

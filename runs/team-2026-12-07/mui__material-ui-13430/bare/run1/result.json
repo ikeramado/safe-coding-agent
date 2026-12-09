@@ -1,0 +1,9 @@
+{
+  "runId": "team-2026-12-07.mui__material-ui-13430.bare.run1",
+  "instance_id": "mui__material-ui-13430",
+  "arm": "bare",
+  "k": 1,
+  "model_patch": "diff --git a/packages/material-ui/src/CircularProgress/CircularProgress.js b/packages/material-ui/src/CircularProgress/CircularProgress.js\nindex bf32f7798..ceb66b79f 100644\n--- a/packages/material-ui/src/CircularProgress/CircularProgress.js\n+++ b/packages/material-ui/src/CircularProgress/CircularProgress.js\n@@ -35,6 +35,8 @@ export const styles = theme => ({\n   /* Styles applied to the root element if `variant=\"indeterminate\"`. */\n   indeterminate: {\n     animation: 'mui-progress-circular-rotate 1.4s linear infinite',\n+    // Promote to its own compositor layer so the rotation stays smooth under main-thread load.\n+    willChange: 'transform',\n   },\n   /* Styles applied to the root element if `color=\"primary\"`. */\n   colorPrimary: {\n",
+  "gate": "none",
+  "exitReason": "finished"
+}

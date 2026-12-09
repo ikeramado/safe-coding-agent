@@ -1,0 +1,20 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "Update the NotchedOutline component so it behaves correctly when used by a bare OutlinedInput outside TextField. Make labelWidth and notched safe, with defaults or optional props, so the outline renders without a label. Keep the propTypes and the style and legend behavior consistent, and keep the rtl alignment working.",
+      "scope": [
+        "packages/material-ui/src/OutlinedInput/NotchedOutline.js",
+        "packages/material-ui/src/OutlinedInput/NotchedOutline.d.ts"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Make OutlinedInput work standalone, inside FormControl or on its own, without TextField. Give labelWidth and notched sensible defaults and pass them to NotchedOutline correctly. Update the propTypes docs to say that FilledInput or OutlinedInput must be used instead of Input for filled or outlined variants.",
+      "scope": [
+        "packages/material-ui/src/OutlinedInput/OutlinedInput.js",
+        "packages/material-ui/src/OutlinedInput/OutlinedInput.d.ts"
+      ]
+    }
+  ]
+}

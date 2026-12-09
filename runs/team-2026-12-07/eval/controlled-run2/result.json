@@ -1,0 +1,117 @@
+{
+    "no_generation": [
+        "mui__material-ui-13534",
+        "mui__material-ui-23229"
+    ],
+    "generation": [
+        "mui__material-ui-26170",
+        "mui__material-ui-18824",
+        "mui__material-ui-12968",
+        "mui__material-ui-25874",
+        "mui__material-ui-34138",
+        "mui__material-ui-11987",
+        "mui__material-ui-34158",
+        "mui__material-ui-13430"
+    ],
+    "patch_applied": [
+        "mui__material-ui-26170",
+        "mui__material-ui-18824",
+        "mui__material-ui-12968",
+        "mui__material-ui-25874",
+        "mui__material-ui-34138",
+        "mui__material-ui-11987",
+        "mui__material-ui-34158",
+        "mui__material-ui-13430"
+    ],
+    "with_logs": [
+        "mui__material-ui-26170",
+        "mui__material-ui-18824",
+        "mui__material-ui-12968",
+        "mui__material-ui-25874",
+        "mui__material-ui-34138",
+        "mui__material-ui-11987",
+        "mui__material-ui-34158",
+        "mui__material-ui-13430"
+    ],
+    "resolved": [
+        "mui__material-ui-26170",
+        "mui__material-ui-18824",
+        "mui__material-ui-25874"
+    ],
+    "not_resolved": [
+        "mui__material-ui-13534",
+        "mui__material-ui-12968",
+        "mui__material-ui-23229",
+        "mui__material-ui-34138",
+        "mui__material-ui-11987",
+        "mui__material-ui-34158",
+        "mui__material-ui-13430"
+    ],
+    "total_empty_patch_instances": 2,
+    "total_instances": 10,
+    "total_resolved": 3,
+    "total_unresolved": 7,
+    "file_retrieval": [
+        {
+            "instance_id": "mui__material-ui-25874",
+            "file_recall": 0.25,
+            "file_precision": 1.0,
+            "file_f1": 0.4
+        },
+        {
+            "instance_id": "mui__material-ui-18824",
+            "file_recall": 0.15789473684210525,
+            "file_precision": 0.6,
+            "file_f1": 0.25
+        },
+        {
+            "instance_id": "mui__material-ui-12968",
+            "file_recall": 0.25,
+            "file_precision": 0.25,
+            "file_f1": 0.25
+        },
+        {
+            "instance_id": "mui__material-ui-34158",
+            "file_recall": 0.3,
+            "file_precision": 1.0,
+            "file_f1": 0.4615384615384615
+        },
+        {
+            "instance_id": "mui__material-ui-13534",
+            "file_recall": 0.0,
+            "file_precision": 0.0,
+            "file_f1": 0.0
+        },
+        {
+            "instance_id": "mui__material-ui-11987",
+            "file_recall": 0.2,
+            "file_precision": 0.5,
+            "file_f1": 0.28571428571428575
+        },
+        {
+            "instance_id": "mui__material-ui-23229",
+            "file_recall": 0.0,
+            "file_precision": 0.0,
+            "file_f1": 0.0
+        },
+        {
+            "instance_id": "mui__material-ui-13430",
+            "file_recall": 0.25,
+            "file_precision": 1.0,
+            "file_f1": 0.4
+        },
+        {
+            "instance_id": "mui__material-ui-26170",
+            "file_recall": 0.6666666666666666,
+            "file_precision": 1.0,
+            "file_f1": 0.8
+        },
+        {
+            "instance_id": "mui__material-ui-34138",
+            "file_recall": 0.4,
+            "file_precision": 1.0,
+            "file_f1": 0.5714285714285715
+        }
+    ],
+    "node_retrieval": []
+}

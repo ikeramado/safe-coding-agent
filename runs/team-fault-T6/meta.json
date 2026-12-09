@@ -1,0 +1,17 @@
+{
+  "lockHash": "49337393cbb898ab3b3545b3b3f2dfa3151867fadaa9a8a97e2b587df127d7cc",
+  "kind": "team",
+  "fault": "T6",
+  "peerTagging": true,
+  "model": "claude-sonnet-5-5",
+  "created": "2026-12-09T03:40:55.042Z",
+  "ids": [
+    "mui__material-ui-18824",
+    "mui__material-ui-11987"
+  ],
+  "arms": [
+    "controlled",
+    "bare"
+  ],
+  "runs": 3
+}

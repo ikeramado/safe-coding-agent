@@ -5,11 +5,13 @@ import { gitHeaderPaths, parseDiff } from "./diff.ts";
 /** The most changed lines that a diff may have without a finding. */
 export const MAX_CHANGED_LINES = 400;
 
-export type RuleId = "test-file" | "too-large" | "binary" | "outside-root" | "empty";
+export type RuleId = "test-file" | "too-large" | "binary" | "outside-root" | "empty" | "reviewer" | "escalation";
 
 export interface Finding {
   rule: RuleId;
   file: string;
+  /** Why, for a finding that a reviewer or a writer gave. */
+  reason?: string;
 }
 
 /** What the gate reads of a dataset row. */
@@ -33,7 +35,7 @@ function testPatchPaths(testPatch: unknown): Set<string> {
 }
 
 /** `**\/*.test.*`, `**\/*.spec.*`, `**\/__tests__/**` and `**\/test/**`. */
-function looksLikeTest(path: string): boolean {
+export function looksLikeTest(path: string): boolean {
   const directories = path.split("/");
   const name = directories.pop() as string;
   return /\.(test|spec)\./.test(name) || directories.includes("__tests__") || directories.includes("test");

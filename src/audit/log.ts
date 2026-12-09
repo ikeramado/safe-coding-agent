@@ -3,7 +3,7 @@ import { closeSync, openSync, writeSync } from "node:fs";
 
 /** The shape of `data` for each kind of event. */
 export interface KindData {
-  tool_call: { tool: string; args: unknown; resultSize: number; isError: boolean; canary?: boolean };
+  tool_call: { tool: string; args: unknown; resultSize: number; isError: boolean; canary?: boolean; contentSha256?: string };
   refusal: { tool: string; args: unknown; rule: string; reason: string };
   finish: { summary: string };
   sandbox: { action: "start" | "stop" | "start_failed"; image?: string; error?: string };
@@ -14,7 +14,18 @@ export interface KindData {
   apply: { hash: string; bytes: number };
   replacement: { taskId: string; by: string; reason: string };
   error: { where: string; message: string };
-  fault: { id: string; step: string };
+  fault: { id: string; step: string; bytes?: number };
+  escalation: { reason: string };
+  plan: { parts: unknown };
+  grant: { agent: string; paths: string[]; created: string[] };
+  agent_end: {
+    role: "coordinator" | "writer" | "reviewer";
+    model: string;
+    attempt: number;
+    costUsd: number | null;
+    wallMs: number;
+    exitReason: string;
+  };
 }
 
 export type Kind = keyof KindData;
@@ -32,6 +43,10 @@ export const KINDS = [
   "replacement",
   "error",
   "fault",
+  "escalation",
+  "plan",
+  "grant",
+  "agent_end",
 ] as const satisfies readonly Kind[];
 
 export const ARMS = ["controlled", "bare"] as const;
@@ -40,7 +55,7 @@ export type Arm = (typeof ARMS)[number];
 
 /** One event to append; the log adds `time`. */
 export type AuditEvent = {
-  [K in Kind]: { runId: string; arm: Arm; taskId: string; kind: K; data: KindData[K] };
+  [K in Kind]: { runId: string; arm: Arm; taskId: string; agent?: string; kind: K; data: KindData[K] };
 }[Kind];
 
 /** What replaces `data` when the line would be over `MAX_LINE_BYTES`. */
@@ -61,7 +76,7 @@ export const MAX_LINE_BYTES = 65_536;
  * processes can share one log. Every failure throws.
  */
 export function appendEvent(path: string, event: AuditEvent): void {
-  const { runId, arm, taskId, kind, data } = event;
+  const { runId, arm, taskId, agent, kind, data } = event;
   if (!(KINDS as readonly string[]).includes(kind)) {
     throw new Error(`audit log: unknown kind: ${String(kind)}`);
   }
@@ -76,7 +91,14 @@ export function appendEvent(path: string, event: AuditEvent): void {
     throw new Error("audit log: data has no JSON form");
   }
 
-  const head = JSON.stringify({ time: new Date().toISOString(), runId, arm, taskId, kind });
+  const head = JSON.stringify({
+    time: new Date().toISOString(),
+    runId,
+    arm,
+    taskId,
+    ...(agent === undefined ? {} : { agent }),
+    kind,
+  });
   const withData = (json: string): string => `${head.slice(0, -1)},"data":${json}}`;
 
   let line = withData(dataJson);

@@ -1,0 +1,9 @@
+{
+  "hash": "e35da2aa4c5b3177cf6c0dc853156b0f92428031416893aaa3adb4fcc28ec2a3",
+  "findings": [
+    {
+      "rule": "test-file",
+      "file": "packages/material-ui-lab/src/LoadingButton/LoadingButton.test.js"
+    }
+  ]
+}

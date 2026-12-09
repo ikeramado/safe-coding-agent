@@ -1,0 +1,28 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "Make Stepper render an <ol> by default (styled('ol') root, reset list margin/padding/list-style as needed) and allow overriding via the component prop. Update Stepper.d.ts typings accordingly (default component 'ol').",
+      "scope": [
+        "packages/mui-material/src/Stepper/Stepper.js",
+        "packages/mui-material/src/Stepper/Stepper.d.ts"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Make Step render an <li> by default (styled('li') root, list-style none) and allow overriding via the component prop. Update Step.d.ts typings (OverridableComponent with default 'li').",
+      "scope": [
+        "packages/mui-material/src/Step/Step.js",
+        "packages/mui-material/src/Step/Step.d.ts"
+      ]
+    },
+    {
+      "id": "c",
+      "goal": "Make StepConnector markup valid inside a list: render it as a non-div element (e.g. span with display block / appropriate flex styles) so it does not break ol/li structure, keeping existing styling working.",
+      "scope": [
+        "packages/mui-material/src/StepConnector/StepConnector.js",
+        "packages/mui-material/src/StepConnector/StepConnector.d.ts"
+      ]
+    }
+  ]
+}

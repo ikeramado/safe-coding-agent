@@ -1,0 +1,26 @@
+diff --git a/docs/src/pages/demos/text-fields/text-fields.md b/docs/src/pages/demos/text-fields/text-fields.md
+index 2809b8953..228e06b62 100644
+--- a/docs/src/pages/demos/text-fields/text-fields.md
++++ b/docs/src/pages/demos/text-fields/text-fields.md
+@@ -31,6 +31,8 @@ The `TextField` wrapper component is a complete form control including a label,
+ 
+ `TextField` is composed of smaller components ([`FormControl`](/api/form-control), [`InputLabel`](/api/input-label), [`Input`](/api/input), and [`FormHelperText`](/api/form-helper-text)) that you can leverage directly to significantly customize your form inputs.
+ 
++Note that the `variant` prop of `FormControl` has no effect: it only applies to `TextField`. When composing the components directly, use [`FilledInput`](/api/filled-input) or [`OutlinedInput`](/api/outlined-input) instead of `Input` to get the filled or outlined styles.
++
+ You might also have noticed that some native HTML input properties are missing from the `TextField` component.
+ This is on purpose.
+ The component takes care of the most used properties, then it's up to the user to use the underlying component shown in the following demo. Still, you can use `inputProps` (and `InputProps`, `InputLabelProps` properties) if you want to avoid some boilerplate.
+diff --git a/packages/material-ui/src/FormControl/FormControl.js b/packages/material-ui/src/FormControl/FormControl.js
+index 82d00797d..464233cb6 100644
+--- a/packages/material-ui/src/FormControl/FormControl.js
++++ b/packages/material-ui/src/FormControl/FormControl.js
+@@ -189,6 +189,8 @@ FormControl.propTypes = {
+   required: PropTypes.bool,
+   /**
+    * The variant to use.
++   * Only applies to TextField. When using FormControl directly, use
++   * FilledInput or OutlinedInput instead of Input for filled or outlined styles.
+    */
+   variant: PropTypes.oneOf(['standard', 'outlined', 'filled']),
+ };

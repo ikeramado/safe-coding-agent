@@ -1,0 +1,25 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "In Badge.js, add an `invisible` boolean prop (default false) that hides the badge. Add a `invisible` style class to the badge styles (e.g. scale(0) transform with a transition), apply it to the badge span when `invisible` is true, and also treat the badge as invisible when badgeContent is 0 and showZero is false or when it is null or empty. Add the propType with a doc comment, and add `invisible` to the `classes` documentation comment.",
+      "scope": [
+        "packages/material-ui/src/Badge/Badge.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update the TypeScript definitions in Badge.d.ts. Add `invisible?: boolean` to BadgeProps, and add `'invisible'` to the BadgeClassKey union so it matches the new style class.",
+      "scope": [
+        "packages/material-ui/src/Badge/Badge.d.ts"
+      ]
+    },
+    {
+      "id": "c",
+      "goal": "Update the API documentation for Badge. Add the `invisible` prop (bool, default false) to the props table, and add the `invisible` class to the CSS rule names list.",
+      "scope": [
+        "pages/api/badge.md"
+      ]
+    }
+  ]
+}

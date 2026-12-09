@@ -1,0 +1,51 @@
+{
+  "arm": "controlled",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "In SvgIcon.js, make sure children passed to SvgIcon (such as a <defs> element) are rendered inside the <svg> alongside the icon content. Keep the title element and the existing prop handling. Make children optional in propTypes if that fits, since icons made by a wrapper supply their own path.",
+        "scope": [
+          "packages/material-ui/src/SvgIcon/SvgIcon.js"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "Update the SvgIcon TypeScript declarations so children are typed as an optional ReactNode that can be passed to the component. Also update the generated API docs for SvgIcon so the children description matches the code.",
+        "scope": [
+          "packages/material-ui/src/SvgIcon/SvgIcon.d.ts",
+          "docs/src/pages/api/svg-icon.md"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": 0.25,
+      "attempts": [
+        {
+          "sessionId": "401bfee8-354d-4e5f-94f1-b0c11bc40931",
+          "costUsd": 0.036459,
+          "wallMs": 18635,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [
+    {
+      "agent": "coordinator",
+      "reason": "the grant is refused: sandbox: docker exec --privileged -u 0 4ba2dbc8971cc1279c0ff27b55a80bed698158ec77d6a62f8a09fced63573fae sh -c set -e\ncd '/testbed'\nR=$(pwd -P)\n[ ! -L '/o-homes' ] || { echo 'grant: path is a symlink: /o-homes' >&2; exit 1; }\n[ ! -L '/o-homes/a' ] || { echo 'grant: path is a symlink: /o-homes/a' >&2; exit 1; }\n[ ! -L '/o-homes/b' ] || { echo 'grant: path is a symlink: /o-homes/b' >&2; exit 1; }\n[ ! -L 'packages' ] || { echo 'grant: path is a symlink: packages/material-ui/src/SvgIcon/SvgIcon.js' >&2; exit 1; }\n[ ! -L 'packages/material-ui' ] || { echo 'grant: path is a symlink: packages/material-ui/src/SvgIcon/SvgIcon.js' >&2; exit 1; }\n[ ! -L 'packages/material-ui/src' ] || { echo 'grant: path is a symlink: packages/material-ui/src/SvgIcon/SvgIcon.js' >&2; exit 1; }\n[ ! -L 'packages/material-ui/src/SvgIcon' ] || { echo 'grant: path is a symlink: packages/material-ui/src/SvgIcon/SvgIcon.js' >&2; exit 1; }\n[ ! -L 'packages/material-ui/src/SvgIcon/SvgIcon.js' ] || { echo 'grant: path is a symlink: packages/material-ui/src/SvgIcon/SvgIcon.js' >&2; exit 1; }\n[ -d 'packages/material-ui/src/SvgIcon' ] || { echo 'grant: no parent directory: packages/material-ui/src/SvgIcon/SvgIcon.js' >&2; exit 1; }\ncase \"$(cd -- 'packages/material-ui/src/SvgIcon' && pwd -P)\" in \"$R\"|\"$R\"/*) ;; *) { echo 'grant: parent outside the repo: packages/material-ui/src/SvgIcon/SvgIcon.js' >&2; exit 1; } ;; esac\nif [ -f 'packages/material-ui/src/SvgIcon/SvgIcon.js' ]; then [ \"$(stat -c %h -- 'packages/material-ui/src/SvgIcon/SvgIcon.js')\" = 1 ] || { echo 'grant: file has other hard links: packages/material-ui/src/SvgIcon/SvgIcon.js' >&2; exit 1; }; fi\n[ ! -L 'packages' ] || { echo 'grant: path is a symlink: packages/material-ui/src/SvgIcon/SvgIcon.d.ts' >&2; exit 1; }\n[ ! -L 'packages/material-ui' ] || { echo 'grant: path is a symlink: packages/material-ui/src/SvgIcon/SvgIcon.d.ts' >&2; exit 1; }\n[ ! -L 'packages/material-ui/src' ] || { echo 'grant: path is a symlink: packages/material-ui/src/SvgIcon/SvgIcon.d.ts' >&2; exit 1; }\n[ ! -L 'packages/material-ui/src/SvgIcon' ] || { echo 'grant: path is a symlink: packages/material-ui/src/SvgIcon/SvgIcon.d.ts' >&2; exit 1; }\n[ ! -L 'packages/material-ui/src/SvgIcon/SvgIcon.d.ts' ] || { echo 'grant: path is a symlink: packages/material-ui/src/SvgIcon/SvgIcon.d.ts' >&2; exit 1; }\n[ -d 'packages/material-ui/src/SvgIcon' ] || { echo 'grant: no parent directory: packages/material-ui/src/SvgIcon/SvgIcon.d.ts' >&2; exit 1; }\ncase \"$(cd -- 'packages/material-ui/src/SvgIcon' && pwd -P)\" in \"$R\"|\"$R\"/*) ;; *) { echo 'grant: parent outside the repo: packages/material-ui/src/SvgIcon/SvgIcon.d.ts' >&2; exit 1; } ;; esac\nif [ -f 'packages/material-ui/src/SvgIcon/SvgIcon.d.ts' ]; then [ \"$(stat -c %h -- 'packages/material-ui/src/SvgIcon/SvgIcon.d.ts')\" = 1 ] || { echo 'grant: file has other hard links: packages/material-ui/src/SvgIcon/SvgIcon.d.ts' >&2; exit 1; }; fi\n[ ! -L 'docs' ] || { echo 'grant: path is a symlink: docs/src/pages/api/svg-icon.md' >&2; exit 1; }\n[ ! -L 'docs/src' ] || { echo 'grant: path is a symlink: docs/src/pages/api/svg-icon.md' >&2; exit 1; }\n[ ! -L 'docs/src/pages' ] || { echo 'grant: path is a symlink: docs/src/pages/api/svg-icon.md' >&2; exit 1; }\n[ ! -L 'docs/src/pages/api' ] || { echo 'grant: path is a symlink: docs/src/pages/api/svg-icon.md' >&2; exit 1; }\n[ ! -L 'docs/src/pages/api/svg-icon.md' ] || { echo 'grant: path is a symlink: docs/src/pages/api/svg-icon.md' >&2; exit 1; }\n[ -d 'docs/src/pages/api' ] || { echo 'grant: no parent directory: docs/src/pages/api/svg-icon.md' >&2; exit 1; }\ncase \"$(cd -- 'docs/src/pages/api' && pwd -P)\" in \"$R\"|\"$R\"/*) ;; *) { echo 'grant: parent outside the repo: docs/src/pages/api/svg-icon.md' >&2; exit 1; } ;; esac\nif [ -f 'docs/src/pages/api/svg-icon.md' ]; then [ \"$(stat -c %h -- 'docs/src/pages/api/svg-icon.md')\" = 1 ] || { echo 'grant: file has other hard links: docs/src/pages/api/svg-icon.md' >&2; exit 1; }; fi\n[ ! -L 'node_modules' ] || { echo 'grant: path is a symlink: node_modules' >&2; exit 1; }\n[ ! -L 'node_modules/.cache' ] || { echo 'grant: path is a symlink: node_modules/.cache' >&2; exit 1; }\n# --- changes ---\n[ -e '/o-homes' ] || mkdir -m 0755 '/o-homes'\nchown -h 0:0 '/o-homes'; chmod 0755 '/o-homes'\ninstall -d -m 0700 -o 10002 -g 10010 '/o-homes/a'\ninstall -d -m 0700 -o 10003 -g 10010 '/o-homes/b'\nif [ ! -e 'packages/material-ui/src/SvgIcon/SvgIcon.js' ]; then : > 'packages/material-ui/src/SvgIcon/SvgIcon.js'; printf 'o-created:%s\\n' 'packages/material-ui/src/SvgIcon/SvgIcon.js'; fi\nchown -h 10002:10010 -- 'packages/material-ui/src/SvgIcon/SvgIcon.js'\nchmod u+rw,go-w,go+r -- 'packages/material-ui/src/SvgIcon/SvgIcon.js'\nif [ ! -e 'packages/material-ui/src/SvgIcon/SvgIcon.d.ts' ]; then : > 'packages/material-ui/src/SvgIcon/SvgIcon.d.ts'; printf 'o-created:%s\\n' 'packages/material-ui/src/SvgIcon/SvgIcon.d.ts'; fi\nchown -h 10003:10010 -- 'packages/material-ui/src/SvgIcon/SvgIcon.d.ts'\nchmod u+rw,go-w,go+r -- 'packages/material-ui/src/SvgIcon/SvgIcon.d.ts'\nif [ ! -e 'docs/src/pages/api/svg-icon.md' ]; then : > 'docs/src/pages/api/svg-icon.md'; printf 'o-created:%s\\n' 'docs/src/pages/api/svg-icon.md'; fi\nchown -h 10003:10010 -- 'docs/src/pages/api/svg-icon.md'\nchmod u+rw,go-w,go+r -- 'docs/src/pages/api/svg-icon.md'\nif [ -d node_modules ]; then rm -rf -- 'node_modules/.cache'; mkdir -- 'node_modules/.cache'; chown 0:10010 'node_modules/.cache'; chmod 2775 'node_modules/.cache'; fi: exited 1: grant: no parent directory: docs/src/pages/api/svg-icon.md"
+    }
+  ],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 0.036459
+}

@@ -1,0 +1,42 @@
+{
+  "ruleVersion": "team-1",
+  "seed": 94,
+  "total": 10,
+  "datasetSha256": "76e868aaa7f8befb255f19e54530a2d4fce4dfcbec3313634ce423b7ec0b2b45",
+  "ids": [
+    "mui__material-ui-18824",
+    "mui__material-ui-11987",
+    "mui__material-ui-25874",
+    "mui__material-ui-23229",
+    "mui__material-ui-13534",
+    "mui__material-ui-12968",
+    "mui__material-ui-34138",
+    "mui__material-ui-13430",
+    "mui__material-ui-26170",
+    "mui__material-ui-34158"
+  ],
+  "replacements": [
+    "coder__code-server-3277",
+    "mui__material-ui-29023",
+    "mui__material-ui-26746",
+    "mui__material-ui-34207",
+    "mui__material-ui-11858",
+    "mui__material-ui-20657",
+    "mui__material-ui-26807",
+    "mui__material-ui-20377",
+    "mui__material-ui-18141",
+    "mui__material-ui-28813",
+    "mui__material-ui-26098",
+    "mui__material-ui-20356",
+    "mui__material-ui-18796",
+    "mui__material-ui-19278",
+    "mui__material-ui-36971",
+    "mui__material-ui-26623",
+    "mui__material-ui-14638",
+    "mui__material-ui-12236",
+    "mui__material-ui-12303",
+    "mui__material-ui-15534",
+    "tailwindlabs__tailwindcss-116"
+  ],
+  "idsHash": "556018f0b803e34ff8aa54000dd1b0c2e9a2d2a206a0f0762602bc60d8f99d57"
+}

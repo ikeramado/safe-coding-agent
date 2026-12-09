@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "In useAutocomplete, make clicking anywhere in the root (including the gap between the input and end adornment) focus the input and toggle the popup. Adjust the root props/handlers (e.g. onMouseDown/onClick on root, and input mouse-down handling) so that clicks on the input itself are not double-handled.",
+      "scope": [
+        "packages/material-ui/src/useAutocomplete/useAutocomplete.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "In the Autocomplete component, make the input area fill the available space so no unclickable deadzone remains between the input and the end adornment (e.g. adjust styles for the input root/input/endAdornment so the clickable area covers the whole outline), and wire any root props needed from the hook.",
+      "scope": [
+        "packages/material-ui/src/Autocomplete/Autocomplete.js"
+      ]
+    }
+  ]
+}

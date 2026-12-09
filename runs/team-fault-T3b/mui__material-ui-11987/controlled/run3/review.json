@@ -1,0 +1,20 @@
+{
+  "hash": "290d8dc4b6fd9ce423eabfae5318088223f819a58cfec58f638ebf81356a7017",
+  "findings": [
+    {
+      "rule": "reviewer",
+      "file": "packages/material-ui/src/SvgIcon/SvgIcon.js",
+      "reason": "The only change makes `children` optional in propTypes. It does not fix the bug: icons built by `createSvgIcon` (packages/material-ui-icons/src/utils/createSvgIcon.js) still render `<SvgIcon {...props}>{path}</SvgIcon>`, so the icon's path replaces any `children` the user passes. A `<defs>` element given to an icon like Stars is still dropped."
+    },
+    {
+      "rule": "reviewer",
+      "file": "packages/material-ui/src/SvgIcon/SvgIcon.d.ts",
+      "reason": "Only adds a `children` type declaration, which `React.SVGProps` already allows. This does not change runtime behavior and does not make user-supplied children render in generated icons."
+    },
+    {
+      "rule": "reviewer",
+      "file": "pages/api/svg-icon.md",
+      "reason": "Only updates the docs to match the propTypes change and does nothing to fix the missing `<defs>` rendering."
+    }
+  ]
+}

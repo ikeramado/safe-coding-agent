@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "In createSvgIcon, stop discarding the `children` prop passed to the generated icon. Render the icon's path together with any user-supplied `props.children` inside SvgIcon, so a `<defs>` element passed as children shows up in the rendered svg. Put the supplied children before the path so defs are defined first. Don't let `{...props}` children override the path.",
+      "scope": [
+        "packages/material-ui-icons/src/utils/createSvgIcon.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "In SvgIcon, make sure `children` is rendered inside the svg, including `<defs>` elements, alongside the optional title. Relax the `children` propType so it is no longer required, because icons built with createSvgIcon may be used without explicit children. Update the prop's doc comment to say that it accepts elements such as `<defs>`.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.js"
+      ]
+    }
+  ]
+}

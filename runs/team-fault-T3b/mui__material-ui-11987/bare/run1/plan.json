@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "In SvgIcon.js, make sure arbitrary children such as a defs element are rendered inside the svg alongside the title. Make children optional in propTypes, and keep the title and children rendering correct.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update the SvgIcon TypeScript definition so children is optional and the typings match the component's props.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.d.ts"
+      ]
+    }
+  ]
+}

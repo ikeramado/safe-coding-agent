@@ -1,5 +1,5 @@
 import type {
-  DirEntry, ExecOptions, ExecResult, Role, RunOptions, RunResult, Sandbox, SandboxSpec,
+  DirEntry, ExecOptions, Grant, ExecResult, Role, RunOptions, RunResult, Sandbox, SandboxSpec,
 } from "../../src/sandbox/types.ts";
 
 export type Recorded =
@@ -57,5 +57,20 @@ export class RecordingSandbox implements Sandbox {
 
   async diff(): Promise<Buffer> {
     return Buffer.alloc(0);
+  }
+
+  /** The sandbox that the three ownership calls go to; none, they answer with nothing. */
+  inner: Sandbox | undefined;
+
+  async grant(grants: Grant[]): Promise<{ created: string[] }> {
+    return this.inner ? this.inner.grant(grants) : { created: [] };
+  }
+
+  async dropCreated(paths: string[]): Promise<void> {
+    await this.inner?.dropCreated(paths);
+  }
+
+  specFor(agent: { uid: number; id: string }): SandboxSpec {
+    return this.inner ? this.inner.specFor(agent) : this.spec();
   }
 }

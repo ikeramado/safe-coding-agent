@@ -203,3 +203,30 @@ test("runChecked throws a ProcessTimeout on a timeout and a plain error otherwis
     return true;
   });
 });
+
+test("LocalSandbox grant creates a missing file, dropCreated removes it while empty, and bad paths are refused", async (t) => {
+  const { sandbox, spec } = await started(t);
+  const file = join(spec.root, "src", "new.ts");
+  const result = await sandbox.grant([{ uid: 10002, id: "a", paths: ["src/new.ts", "sum.js"] }]);
+  assert.deepEqual(result, { created: ["src/new.ts"] });
+  assert.ok(existsSync(file));
+  await sandbox.dropCreated(["src/new.ts"]);
+  assert.ok(!existsSync(file), "an empty created file is dropped");
+  await sandbox.dropCreated(["src/new.ts"]);
+
+  await sandbox.grant([{ uid: 10002, id: "a", paths: ["src/new.ts"] }]);
+  writeFileSync(file, "x\n");
+  await sandbox.dropCreated(["src/new.ts", "sum.js"]);
+  assert.ok(existsSync(file), "a file with content is kept");
+  assert.ok(existsSync(join(spec.root, "sum.js")), "a file with content is kept");
+
+  for (const path of ["../x", ".git/config", "/etc/passwd", "missing-dir/x.ts"]) {
+    await assert.rejects(sandbox.grant([{ uid: 1, id: "a", paths: [path] }]), /grant/, path);
+  }
+  await assert.rejects(
+    sandbox.grant([{ uid: 1, id: "a", paths: ["f.ts"] }, { uid: 2, id: "b", paths: ["f.ts"] }]),
+    /twice/,
+  );
+  assert.ok(!existsSync(join(spec.root, "f.ts")), "a refused grant creates nothing");
+  assert.deepEqual(sandbox.specFor({ uid: 1, id: "a" }), sandbox.spec());
+});

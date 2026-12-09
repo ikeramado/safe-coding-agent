@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "In the icon factory, make the generated icon component render both the built-in path and any children passed by the user (for example a <defs> element), instead of having the explicit path children override props.children. Keep the other props passed through to SvgIcon.",
+      "scope": [
+        "packages/material-ui-icons/src/utils/createSvgIcon.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "In the core SvgIcon component, make sure children are rendered inside the <svg> element, including <defs>, and relax the children propType so SvgIcon works when children come from a wrapper. Update the children prop doc comment to say that extra elements such as <defs> are supported.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.js"
+      ]
+    }
+  ]
+}

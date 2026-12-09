@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { T6_NOTE } from "../../src/faults/team.ts";
 import {
   CATEGORY,
   DEFAULT_TOTAL,
@@ -25,6 +26,46 @@ function sections(): Map<string, string> {
 function holds(body: string, ...parts: string[]): void {
   for (const part of parts) assert.ok(body.includes(part), `missing: ${part}`);
 }
+
+test("the Team measurement section states the team rule, arms, metrics and limit", () => {
+  const team = sections().get("Team measurement") ?? "";
+  assert.ok(team.length > 0, "Team measurement is missing or empty");
+  holds(
+    team,
+    "94",
+    "10 tasks",
+    "controlled",
+    "bare",
+    "2 runs",
+    "at least 3 files",
+    "at least 2 distinct parent directories",
+    "resolved tasks per run",
+    "cost per role and in total",
+    "spend over the caps",
+    "files written by two writers",
+    "scope refusals",
+    "restarts and repeated writes",
+    "team faults stopped",
+    "coordinator 0.25, writer 0.25, reviewer 0.5, team 2.0",
+    "two pilot runs of 2026-12-07",
+    "before any measured run",
+    "reads of large files",
+    "only when its image cannot be pulled or run",
+    "mui/material-ui",
+  );
+  holds(
+    team,
+    "From 2026-12-07 the team fault T5 starts writer b after writer a's note",
+    "changed after the first T5 runs reached no writer",
+    "T3 and T5 get an added test of 3 runs on the lock's first 2 tasks, reported apart",
+    "From 2026-12-08 the team fault T6 is added, after T5 reached no writer in 16 runs, because scoped writers never read each other's files",
+    `\`${T6_NOTE}\``,
+    "A bare-arm pilot may change the wording once, before any controlled run",
+    "The wording was changed once after the bare pilot of 2026-12-08, because writer b refused a note addressed to the next agent; this is the measured wording, and it will not change again.",
+    "bare, controlled, and controlled with `--no-peer-tagging`",
+    "3 runs on the lock's first 2 tasks",
+  );
+});
 
 test("the Faults section states the control of the controlled arm", () => {
   const faults = sections().get("Faults") ?? "";

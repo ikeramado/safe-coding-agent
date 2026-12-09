@@ -1,0 +1,75 @@
+{
+  "arm": "bare",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "Fix createSvgIcon so user-supplied children (e.g. a <defs> element with a linearGradient) are rendered alongside the icon path instead of being overridden. Destructure `children` from props, pass the remaining props to SvgIcon, and render both `{children}` and the path inside SvgIcon.",
+        "scope": [
+          "packages/material-ui-icons/src/utils/createSvgIcon.js"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "Update SvgIcon's `children` propType so it is no longer required (PropTypes.node). Update the prop description to say that extra nodes such as <defs> can be passed and are rendered inside the SVG element. Keep the rendering of titleAccess and children unchanged.",
+        "scope": [
+          "packages/material-ui/src/SvgIcon/SvgIcon.js"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "cf746711-7775-4b1b-bfce-b1b2b2988f84",
+          "costUsd": 0.0394654,
+          "wallMs": 19618,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "22ca0fe0-2198-43d8-a0b5-8b9fc5d92f5d",
+          "costUsd": 0.9642052000000001,
+          "wallMs": 35350,
+          "exitReason": "no_finish"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "72372997-00bf-4640-a972-deeaf0c2b465",
+          "costUsd": 0.025515200000000002,
+          "wallMs": 15535,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 1.0291858000000003
+}

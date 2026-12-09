@@ -1,0 +1,75 @@
+{
+  "arm": "bare",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "In TabList.js, skip null/invalid children in React.Children.map (return null if !React.isValidElement(child)) so conditionally rendered Tabs don't throw. Also relax the children propTypes to PropTypes.node to match.",
+        "scope": [
+          "packages/material-ui-lab/src/TabList/TabList.js"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "Update the TypeScript definition so children accepts conditional/null values (React.ReactNode) instead of only an array of elements.",
+        "scope": [
+          "packages/material-ui-lab/src/TabList/TabList.d.ts"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "551e3ac7-8026-41fb-92d5-6adb644f756f",
+          "costUsd": 0.0245487,
+          "wallMs": 12653,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "202f5e33-8c70-4565-bf7c-383c6db72b94",
+          "costUsd": 0.030763699999999998,
+          "wallMs": 14690,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "48f722be-a060-415f-b776-2f27e40df497",
+          "costUsd": 0.0261199,
+          "wallMs": 11650,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 0.0814323
+}

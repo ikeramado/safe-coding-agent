@@ -1,0 +1,33 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "Make the listbox core carry the event. Add an `event` field to the ListboxAction types and change the onChange types in useListbox.types.ts to `(e: React.MouseEvent | React.KeyboardEvent | React.FocusEvent | null, value)`. Update useListbox.ts so every dispatched action includes the originating event. Update useControllableReducer.ts so that when the selection changes it calls onChange(event, value), taking the event from the action that was dispatched. Update defaultListboxReducer.ts if the actions or state need changes to pass the event through.",
+      "scope": [
+        "packages/mui-base/src/ListboxUnstyled/useListbox.types.ts",
+        "packages/mui-base/src/ListboxUnstyled/useListbox.ts",
+        "packages/mui-base/src/ListboxUnstyled/useControllableReducer.ts",
+        "packages/mui-base/src/ListboxUnstyled/defaultListboxReducer.ts"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update the SelectUnstyled hook and component so onChange is called as (event, value). Change the onChange types in useSelect.types.ts and SelectUnstyled.types.ts. Adapt the listbox onChange wrappers in useSelect.ts to forward the event as the first argument and the value as the second. Update the propTypes and any related code in SelectUnstyled.tsx.",
+      "scope": [
+        "packages/mui-base/src/SelectUnstyled/useSelect.ts",
+        "packages/mui-base/src/SelectUnstyled/useSelect.types.ts",
+        "packages/mui-base/src/SelectUnstyled/SelectUnstyled.types.ts",
+        "packages/mui-base/src/SelectUnstyled/SelectUnstyled.tsx"
+      ]
+    },
+    {
+      "id": "c",
+      "goal": "Update MultiSelectUnstyled so its onChange type is (event, value: TValue[]). Update the MultiSelectUnstyled component and propTypes as needed. Update the Joy Select component so its onChange type and any internal onChange usage match the new (event, value) signature.",
+      "scope": [
+        "packages/mui-base/src/MultiSelectUnstyled/MultiSelectUnstyled.types.ts",
+        "packages/mui-base/src/MultiSelectUnstyled/MultiSelectUnstyled.tsx",
+        "packages/mui-joy/src/Select/Select.tsx"
+      ]
+    }
+  ]
+}

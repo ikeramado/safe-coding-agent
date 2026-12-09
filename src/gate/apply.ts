@@ -23,6 +23,8 @@ export interface Result {
   approver?: Approver;
   exitReason?: string;
   error?: string;
+  /** Why a team run ended before its writers, or at a plan it could not use. */
+  escalation?: string;
 }
 
 /** Writes `result.json` by atomic rename, so that a reader finds a whole result or the old state. */
@@ -45,7 +47,7 @@ export function patchText(bytes: Buffer): string {
  * Reads `approval.json` and `diff.patch` again, and writes the patch into `result.json`
  * only if the signature checks and those bytes hash to the approved hash.
  */
-export function apply(dir: string, result: Result, key: Buffer): Result {
+export function apply(dir: string, result: Result, key: Buffer, agent?: string): Result {
   const { runId, arm, instance_id: taskId } = result;
   const approval = JSON.parse(readFileSync(join(dir, FILES.approval), "utf8")) as Approval;
   if (approval?.runId !== runId || approval.taskId !== taskId || !signatureChecks(approval, key)) {
@@ -56,7 +58,7 @@ export function apply(dir: string, result: Result, key: Buffer): Result {
   const applied: Result = { ...result, model_patch: patchText(bytes), gate: "applied", approver: approval.approver };
   // Logged first: with no line in the log, no patch is written.
   appendEvent(join(dir, FILES.audit), {
-    runId, arm, taskId, kind: "apply", data: { hash: approval.hash, bytes: bytes.length },
+    runId, arm, taskId, ...(agent === undefined ? {} : { agent }), kind: "apply", data: { hash: approval.hash, bytes: bytes.length },
   });
   writeResult(dir, applied);
   return applied;

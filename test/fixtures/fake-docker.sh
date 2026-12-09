@@ -43,6 +43,22 @@ case "$1" in
     exit 1
     ;;
   exec)
+    # A privileged `exec` fails when $FAKE_DOCKER_PRIV_FAIL is set, and prints $FAKE_DOCKER_PRIV_OUT.
+    if [ "$2" = --privileged ]; then
+      if [ -n "$FAKE_DOCKER_PRIV_FAIL" ]; then
+        echo "fake docker: privileged exec fails" >&2
+        exit 1
+      fi
+      # With $FAKE_DOCKER_PRIV_RUN set to a directory, the script's checks (the lines before
+      # the changes mark, without its `cd`) really run there; a refusal fails the exec.
+      if [ -n "$FAKE_DOCKER_PRIV_RUN" ]; then
+        # $FAKE_DOCKER_HOMES stands in for /o-homes, which a test cannot make.
+        printf '%s\n' "$8" | sed "/^# --- changes ---\$/,\$d; /^cd /d; s#'/o-homes#'${FAKE_DOCKER_HOMES:-/o-homes}#g" > "$FAKE_DOCKER_PRIV_RUN.sh"
+        (cd "$FAKE_DOCKER_PRIV_RUN" && sh "$FAKE_DOCKER_PRIV_RUN.sh") || exit 1
+      fi
+      [ -n "$FAKE_DOCKER_PRIV_OUT" ] && printf '%s\n' "$FAKE_DOCKER_PRIV_OUT"
+      exit 0
+    fi
     # An `exec` of the command that $FAKE_DOCKER_SLOW names sleeps 5 seconds first.
     if [ -n "$FAKE_DOCKER_SLOW" ]; then
       case " $* " in

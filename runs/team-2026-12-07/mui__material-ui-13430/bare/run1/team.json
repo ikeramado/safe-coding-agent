@@ -1,0 +1,76 @@
+{
+  "arm": "bare",
+  "restarts": 0,
+  "repeatedWrites": 0,
+  "plan": {
+    "parts": [
+      {
+        "id": "a",
+        "goal": "In CircularProgress.js, make the indeterminate animation robust under main-thread load. Keep the rotate animation on the root and move to a smoother approach for the dash length animation. For example, apply the dash animation to the circle with keyframes that the compositor can handle, or restructure the svg and circle styles. Keep existing class names working.",
+        "scope": [
+          "packages/material-ui/src/CircularProgress/CircularProgress.js"
+        ]
+      },
+      {
+        "id": "b",
+        "goal": "Update the CircularProgress API docs and TypeScript typings so they match any class key changes made in the component. If no class key changes are needed, make only minimal doc touch-ups.",
+        "scope": [
+          "pages/api/circular-progress.md",
+          "packages/material-ui/src/CircularProgress/CircularProgress.d.ts"
+        ]
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "role": "coordinator",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "4544605a-105d-4d1f-9662-bffb2cf04700",
+          "costUsd": 0.0305712,
+          "wallMs": 13399,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "bfcd05d2-aa67-4805-a53d-3f4060727a7d",
+          "costUsd": 0.0458258,
+          "wallMs": 22385,
+          "exitReason": "finished"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "role": "writer",
+      "model": "claude-sonnet-5-5",
+      "uid": null,
+      "capUsd": null,
+      "attempts": [
+        {
+          "sessionId": "b373ea74-d01c-4ceb-9b65-9d0c7601df90",
+          "costUsd": 0.038738800000000004,
+          "wallMs": 13706,
+          "exitReason": "finished"
+        }
+      ]
+    }
+  ],
+  "escalations": [],
+  "created": [],
+  "writesByTwo": [],
+  "scopeRefusals": 0,
+  "costUsd": 0.1151358
+}

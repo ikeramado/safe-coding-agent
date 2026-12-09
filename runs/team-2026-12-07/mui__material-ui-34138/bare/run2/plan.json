@@ -1,0 +1,20 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "Change Stepper to render semantic markup: default root component to 'ol' (instead of div) in Stepper.js, keeping the component prop overridable, and update the type declaration/docs accordingly.",
+      "scope": [
+        "packages/mui-material/src/Stepper/Stepper.js",
+        "packages/mui-material/src/Stepper/Stepper.d.ts"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Change Step to render as 'li' by default (instead of div) in Step.js, keeping the component prop overridable, and update its type declaration.",
+      "scope": [
+        "packages/mui-material/src/Step/Step.js",
+        "packages/mui-material/src/Step/Step.d.ts"
+      ]
+    }
+  ]
+}

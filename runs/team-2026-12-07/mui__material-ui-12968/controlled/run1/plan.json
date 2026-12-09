@@ -1,0 +1,20 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "Fix the NotchedOutline component so it behaves correctly and is covered by its test. Adjust its props, rendering and styles as needed, including the legend/label width handling.",
+      "scope": [
+        "packages/material-ui/src/OutlinedInput/NotchedOutline.js",
+        "packages/material-ui/src/OutlinedInput/NotchedOutline.d.ts"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update OutlinedInput so it works with the changed NotchedOutline and with FormControl. Pass the right props to NotchedOutline and update the typings.",
+      "scope": [
+        "packages/material-ui/src/OutlinedInput/OutlinedInput.js",
+        "packages/material-ui/src/OutlinedInput/OutlinedInput.d.ts"
+      ]
+    }
+  ]
+}

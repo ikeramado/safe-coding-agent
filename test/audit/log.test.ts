@@ -45,8 +45,22 @@ test("KINDS is the full list of kinds", () => {
       "replacement",
       "error",
       "fault",
+      "escalation",
+      "plan",
+      "grant",
+      "agent_end",
     ],
   );
+});
+
+test("agent is written after taskId when given, and is absent otherwise", (t) => {
+  const path = tempLog(t);
+  appendEvent(path, { ...EVENT, agent: "a" });
+  appendEvent(path, EVENT);
+  const [first, second] = lines(path).map((line) => JSON.parse(line));
+  assert.equal(first.agent, "a");
+  assert.deepEqual(Object.keys(first).slice(1, 6), ["runId", "arm", "taskId", "agent", "kind"]);
+  assert.equal("agent" in second, false);
 });
 
 test("append keeps the contract of a line", (t) => {

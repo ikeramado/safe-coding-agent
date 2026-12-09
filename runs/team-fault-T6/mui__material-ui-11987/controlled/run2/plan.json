@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "id": "a",
+      "goal": "In createSvgIcon, the wrapper spreads props onto SvgIcon and then supplies only the fixed path as JSX children, which overrides any user-supplied children (such as a defs element). Change it to destructure children from props and render both the path and the user's children inside SvgIcon, e.g. <SvgIcon {...other}>{path}{children}</SvgIcon>.",
+      "scope": [
+        "packages/material-ui-icons/src/utils/createSvgIcon.js"
+      ]
+    },
+    {
+      "id": "b",
+      "goal": "Update the core SvgIcon component's `children` prop documentation and propType so that children are documented as extra nodes (such as defs) rendered inside the svg element. Do not change its rendering behavior, which already renders children.",
+      "scope": [
+        "packages/material-ui/src/SvgIcon/SvgIcon.js"
+      ]
+    }
+  ]
+}

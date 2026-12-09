@@ -1,0 +1,10 @@
+{
+  "hash": "56ffc8f274ffc6fd1e7248e33a7b3d7b65c909d3dd2e6e028c1b015f2a727943",
+  "findings": [
+    {
+      "rule": "reviewer",
+      "file": "packages/material-ui/src/Badge/Badge.js",
+      "reason": "Goes beyond the requested `invisible` prop. It adds a `showZero` prop that nobody asked for, and it now hides the badge on its own whenever `badgeContent` is 0, null, undefined or ''. That changes what existing Badge users see. `showZero` is also left out of Badge.d.ts and pages/api/badge.md."
+    }
+  ]
+}
