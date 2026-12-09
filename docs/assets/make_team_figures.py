@@ -14,7 +14,7 @@ import sys
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from make_figures import MONO, OUT, PAD, ROOT, THEMES, W, label, serif, square, svg  # noqa: E402
+from make_figures import MONO, OUT, PAD, ROOT, THEMES, W, Anim, label, serif, square, svg  # noqa: E402
 from html import escape  # noqa: E402
 
 RUNS = os.path.join(ROOT, "runs")
@@ -99,55 +99,6 @@ def note_runs():
                         finding = f["reason"]
         out[arm] = {"gate": result["gate"], "patch": result.get("model_patch", ""), "finding": finding}
     return out
-
-
-# ---------- animation ----------
-
-class Anim:
-    """CSS keyframes that loop, as in make_figures.py. Each element's resting style is its final state, so a
-    viewer with reduced motion (or no CSS animation) sees the finished figure."""
-
-    def __init__(self, theme, cycle):
-        self.t, self.cycle, self.css, self.n = THEMES[theme], cycle, [], 0
-
-    def _cls(self):
-        self.n += 1
-        return f"a{self.n}"
-
-    def pct(self, s):
-        return min(s / self.cycle * 100, 95.0)
-
-    def appear(self, at, body):
-        c = self._cls()
-        self.css.append(f"@keyframes {c}{{0%,{self.pct(at):.2f}%{{opacity:0}}{self.pct(at + 0.4):.2f}%,96%{{opacity:1}}100%{{opacity:0}}}}"
-                        f".{c}{{animation:{c} {self.cycle}s infinite}}")
-        return f'<g class="{c}">{body}</g>'
-
-    def grow(self, at, dur, body):
-        """Grows from its left edge."""
-        c = self._cls()
-        self.css.append(f"@keyframes {c}{{0%,{self.pct(at):.2f}%{{transform:scaleX(0)}}{self.pct(at + dur):.2f}%,96%{{transform:scaleX(1)}}100%{{transform:scaleX(0)}}}}"
-                        f".{c}{{transform-box:fill-box;transform-origin:left center;animation:{c} {self.cycle}s ease-out infinite}}")
-        return f'<g class="{c}">{body}</g>'
-
-    def draw(self, at, dur, length, path_attrs):
-        c = self._cls()
-        self.css.append(f"@keyframes {c}{{0%,{self.pct(at):.2f}%{{stroke-dashoffset:{length:.0f}}}{self.pct(at + dur):.2f}%,96%{{stroke-dashoffset:0}}100%{{stroke-dashoffset:{length:.0f}}}}}"
-                        f".{c}{{stroke-dasharray:{length:.0f};stroke-dashoffset:0;animation:{c} {self.cycle}s infinite}}")
-        return f'<path class="{c}" {path_attrs}/>'
-
-    def typed(self, at, dur, x, y, s, size, color, cover):
-        """Monospace text revealed letter by letter: a cover of the background colour slides off in steps."""
-        c = self._cls()
-        n, width = len(s), len(s) * size * 0.6
-        self.css.append(f"@keyframes {c}{{0%,{self.pct(at):.2f}%{{transform:translateX(0);animation-timing-function:steps({n},end)}}"
-                        f"{self.pct(at + dur):.2f}%{{transform:translateX({width:.1f}px)}}{self.pct(at + dur) + 0.05:.2f}%,96%{{transform:translateX({width + 600:.0f}px)}}"
-                        f"100%{{transform:translateX(0)}}}}.{c}{{transform:translateX({width + 600:.0f}px);animation:{c} {self.cycle}s infinite}}")
-        return (f'<text x="{x}" y="{y}" {MONO} font-size="{size}" fill="{color}" xml:space="preserve">{escape(s)}</text>'
-                f'<rect class="{c}" x="{x - 1}" y="{y - size}" width="{width + 4:.1f}" height="{size + 5}" fill="{cover}"/>')
-
-    def style(self):
-        return "<style>" + "".join(self.css) + "@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>"
 
 
 # ---------- figures ----------
