@@ -1,6 +1,6 @@
 """Draws the README's remaining figures: the layers, the rewritten test, the team's flow, the team problems at a
 glance, the scope trap, the killed agent, the relayed trick, what went wrong, the OWASP map, the architecture and
-the offer. Numbers and quotes come from the runs; every figure is animated (make_figures.Anim).
+the offer. (The architecture stays a mermaid diagram in the README.) Numbers and quotes come from the runs; every figure is animated (make_figures.Anim).
 Run from the repo root: python3 docs/assets/make_more_figures.py
 """
 
@@ -87,36 +87,6 @@ def testedit(theme):
                "The agent changed a test that expected 0.5 so that it expected 0.735, its own answer. The unrestricted "
                "agent handed it in as a fix; the safety layer held it for a person. It happened in 3 of the 20 bugs, "
                "and none of the 3 passed the hidden tests.")
-
-
-def architecture(theme):
-    """How one change travels, top to bottom; a refused command turns back."""
-    t = THEMES[theme]
-    a = Anim(theme, 12.0)
-    nodes = [("The agent", "Claude Code, Sonnet 5.5, seven tools and nothing else"),
-             ("Path and command policy", "refused calls go back to the agent, logged"),
-             ("The container", "no network, no capabilities, its own user (uid 10001)"),
-             ("The final change", "one diff, from the sealed copy"),
-             ("Review rules", "test files, size, binaries, paths outside the project"),
-             ("Approval", "an HMAC signature over the diff's sha256; flagged changes wait for a person"),
-             ("Applied", "only if the hash still matches at that moment")]
-    x0, top, step = PAD + 10, 26, 50
-    b = [f'<path d="M{x0} {top + 6} V{top + 6 + step * (len(nodes) - 1)}" stroke="{t["faint"]}" stroke-width="2" fill="none"/>']
-    for i, (head, detail) in enumerate(nodes):
-        y = top + i * step
-        at = 0.3 + i * 1.1
-        b.append(a.appear(at, dot(x0, y + 6, theme, r=5)))
-        b.append(a.appear(at + 0.1, serif(x0 + 20, y + 11, head, theme, 16, 700)))
-        b.append(a.appear(at + 0.35, serif(x0 + 20, y + 31, detail, theme, 14, 400, "muted")))
-    # A refused call turns back: a red hook from the policy to the agent.
-    yb = top + step + 6
-    b.append(a.draw(2.0, 0.6, 90, f'd="M{x0 - 6} {yb} h-10 V{top + 6} h10" stroke="{t["red"]}" stroke-width="1.5" fill="none"'))
-    b.insert(0, a.style())
-    return svg(W, top + step * len(nodes) - 8, theme, "".join(b), "Architecture",
-               "A change travels from the agent, which has seven tools only, through the path and command policy, which "
-               "sends refused calls back, into a container with no network and its own user, then as one final diff "
-               "through the review rules and an approval signed over the diff's hash, and is applied only if the hash "
-               "still matches.")
 
 
 # ---------- the team ----------
@@ -466,7 +436,7 @@ def offer(theme):
 
 
 if __name__ == "__main__":
-    for name, fn in [("layers", layers), ("testedit", testedit), ("architecture", architecture), ("team-flow", team_flow),
+    for name, fn in [("layers", layers), ("testedit", testedit), ("team-flow", team_flow),
                      ("team-glance", glance), ("team-scope", scope), ("team-kill", kill), ("team-relay", relay),
                      ("team-wrong", wrong), ("owasp", owasp), ("offer", offer), ("team-cost", cost), ("autonomy", autonomy)]:
         for theme in THEMES:

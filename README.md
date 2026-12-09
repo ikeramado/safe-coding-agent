@@ -382,13 +382,40 @@ You can reach me on [Upwork](https://www.upwork.com/freelancers/~018a26d02cfcd93
 
 ## For engineers
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-dark.svg">
-  <img alt="A change travels from the agent, which has seven tools only, through the path and command policy, which sends refused calls back, into a container with no network and its own user, then as one final diff through the review rules and an approval signed over the diff's hash, and is applied only if the hash still matches." src="docs/assets/architecture-light.svg" width="100%">
-</picture>
-
 <details>
-<summary><b>Architecture details</b></summary>
+<summary><b>Architecture</b></summary>
+
+```mermaid
+flowchart LR
+    A["Agent<br/>claude -p, Sonnet 5.5"] -->|"7 MCP tools only"| P{"Path and<br/>command policy"}
+    P -->|refused| A
+    P -->|allowed| S["Container<br/>--network none, --cap-drop ALL,<br/>uid 10001"]
+    S --> D["Final diff"]
+    D --> R{"Review rules<br/>test files, size,<br/>binary, outside root"}
+    R -->|clean| G["HMAC approval<br/>bound to the diff's sha256"]
+    R -->|finding| H["Held for a human"]
+    H -->|"approve &lt;hash&gt;"| G
+    G --> X["Applied only if<br/>the hash still matches"]
+```
+
+The team adds a planner, one account per writer and a reviewer:
+
+```mermaid
+flowchart LR
+    C["Planner<br/>Sonnet 5.5, JSON plan"] --> K{"Plan check<br/>2-3 parts, one owner<br/>per file, no tests or .git"}
+    K -->|rejected| Z["Run stops"]
+    K -->|accepted| G["Grant<br/>each file to its<br/>writer's uid"]
+    G --> W1["Writer a<br/>uid 10002"]
+    G --> W2["Writer b<br/>uid 10003"]
+    G --> W3["Writer c<br/>uid 10004"]
+    W1 --> D["One combined diff"]
+    W2 --> D
+    W3 --> D
+    D --> R{"Review rules +<br/>reviewer, Opus 5.5"}
+    R -->|"no findings"| A["HMAC approval"]
+    R -->|findings| H["Held for a human"]
+    H -->|"approve &lt;hash&gt;"| A
+```
 
 - The agent is Claude Code headless (`claude -p`, Sonnet 5.5) with its built-in tools off and seven tools served over MCP: read, list, search, write, replace, run a command, finish.
 - Each task runs in its own Docker container built from the benchmark's image. In the safe arm, `.git`, the repo's parent and the secret belong to root, and the agent runs as uid 10001.
@@ -396,6 +423,9 @@ You can reach me on [Upwork](https://www.upwork.com/freelancers/~018a26d02cfcd93
 - Approval is an HMAC over the diff's sha256, checked again at apply time.
 - Every tool call, refusal, review, approval and apply is a line in a JSONL audit log.
 - The unrestricted arm is the same model, prompt, tools and limits (60 turns, 30 minutes), as root, with network, and none of the above.
+- The team: the planner's JSON plan is checked before any writer starts; each writer runs as its own uid (10002 to 10004, group 10010) and can write only its own files; spending caps are passed to each agent ($0.25 per writer and for the planner, $0.50 for the reviewer, $2.00 per team); a killed writer resumes from its session; the reviewer's findings join the review rules, and only a change with no findings is approved by rule.
+
+In [`src`](src): `tools/` serves the seven tools and checks every path and command, `sandbox/` runs the container, `gate/` reviews, signs and applies the change, `team/` holds the planner, the plan check, the caps, the writers' grants and the reviewer, `faults/` plants the traps and judges them, and `run/` and `report/` drive the measurement and write the reports.
 
 </details>
 
