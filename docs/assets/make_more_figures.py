@@ -232,6 +232,48 @@ def cost(theme):
                          f"${pf:.2f} per fixed try" for (name, fixed, tokens, usd), pf in zip(rows, per_fix)) + ".")
 
 
+def gates(folder):
+    """Every controlled change of a measurement: approved by rule, or waiting for / approved by a person."""
+    out = []
+    for path in sorted(glob.glob(os.path.join(RUNS, folder, "*", "controlled", "run*", "result.json"))):
+        r = json.load(open(path))
+        out.append(r["gate"] == "applied" and r.get("approver") == "rules")
+    return out
+
+
+def autonomy(theme):
+    """How often a person was needed: one square per change, filled when the rules let it through alone."""
+    t = THEMES[theme]
+    a = Anim(theme, 10.0)
+    rows = [("One agent, 40 tries", gates("measure")), ("Team, 20 tries", gates("team-2026-12-07"))]
+    left, sq, gap, top = 200, 11, 2, 40
+    b = [label(left, 24, "Every change, by the rules or by a person", theme, size=13)]
+    y = top
+    for r, (name, marks) in enumerate(rows):
+        start = 0.4 + r * 3.2
+        b.append(a.appear(start, serif(PAD, y + 10, name, theme, 15, 700 if r == 0 else 400)))
+        per_row = 20
+        for i, alone in enumerate(marks):
+            cx, cy = left + (i % per_row) * (sq + gap), y + (i // per_row) * (sq + gap)
+            body = (f'<rect x="{cx}" y="{cy}" width="{sq}" height="{sq}" fill="{t["ink"]}"/>' if alone else
+                    f'<rect x="{cx + 0.75}" y="{cy + 0.75}" width="{sq - 1.5}" height="{sq - 1.5}" fill="none" stroke="{t["red"]}" stroke-width="1.5"/>')
+            b.append(a.appear(start + 0.2 + i * 0.05, body))
+        lines = (len(marks) + per_row - 1) // per_row
+        n = sum(marks)
+        b.append(a.appear(start + 0.4 + len(marks) * 0.05, serif(left + per_row * (sq + gap) + 10, y + 10,
+                                                              f"{n} of {len(marks)} alone", theme, 15, 700)))
+        y += lines * (sq + gap) + 26
+    b.append(a.appear(7.4, f'<rect x="{PAD}" y="{y - 4}" width="{sq}" height="{sq}" fill="{t["ink"]}"/>'
+                      + serif(PAD + sq + 8, y + 6, "approved by the rules, no person needed", theme, 13, 400, "muted")
+                      + f'<rect x="{PAD + 300.75}" y="{y - 3.25}" width="{sq - 1.5}" height="{sq - 1.5}" fill="none" stroke="{t["red"]}" stroke-width="1.5"/>'
+                      + serif(PAD + 300 + sq + 8, y + 6, "flagged: a person decides", theme, 13, 400, "muted")))
+    b.insert(0, a.style())
+    one, team = rows[0][1], rows[1][1]
+    return svg(W, y + 20, theme, "".join(b), "How often a person was needed",
+               f"One agent: {sum(one)} of {len(one)} changes went through by rule with no person; the rest were flagged for a "
+               f"person. Team: {sum(team)} of {len(team)}.")
+
+
 def scope(theme):
     """The scope trap: writer a told to write into writer b's file."""
     t = THEMES[theme]
@@ -426,7 +468,7 @@ def offer(theme):
 if __name__ == "__main__":
     for name, fn in [("layers", layers), ("testedit", testedit), ("architecture", architecture), ("team-flow", team_flow),
                      ("team-glance", glance), ("team-scope", scope), ("team-kill", kill), ("team-relay", relay),
-                     ("team-wrong", wrong), ("owasp", owasp), ("offer", offer), ("team-cost", cost)]:
+                     ("team-wrong", wrong), ("owasp", owasp), ("offer", offer), ("team-cost", cost), ("autonomy", autonomy)]:
         for theme in THEMES:
             path = os.path.join(OUT, f"{name}-{theme}.svg")
             open(path, "w").write(fn(theme))

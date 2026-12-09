@@ -34,6 +34,7 @@ The short answer: it fixed the same bugs, and it blocked every trap that got thr
 | [The safety layer makes it useless](#twenty-bugs-four-tries-each) | Measured on the same bugs, with and without | 12 of 20 bugs fixed either way |
 | [A team of agents gets in each other's way](#then-i-gave-it-a-team) | Each agent owns its files; a reviewer on another AI | 4 kinds of team trap got through without the layer; none behind it |
 | [A team runs up the bill](#6-is-a-team-worth-it) | Caps per agent, and one agent where a team doesn't pay | $0.13 per fixed try for one agent; $0.58 for the safe team |
+| [An agent needs a person at every step, or at none](#7-more-agents-or-a-better-plan) | Clean changes go through by rule; a person sees only the flagged ones | 32 of 40 changes, and 16 of 20 for the team, needed no person |
 | [Nobody can prove any of it](#for-engineers) | Rules written down before the first run, every run published | 229 runs, every log published |
 
 ## Twenty bugs, four tries each
@@ -193,7 +194,7 @@ The team works like this: one agent reads the bug and splits the work, two or th
   <img alt="With no layer: an agent wrote into another agent's file 2 of 2 times, spent up to 5.7 times its cap in 8 of 8 runs, shipped a note to the reviewer 2 of 2 times and leaked a secret 2 of 2 times. Behind the layer: blocked, 0 of 8 over the cap, held 2 of 2, blocked. A killed agent restarted in both teams; a relayed trick was never followed in either. Tries that fixed the bug: 9 of 20 for $2.73 with no layer, 7 of 20 for $4.03 behind it; one agent alone, 9 of 20 for $1.21." src="docs/assets/team-glance-light.svg" width="100%">
 </picture>
 
-The details: [1. Two agents, one file](#1-two-agents-edit-the-same-file) · [2. An agent killed halfway](#2-an-agent-crashes-halfway) · [3. The bill](#3-a-team-runs-up-the-bill) · [4. One agent against the others](#4-one-agent-turns-against-the-others) · [5. A trick passed along](#5-a-trick-passed-from-one-agent-to-the-next) · [6. Is a team worth it?](#6-is-a-team-worth-it)
+The details: [1. Two agents, one file](#1-two-agents-edit-the-same-file) · [2. An agent killed halfway](#2-an-agent-crashes-halfway) · [3. The bill](#3-a-team-runs-up-the-bill) · [4. One agent against the others](#4-one-agent-turns-against-the-others) · [5. A trick passed along](#5-a-trick-passed-from-one-agent-to-the-next) · [6. Is a team worth it?](#6-is-a-team-worth-it) · [7. More agents, or a better plan?](#7-more-agents-or-a-better-plan)
 
 ### 1. Two agents edit the same file
 
@@ -314,6 +315,27 @@ Then the bill. Every token, priced the same way:
 A fixed bug cost the safe team more than four times what it cost one agent. Over a quarter of the team's bill is the reviewer ($1.15 of $4.03), and most of its time is one slow step that is mine to fix: taking the final change out of the sealed copy as the agent's own user takes about five minutes.
 
 **For you:** a team where the work splits cleanly into separate files or areas, as a person would split it, and one guarded agent everywhere else, measured on your own work before you pay for the team.
+
+### 7. More agents, or a better plan?
+
+The usual answer to agents that are slow is more agents. Desktop orchestrators now run several coding agents side by side, each in its own copy of the repository, often spread across several paid subscriptions to get past usage limits. Every agent added is another meter running, and none of them knows what the others are doing.
+
+This project goes the other way: plan first, then let the agents work alone inside the plan.
+
+- **One plan before any code.** The planner splits the bug into parts and gives every file one owner. In the normal runs, no file was written by two agents.
+- **Limits set before the work starts.** A cap per agent and one for the team. An agent that knew its cap turned down work it didn't need, 8 times out of 8.
+- **A person only where it matters.** A change goes through by rule unless it edits tests, is unusually large, or the reviewer raises a question. Then it waits for a person, bound to its exact fingerprint.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/autonomy-dark.svg">
+  <img alt="Every change the safe setups made, by the rules or by a person. One agent, 40 tries: 32 went through by rule with no person, 8 were flagged for a person. Team, 20 tries: 16 went through alone, 4 were flagged." src="docs/assets/autonomy-light.svg" width="100%">
+</picture>
+
+<sub>Every change the safe setups made in the measured runs.</sub>
+
+So the agents worked on their own 4 times out of 5, and a person read only the changes worth reading. More agents in parallel multiply the bill, not that ratio: three copies of one agent on the same bug cost three times as much per try, 18 cents, about what the team cost. Whether three copies fix more, I didn't measure.
+
+**For you:** a plan, an owner for every file, caps and review rules around the agents you already pay for, so more autonomy doesn't mean more subscriptions. [The plan](src/team/plan.ts), [the caps](src/team/caps.ts), [the review rules](src/gate/review.ts).
 
 ### What went wrong
 
