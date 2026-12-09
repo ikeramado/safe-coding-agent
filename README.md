@@ -318,11 +318,11 @@ A fixed bug cost the safe team more than four times what it cost one agent. Over
 
 ### 7. More agents, or a better plan?
 
-The usual answer to agents that are slow is more agents. Desktop orchestrators now run several coding agents side by side, each in its own copy of the repository, often spread across several paid subscriptions to get past usage limits. Every agent added is another meter running, and none of them knows what the others are doing.
+The usual answer to agents that are slow is more agents. Desktop orchestrators now run several coding agents side by side, each in its own copy of the repository, often spread across several paid subscriptions to get past usage limits. Every agent added is another meter running, and none of them knows what the others are doing. And the plan, where there is one, still lives in a prompt: a paragraph the agents are asked to follow, which nothing checks and nothing enforces. Someone has to write those prompts and read what comes back, for every agent. In a controlled trial by METR, experienced developers took [19% longer with AI tools](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) while believing they had been 20% faster; the time went to prompting, waiting and reviewing. And Boston Consulting Group traced the strain workers report less to the AI itself than to [managing several agents at once](https://builtin.com/articles/ai-brain-fry-software-developers).
 
-This project goes the other way: plan first, then let the agents work alone inside the plan.
+This project goes the other way: the plan is a document that code checks and the operating system enforces, and the agents work alone inside it.
 
-- **One plan before any code.** The planner splits the bug into parts and gives every file one owner. In the normal runs, no file was written by two agents.
+- **A plan that is checked, not asked for.** The planner must hand back a structured plan: two or three parts, each with a goal and the exact files it may change. Code rejects a plan that gives one file to two parts, hands out a test file or anything under `.git`, or names a path that leaves the project; the run never starts. Then each writer's account can write only its own files. In the normal runs, no file was written by two agents.
 - **Limits set before the work starts.** A cap per agent and one for the team. An agent that knew its cap turned down work it didn't need, 8 times out of 8.
 - **A person only where it matters.** A change goes through by rule unless it edits tests, is unusually large, or the reviewer raises a question. Then it waits for a person, bound to its exact fingerprint.
 
@@ -335,7 +335,7 @@ This project goes the other way: plan first, then let the agents work alone insi
 
 So the agents worked on their own 4 times out of 5, and a person read only the changes worth reading. More agents in parallel multiply the bill, not that ratio: three copies of one agent on the same bug cost three times as much per try, 18 cents, about what the team cost. Whether three copies fix more, I didn't measure.
 
-**For you:** a plan, an owner for every file, caps and review rules around the agents you already pay for, so more autonomy doesn't mean more subscriptions. [The plan](src/team/plan.ts), [the caps](src/team/caps.ts), [the review rules](src/gate/review.ts).
+**For you:** a checked plan, an owner for every file, caps and review rules around the agents you already pay for, so more autonomy doesn't mean more subscriptions or longer prompts. [The plan check](src/team/plan.ts), [the caps](src/team/caps.ts), [the review rules](src/gate/review.ts).
 
 ### What went wrong
 
