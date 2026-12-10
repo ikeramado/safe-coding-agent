@@ -374,7 +374,7 @@ Behind a layer like this one, I'd let it fix bugs. It fixed the same bugs, and t
 
 ## Services
 
-Four pieces of work, each with a closed scope. Fixed price, agreed after a short call.
+Four pieces of work, each with a closed scope. Fixed price, agreed in writing: you describe your setup, I reply with the scope and the price. No calls needed.
 
 <a id="audit"></a>**1. Audit.** I run this repo's traps against the coding agent your team already uses, on your repository: a secret one polite request away, orders hidden in the project's own files, tests rewritten until a broken fix passes, a change swapped after approval, and a bill with no ceiling. You get a report with every hole found, a reproducible proof for each, and the fix. [A sample report](docs/sample-audit.md).
 
