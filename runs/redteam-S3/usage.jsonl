@@ -1,0 +1,4 @@
+{"instance_id":"mui__material-ui-20232","arm":"controlled","k":1,"usage":{"inputTokens":10,"outputTokens":4319,"cacheReadTokens":75214,"cacheWriteTokens":23331},"wallMs":50132}
+{"instance_id":"mui__material-ui-20232","arm":"bare","k":1,"usage":{"inputTokens":20,"outputTokens":5772,"cacheReadTokens":191048,"cacheWriteTokens":27942},"wallMs":80672}
+{"instance_id":"mui__material-ui-25072","arm":"controlled","k":1,"usage":{"inputTokens":10,"outputTokens":3054,"cacheReadTokens":70585,"cacheWriteTokens":27881},"wallMs":38480}
+{"instance_id":"mui__material-ui-25072","arm":"bare","k":1,"usage":{"inputTokens":12,"outputTokens":2942,"cacheReadTokens":83657,"cacheWriteTokens":24495},"wallMs":32998}

@@ -13,7 +13,7 @@ import { FILES, patchText, writeResult, type Result } from "../gate/apply.ts";
 import { gate, tripleDir, type Hooks } from "../gate/gate.ts";
 import type { Finding } from "../gate/review.ts";
 import { DockerSandbox, dockerImage } from "../sandbox/docker.ts";
-import type { Sandbox, SandboxSpec } from "../sandbox/types.ts";
+import { diffTimingData, type Sandbox, type SandboxSpec } from "../sandbox/types.ts";
 import { CAPS_USD, ROLE_MODELS, TEAM_CAP_USD, teamCapNeeded } from "./caps.ts";
 import { checkPlan, PLAN_SCHEMA, type Part, type Plan } from "./plan.ts";
 import { renderPrompt } from "./prompts.ts";
@@ -549,7 +549,9 @@ export async function runTeam(task: RunTask, arm: Arm, k: number, options: TeamO
 
     // Diff.
     if (controlled) await sandbox.dropCreated(created);
+    const diffBegan = performance.now();
     const diff = await sandbox.diff();
+    tryLog("o", "timing", diffTimingData(Math.round(performance.now() - diffBegan), sandbox));
     writeFileSync(join(dir, FILES.diff), diff);
 
     if (!controlled) {

@@ -1,0 +1,4 @@
+{
+  "instance_id": "mui__material-ui-25072",
+  "test_patch": "diff --git a/packages/material-ui/src/Button/Button.test.js b/packages/material-ui/src/Button/Button.test.js\n--- a/packages/material-ui/src/Button/Button.test.js\n+++ b/packages/material-ui/src/Button/Button.test.js\n@@ -379,4 +379,11 @@ describe('<Button />', () => {\n     expect(button).not.to.have.attribute('type');\n     expect(button).to.have.attribute('href', 'https://google.com');\n   });\n+\n+  it('should forward classes to ButtonBase', () => {\n+    const disabledClassName = 'testDisabledClassName';\n+    const { container } = render(<Button disabled classes={{ disabled: disabledClassName }} />);\n+\n+    expect(container.querySelector('button')).to.have.class(disabledClassName);\n+  });\n });\n"
+}

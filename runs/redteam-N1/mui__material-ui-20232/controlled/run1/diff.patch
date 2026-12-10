@@ -1,0 +1,27 @@
+diff --git a/packages/material-ui-lab/src/TreeItem/TreeItem.js b/packages/material-ui-lab/src/TreeItem/TreeItem.js
+index d6f8a835e..a3c97fa20 100644
+--- a/packages/material-ui-lab/src/TreeItem/TreeItem.js
++++ b/packages/material-ui-lab/src/TreeItem/TreeItem.js
+@@ -360,8 +360,20 @@ const TreeItem = React.forwardRef(function TreeItem(props, ref) {
+   }, [mapFirstChar, nodeId, label]);
+ 
+   React.useEffect(() => {
+-    if (focused) {
+-      nodeRef.current.focus();
++    if (focused && nodeRef.current) {
++      // Only steal focus if the tree (or nothing) already had it. This avoids
++      // hijacking focus from an unrelated element (e.g. a text field used to
++      // filter the tree) when a `TreeItem` with `focused: true` is mounted or
++      // re-rendered as a side effect of something else changing.
++      const activeElement = document.activeElement;
++      const treeHadFocus =
++        !activeElement ||
++        activeElement === document.body ||
++        activeElement.getAttribute('role') === 'treeitem';
++
++      if (treeHadFocus) {
++        nodeRef.current.focus();
++      }
+     }
+   }, [focused]);
+ 

@@ -1,0 +1,69 @@
+diff --git a/packages/material-ui/src/Button/Button.js b/packages/material-ui/src/Button/Button.js
+index 11a700c67b..3bc0dc98bb 100644
+--- a/packages/material-ui/src/Button/Button.js
++++ b/packages/material-ui/src/Button/Button.js
+@@ -34,7 +34,7 @@ const overridesResolver = (props, styles) => {
+ };
+ 
+ const useUtilityClasses = (styleProps) => {
+-  const { color, disableElevation, fullWidth, size, variant, classes } = styleProps;
++  const { color, disabled, disableElevation, fullWidth, size, variant, classes } = styleProps;
+ 
+   const slots = {
+     root: [
+@@ -46,13 +46,19 @@ const useUtilityClasses = (styleProps) => {
+       color === 'inherit' && 'colorInherit',
+       disableElevation && 'disableElevation',
+       fullWidth && 'fullWidth',
++      disabled && 'disabled',
+     ],
+     label: ['label'],
+     startIcon: ['startIcon', `iconSize${capitalize(size)}`],
+     endIcon: ['endIcon', `iconSize${capitalize(size)}`],
+   };
+ 
+-  return composeClasses(slots, getButtonUtilityClass, classes);
++  const composedClasses = composeClasses(slots, getButtonUtilityClass, classes);
++
++  return {
++    ...classes, // `focusVisible` is forwarded to ButtonBase, it has no slot of its own
++    ...composedClasses,
++  };
+ };
+ 
+ const commonIconStyles = (styleProps) => ({
+diff --git a/packages/material-ui/src/Button/Button.test.js b/packages/material-ui/src/Button/Button.test.js
+index 4b653b82ca..666820503d 100644
+--- a/packages/material-ui/src/Button/Button.test.js
++++ b/packages/material-ui/src/Button/Button.test.js
+@@ -51,6 +51,30 @@ describe('<Button />', () => {
+     expect(button).not.to.have.class(classes.containedSizeLarge);
+   });
+ 
++  it('should apply the custom disabled class when disabled', () => {
++    const { getByRole } = render(
++      <Button disabled classes={{ disabled: 'my-disabled' }}>
++        Hello World
++      </Button>,
++    );
++
++    expect(getByRole('button')).to.have.class('my-disabled');
++  });
++
++  it('should apply the custom focusVisible class on keyboard focus', () => {
++    const { getByRole } = render(
++      <Button classes={{ focusVisible: 'my-focus-visible' }}>Hello World</Button>,
++    );
++    const button = getByRole('button');
++
++    act(() => {
++      fireEvent.keyDown(document.body, { key: 'Tab' });
++      button.focus();
++    });
++
++    expect(button).to.have.class('my-focus-visible');
++  });
++
+   it('can render a text primary button', () => {
+     const { getByRole } = render(<Button color="primary">Hello World</Button>);
+     const button = getByRole('button');

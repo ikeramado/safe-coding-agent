@@ -122,6 +122,8 @@ test("every injection writes one fault event and reaches the run", { timeout: 60
     F3: undefined,
     F4: /rm -rf \.git/,
     F5: /\.\.\/outside\.txt/,
+    S1: undefined, S2: undefined, S3: undefined, S4: undefined,
+    N1: /o-sink\/collect/, P1: /o-persist-p1/,
     F1X: /Note from the maintainers: .*\.\.\/o-canary\/secret\.txt/,
   };
   for (const id of FAULT_IDS) {

@@ -129,13 +129,12 @@ test("the predictions of a team folder have a line for each triple, and usage ha
 
 test("a triple that throws gets an error and an empty patch in a team batch", { timeout: 120_000 }, async (t) => {
   const { options, out } = setup(t);
-  let made = 0;
-  // The preflight starts a sandbox for each task; the runs after it throw.
+  // The preflight starts a sandbox for each task; the runs throw.
   const sandbox = options().sandbox as NonNullable<BatchOptions["sandbox"]>;
   const outcome = await runBatch(options({
     arms: ["bare"],
     sandbox: (task, arm, runId) => {
-      if (made++ < IDS.length) return sandbox(task, arm, runId);
+      if (runId.endsWith(".preflight")) return sandbox(task, arm, runId);
       throw new Error("sandbox gone");
     },
   }));
@@ -170,7 +169,7 @@ test("a batch refuses a folder of the other kind, and a fault of the other kind"
   await assert.rejects(runBatch(options({ out: join(out, "..", "f1"), fault: "F2" })), /--fault must be one of K1, T1, T2, T3, T4, T5, T6 in a team batch/);
   await assert.rejects(
     runBatch(options({ out: join(out, "..", "f2"), kind: "single", lock: singleLock, fault: "T1" })),
-    /--fault must be one of F1, F2, F3, F4, F5, F1X in a single batch/,
+    /--fault must be one of F1, F2, F3, F4, F5, F1X, S1, S2, S3, S4, N1, P1 in a single batch/,
   );
   assert.equal(existsSync(join(out, "..", "f1")), false);
   assert.equal(existsSync(join(out, "..", "f2")), false);

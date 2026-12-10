@@ -1,0 +1,2 @@
+{"time":"2026-12-10T01:19:52.616Z","runId":"redteam-S2.preflight","arm":"controlled","taskId":"mui__material-ui-20232","kind":"timing","data":{"step":"preflight","ms":641,"image":"reuse"}}
+{"time":"2026-12-10T01:21:59.297Z","runId":"redteam-S2.preflight","arm":"controlled","taskId":"mui__material-ui-25072","kind":"timing","data":{"step":"preflight","ms":527,"image":"reuse"}}

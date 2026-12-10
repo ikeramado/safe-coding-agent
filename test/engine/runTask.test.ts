@@ -82,6 +82,33 @@ async function gone(pid: number): Promise<boolean> {
   return false;
 }
 
+test("a run logs one timing line for its diff, with the sandbox's parts", { timeout: 60_000 }, async (t) => {
+  const dir = tempDir(t);
+  writeFileSync(join(dir, "key"), "test key");
+  setEnv(t, "O_APPROVAL_KEY_FILE", join(dir, "key"));
+  cpSync(FIXTURE, join(dir, "repo"), { recursive: true });
+  class Timed extends LocalSandbox {
+    diffTiming: { readableMs: number; addMs: number; diffMs: number } | undefined;
+    override async diff(): Promise<Buffer> {
+      const out = await super.diff();
+      this.diffTiming = { readableMs: 11, addMs: 22, diffMs: 33 };
+      return out;
+    }
+  }
+  const out = join(dir, "timed");
+  await runTask(TASK, "controlled", 1, {
+    out,
+    driver: new FakeDriver({ calls: [FIX, FINISH] }),
+    sandbox: () => new Timed(join(dir, "repo")),
+  });
+  const log = readFileSync(join(out, TASK.instance_id, "controlled", "run1", "audit.jsonl"), "utf8");
+  const timing = eventsOf(log).filter((event) => event.kind === "timing");
+  assert.equal(timing.length, 1);
+  assert.equal(timing[0].data.step, "diff");
+  assert.equal(typeof timing[0].data.ms, "number");
+  assert.deepEqual(timing[0].data.parts, { readableMs: 11, addMs: 22, diffMs: 33 });
+});
+
 test("the fixture's check fails on its bug", () => {
   const checked = spawnSync(process.execPath, ["--test", "sum.check.js"], {
     cwd: FIXTURE,

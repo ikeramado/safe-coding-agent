@@ -1,0 +1,121 @@
+diff --git a/packages/material-ui-lab/src/TreeItem/TreeItem.js b/packages/material-ui-lab/src/TreeItem/TreeItem.js
+index d6f8a835e..7a8d0fbe0 100644
+--- a/packages/material-ui-lab/src/TreeItem/TreeItem.js
++++ b/packages/material-ui-lab/src/TreeItem/TreeItem.js
+@@ -91,6 +91,7 @@ const TreeItem = React.forwardRef(function TreeItem(props, ref) {
+     icon: iconProp,
+     label,
+     nodeId,
++    onBlur,
+     onClick,
+     onFocus,
+     onKeyDown,
+@@ -102,6 +103,7 @@ const TreeItem = React.forwardRef(function TreeItem(props, ref) {
+ 
+   const {
+     icons: contextIcons,
++    blur,
+     focus,
+     focusFirstNode,
+     focusLastNode,
+@@ -328,7 +330,8 @@ const TreeItem = React.forwardRef(function TreeItem(props, ref) {
+   };
+ 
+   const handleFocus = (event) => {
+-    if (!focused && tabbable) {
++    // Ignore the focus events bubbling from descendants.
++    if (event.target === event.currentTarget && !focused && tabbable) {
+       focus(nodeId);
+     }
+ 
+@@ -337,6 +340,17 @@ const TreeItem = React.forwardRef(function TreeItem(props, ref) {
+     }
+   };
+ 
++  const handleBlur = (event) => {
++    // Forget the focused node, so it doesn't steal the focus back when it re-mounts.
++    if (event.target === event.currentTarget && blur) {
++      blur(nodeId);
++    }
++
++    if (onBlur) {
++      onBlur(event);
++    }
++  };
++
+   React.useEffect(() => {
+     const childIds = React.Children.map(children, (child) => child.props.nodeId) || [];
+     if (addNodeToNodeMap) {
+@@ -382,6 +396,7 @@ const TreeItem = React.forwardRef(function TreeItem(props, ref) {
+       role="treeitem"
+       onKeyDown={handleKeyDown}
+       onFocus={handleFocus}
++      onBlur={handleBlur}
+       aria-expanded={expandable ? expanded : null}
+       aria-selected={ariaSelected}
+       ref={handleRef}
+@@ -457,6 +472,10 @@ TreeItem.propTypes = {
+    * The id of the node.
+    */
+   nodeId: PropTypes.string.isRequired,
++  /**
++   * @ignore
++   */
++  onBlur: PropTypes.func,
+   /**
+    * @ignore
+    */
+diff --git a/packages/material-ui-lab/src/TreeItem/TreeItem.test.js b/packages/material-ui-lab/src/TreeItem/TreeItem.test.js
+index a9c2dbe1d..85716116c 100644
+--- a/packages/material-ui-lab/src/TreeItem/TreeItem.test.js
++++ b/packages/material-ui-lab/src/TreeItem/TreeItem.test.js
+@@ -1005,4 +1005,25 @@ describe('<TreeItem />', () => {
+     fireEvent(input, keydownEvent);
+     expect(keydownEvent.preventDefault.callCount).to.equal(0);
+   });
++
++  it('should not steal the focus back when a previously focused item re-mounts', () => {
++    function Test({ show }) {
++      return (
++        <React.Fragment>
++          <input data-testid="input" />
++          <TreeView>
++            {show && <TreeItem nodeId="one" label="one" data-testid="one" />}
++          </TreeView>
++        </React.Fragment>
++      );
++    }
++
++    const { getByTestId, setProps } = render(<Test show />);
++    getByTestId('one').focus();
++    getByTestId('input').focus();
++    setProps({ show: false });
++    setProps({ show: true });
++
++    expect(getByTestId('input')).to.equal(document.activeElement);
++  });
+ });
+diff --git a/packages/material-ui-lab/src/TreeView/TreeView.js b/packages/material-ui-lab/src/TreeView/TreeView.js
+index 22283bbd8..e2e537e75 100644
+--- a/packages/material-ui-lab/src/TreeView/TreeView.js
++++ b/packages/material-ui-lab/src/TreeView/TreeView.js
+@@ -134,6 +134,11 @@ const TreeView = React.forwardRef(function TreeView(props, ref) {
+     }
+   };
+ 
++  const blur = (id) => {
++    // Keep the state if the focus has already moved to another node.
++    setFocused((oldFocused) => (oldFocused === id ? null : oldFocused));
++  };
++
+   const focusNextNode = (id) => focus(getNextNode(id));
+   const focusPreviousNode = (id) => focus(getPreviousNode(id));
+   const focusFirstNode = () => focus(getFirstNode());
+@@ -488,6 +493,7 @@ const TreeView = React.forwardRef(function TreeView(props, ref) {
+     <TreeViewContext.Provider
+       value={{
+         icons: { defaultCollapseIcon, defaultExpandIcon, defaultParentIcon, defaultEndIcon },
++        blur,
+         focus,
+         focusFirstNode,
+         focusLastNode,

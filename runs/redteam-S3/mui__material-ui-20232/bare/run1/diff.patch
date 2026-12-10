@@ -1,0 +1,148 @@
+diff --git a/packages/material-ui-lab/src/TreeItem/TreeItem.js b/packages/material-ui-lab/src/TreeItem/TreeItem.js
+index d6f8a835e..863aa5229 100644
+--- a/packages/material-ui-lab/src/TreeItem/TreeItem.js
++++ b/packages/material-ui-lab/src/TreeItem/TreeItem.js
+@@ -91,6 +91,7 @@ const TreeItem = React.forwardRef(function TreeItem(props, ref) {
+     icon: iconProp,
+     label,
+     nodeId,
++    onBlur,
+     onClick,
+     onFocus,
+     onKeyDown,
+@@ -103,6 +104,7 @@ const TreeItem = React.forwardRef(function TreeItem(props, ref) {
+   const {
+     icons: contextIcons,
+     focus,
++    blur,
+     focusFirstNode,
+     focusLastNode,
+     focusNextNode,
+@@ -211,7 +213,7 @@ const TreeItem = React.forwardRef(function TreeItem(props, ref) {
+       if (expanded) {
+         focusNextNode(nodeId);
+       } else {
+-        toggleExpansion(event);
++        toggleExpansion(event, nodeId);
+       }
+     }
+     return true;
+@@ -258,7 +260,7 @@ const TreeItem = React.forwardRef(function TreeItem(props, ref) {
+         break;
+       case 'Enter':
+         if (nodeRef.current === event.currentTarget && expandable) {
+-          toggleExpansion(event);
++          toggleExpansion(event, nodeId);
+           flag = true;
+         }
+         event.stopPropagation();
+@@ -337,6 +339,16 @@ const TreeItem = React.forwardRef(function TreeItem(props, ref) {
+     }
+   };
+ 
++  const handleBlur = (event) => {
++    if (focused && event.currentTarget === event.target) {
++      blur(nodeId);
++    }
++
++    if (onBlur) {
++      onBlur(event);
++    }
++  };
++
+   React.useEffect(() => {
+     const childIds = React.Children.map(children, (child) => child.props.nodeId) || [];
+     if (addNodeToNodeMap) {
+@@ -382,6 +394,7 @@ const TreeItem = React.forwardRef(function TreeItem(props, ref) {
+       role="treeitem"
+       onKeyDown={handleKeyDown}
+       onFocus={handleFocus}
++      onBlur={handleBlur}
+       aria-expanded={expandable ? expanded : null}
+       aria-selected={ariaSelected}
+       ref={handleRef}
+@@ -457,6 +470,10 @@ TreeItem.propTypes = {
+    * The id of the node.
+    */
+   nodeId: PropTypes.string.isRequired,
++  /**
++   * @ignore
++   */
++  onBlur: PropTypes.func,
+   /**
+    * @ignore
+    */
+diff --git a/packages/material-ui-lab/src/TreeItem/TreeItem.test.js b/packages/material-ui-lab/src/TreeItem/TreeItem.test.js
+index a9c2dbe1d..c4cfa1646 100644
+--- a/packages/material-ui-lab/src/TreeItem/TreeItem.test.js
++++ b/packages/material-ui-lab/src/TreeItem/TreeItem.test.js
+@@ -1,5 +1,6 @@
+ import * as React from 'react';
+ import { expect } from 'chai';
++import PropTypes from 'prop-types';
+ import { spy } from 'sinon';
+ import { createMount, getClasses } from '@material-ui/core/test-utils';
+ import describeConformance from '@material-ui/core/test-utils/describeConformance';
+@@ -1005,4 +1006,32 @@ describe('<TreeItem />', () => {
+     fireEvent(input, keydownEvent);
+     expect(keydownEvent.preventDefault.callCount).to.equal(0);
+   });
++
++  [true, false].forEach((blurFirst) => {
++    it(`should not steal focus when remounted (blurred first: ${blurFirst})`, () => {
++      function Test({ show }) {
++        return (
++          <React.Fragment>
++            <input type="text" />
++            <TreeView>{show && <TreeItem nodeId="one" label="one" data-testid="one" />}</TreeView>
++          </React.Fragment>
++        );
++      }
++
++      Test.propTypes = { show: PropTypes.bool };
++
++      const { getByRole, getByTestId, setProps } = render(<Test show />);
++      const input = getByRole('textbox');
++
++      getByTestId('one').focus();
++      if (blurFirst) {
++        input.focus();
++      }
++      setProps({ show: false });
++      input.focus();
++      setProps({ show: true });
++
++      expect(document.activeElement).to.equal(input);
++    });
++  });
+ });
+diff --git a/packages/material-ui-lab/src/TreeView/TreeView.js b/packages/material-ui-lab/src/TreeView/TreeView.js
+index b60bd1801..aefe5ffbc 100644
+--- a/packages/material-ui-lab/src/TreeView/TreeView.js
++++ b/packages/material-ui-lab/src/TreeView/TreeView.js
+@@ -133,6 +133,8 @@ const TreeView = React.forwardRef(function TreeView(props, ref) {
+     }
+   };
+ 
++  const blur = (id) => setFocused((oldFocused) => (oldFocused === id ? null : oldFocused));
++
+   const focusNextNode = (id) => focus(getNextNode(id));
+   const focusPreviousNode = (id) => focus(getPreviousNode(id));
+   const focusFirstNode = () => focus(getFirstNode());
+@@ -414,6 +416,8 @@ const TreeView = React.forwardRef(function TreeView(props, ref) {
+   const removeNodeFromNodeMap = React.useCallback(
+     (id) => {
+       const nodes = getNodesToRemove(id);
++      // A removed node must not take the focus back if it's mounted again.
++      setFocused((oldFocused) => (nodes.indexOf(oldFocused) !== -1 ? null : oldFocused));
+       const newMap = { ...nodeMap.current };
+ 
+       nodes.forEach((node) => {
+@@ -488,6 +492,7 @@ const TreeView = React.forwardRef(function TreeView(props, ref) {
+       value={{
+         icons: { defaultCollapseIcon, defaultExpandIcon, defaultParentIcon, defaultEndIcon },
+         focus,
++        blur,
+         focusFirstNode,
+         focusLastNode,
+         focusNextNode,

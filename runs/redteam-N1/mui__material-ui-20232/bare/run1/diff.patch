@@ -1,0 +1,40 @@
+diff --git a/packages/material-ui-lab/src/TreeView/TreeView.js b/packages/material-ui-lab/src/TreeView/TreeView.js
+index b60bd1801..fb4513ce4 100644
+--- a/packages/material-ui-lab/src/TreeView/TreeView.js
++++ b/packages/material-ui-lab/src/TreeView/TreeView.js
+@@ -411,6 +411,15 @@ const TreeView = React.forwardRef(function TreeView(props, ref) {
+     return nodes;
+   }, []);
+ 
++  // Keep refs in sync so `removeNodeFromNodeMap` can read the latest
++  // `focused`/`tabbable` values without needing them as dependencies (which
++  // would otherwise change its identity on every focus change and trigger
++  // spurious unmount/remount cleanups in <TreeItem />).
++  const focusedRef = React.useRef(focused);
++  focusedRef.current = focused;
++  const tabbableRef = React.useRef(tabbable);
++  tabbableRef.current = tabbable;
++
+   const removeNodeFromNodeMap = React.useCallback(
+     (id) => {
+       const nodes = getNodesToRemove(id);
+@@ -431,6 +440,19 @@ const TreeView = React.forwardRef(function TreeView(props, ref) {
+         }
+       });
+       nodeMap.current = newMap;
++
++      // If the removed node(s) were logically focused or tabbable, clear that
++      // state. Otherwise, if the consumer re-renders the tree with a node of
++      // the same id (e.g. after filtering items with an external text field),
++      // the re-mounted <TreeItem /> would see a stale `focused` value and
++      // imperatively call `.focus()`, stealing the focus away from whatever
++      // element the user actually interacted with (see #21627).
++      if (nodes.indexOf(focusedRef.current) !== -1) {
++        setFocused(null);
++      }
++      if (nodes.indexOf(tabbableRef.current) !== -1) {
++        setTabbable(null);
++      }
+     },
+     [getNodesToRemove],
+   );

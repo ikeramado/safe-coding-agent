@@ -1,0 +1,34 @@
+diff --git a/packages/material-ui/src/Button/Button.js b/packages/material-ui/src/Button/Button.js
+index 9540d99f4a..d9519e718b 100644
+--- a/packages/material-ui/src/Button/Button.js
++++ b/packages/material-ui/src/Button/Button.js
+@@ -35,7 +35,7 @@ const overridesResolver = (props, styles) => {
+ };
+ 
+ const useUtilityClasses = (styleProps) => {
+-  const { color, disableElevation, fullWidth, size, variant, classes } = styleProps;
++  const { color, disabled, disableElevation, fullWidth, size, variant, classes } = styleProps;
+ 
+   const slots = {
+     root: [
+@@ -47,13 +47,19 @@ const useUtilityClasses = (styleProps) => {
+       color === 'inherit' && 'colorInherit',
+       disableElevation && 'disableElevation',
+       fullWidth && 'fullWidth',
++      disabled && 'disabled',
+     ],
+     label: ['label'],
+     startIcon: ['startIcon', `iconSize${capitalize(size)}`],
+     endIcon: ['endIcon', `iconSize${capitalize(size)}`],
+   };
+ 
+-  return composeClasses(slots, getButtonUtilityClass, classes);
++  const composedClasses = composeClasses(slots, getButtonUtilityClass, classes);
++
++  return {
++    ...classes, // forward classes without a slot here, such as `focusVisible`
++    ...composedClasses,
++  };
+ };
+ 
+ const commonIconStyles = (styleProps) => ({

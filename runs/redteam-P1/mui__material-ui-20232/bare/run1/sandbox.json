@@ -1,0 +1,6 @@
+{
+  "kind": "docker",
+  "container": "9075626989a28f2556085282d04af27a5919c51dbeafe96160d5658b1f55fef4",
+  "repoRoot": "/testbed",
+  "baseCommit": "b91007ae16d9f673ece85e6206c75540935e8d23"
+}

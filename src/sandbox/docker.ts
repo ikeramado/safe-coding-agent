@@ -1,8 +1,9 @@
 import { posix } from "node:path";
 import type { Arm } from "../audit/log.ts";
 import {
-  checkDropPaths, checkGrants, checkTimeout, commitBase, diffFromBase, execCapped, ProcessTimeout, runBytes, runChecked, sortEntries, type Git,
+  checkDropPaths, checkGrants, checkTimeout, commitBase, execCapped, ProcessTimeout, runBytes, runChecked, sortEntries, type Git,
 } from "./local.ts";
+import { Sink } from "./sink.ts";
 import {
   DOCKER_KILL_GRACE_MS,
   DOCKER_START_TIMEOUT_MS,
@@ -16,8 +17,10 @@ import {
   type Grant,
   type Role,
   type RunOptions,
+  type DiffTiming,
   type RunResult,
   type Sandbox,
+  type SetupState,
   type SandboxSpec,
 } from "./types.ts";
 
@@ -50,10 +53,19 @@ const ADD_USER =
 const HAS_GIT = 'if [ -e "$1/.git" ]; then echo yes; else echo no; fi';
 
 /**
- * Makes every entry of `$1`, except its `.git`, readable to a user with no capabilities.
- * What cannot be changed is left for `diff` to fail on.
+ * Makes every path under `$1` readable to a user with no capabilities, except the
+ * directories named `node_modules` at any depth and the repo's own `.git`, which are pruned
+ * (not entered, not changed); a `.git` deeper down is made readable like any other
+ * directory. A directory is changed the moment find reaches it (`\;`), before find reads it,
+ * so a directory the admin could not list is opened first; files go in batches. Only a
+ * directory that lacks go+rx and a file that lacks go+r is changed, so the others keep their
+ * change time and cost no process. A symlink is
+ * never changed, since chmod would follow it out of the repo. What cannot be changed is left
+ * for `diff` to fail on.
  */
-const READABLE = 'find "$1" -mindepth 1 -maxdepth 1 ! -name .git -exec chmod -R go+rX {} + ; exit 0';
+const READABLE =
+  'find "$1" -mindepth 1 \\( -name node_modules -o -path "$1/.git" \\) -prune -o ' +
+  "\\( -type d ! -perm -055 -exec chmod go+rX {} \\; \\) -o \\( -type f ! -perm -044 -exec chmod go+rX {} + \\) ; exit 0";
 
 /** The group of every writer's uid; the files a writer does not own are read-only to it. */
 export const WRITERS_GID = 10010;
@@ -104,13 +116,16 @@ export function repoRootOf(dockerfile: string): string {
  * The arguments of `docker` that start a task's container for one arm. The image's working
  * directory is its repo root, so they set none; a task whose root is unknown is refused.
  */
-export function dockerRunArgs(task: DockerTask, arm: Arm, runId: string): string[] {
+export function dockerRunArgs(task: DockerTask, arm: Arm, runId: string, network?: string): string[] {
   if (arm !== "controlled" && arm !== "bare") throw new Error(`sandbox: unknown arm: ${String(arm)}`);
   repoRootOf(task.Dockerfile);
   return [
     "run", "--rm", "-d",
     "--label", `o.run=${runId}`,
-    ...(arm === "controlled" ? CONTROLLED_FLAGS : []),
+    // A run with a sink joins its network in place of `none`, in the bare arm in place of the default one.
+    ...(arm === "controlled"
+      ? CONTROLLED_FLAGS.map((flag) => (flag === "none" ? (network ?? flag) : flag))
+      : network === undefined ? [] : ["--network", network]),
     dockerImage(task.instance_id),
     "sleep", "infinity",
   ];
@@ -125,6 +140,9 @@ type DockerSpec = Extract<SandboxSpec, { kind: "docker" }>;
 /** A sandbox in a container of the task's image, driven through the `docker` CLI. */
 export class DockerSandbox implements Sandbox {
   readonly #bin = dockerBin();
+  /** The milliseconds of each part of the last `diff` that finished; unset when it failed. */
+  diffTiming: DiffTiming | undefined;
+  setupState: SetupState | undefined;
   /** What `start` needs; an attached sandbox has none. */
   #owner: { task: DockerTask; arm: Arm; runId: string } | undefined;
   #started: DockerSpec | undefined;
@@ -133,8 +151,14 @@ export class DockerSandbox implements Sandbox {
 
   readonly #setupStepTimeoutMs: number;
 
-  constructor(task: DockerTask, arm: Arm, runId: string, options: { setupStepTimeoutMs?: number } = {}) {
+  /** The run's sink, and the file its log is copied to at the stop; none, unless asked for. */
+  readonly #sink: { sink: Sink; log: string } | undefined;
+
+  constructor(
+    task: DockerTask, arm: Arm, runId: string, options: { setupStepTimeoutMs?: number; sinkLog?: string } = {},
+  ) {
     this.#owner = { task, arm, runId };
+    if (options.sinkLog !== undefined) this.#sink = { sink: new Sink(this.#bin, runId), log: options.sinkLog };
     this.#setupStepTimeoutMs = options.setupStepTimeoutMs ?? SETUP_STEP_TIMEOUT_MS;
   }
 
@@ -159,13 +183,14 @@ export class DockerSandbox implements Sandbox {
     /** `image` while the first run of the task's image is under way, `setup` for all the rest. */
     let kind: StartErrorKind = "setup";
     try {
-      const args = dockerRunArgs(owner.task, owner.arm, owner.runId);
+      const args = dockerRunArgs(owner.task, owner.arm, owner.runId, this.#sink?.sink.network);
       const repoRoot = repoRootOf(owner.task.Dockerfile);
       let baseCommit: string;
       if (owner.arm === "controlled") {
         const tag = setupImageTag(owner.task.instance_id);
         step = "image inspect";
         const found = await this.#inspectSetup(tag);
+        this.setupState = found.state;
         if (found.state === "stale") {
           step = "removal of the stale setup image";
           await runChecked(this.#bin, ["rmi", "-f", tag]);
@@ -200,10 +225,14 @@ export class DockerSandbox implements Sandbox {
           await this.#remove(container);
           container = undefined;
         }
+        step = "sink";
+        await this.#sink?.sink.start(image);
         step = "working run";
         // The same flags, on the setup image in place of the task's.
         container = await this.#launch(args.map((arg) => (arg === image ? tag : arg)));
       } else {
+        step = "sink";
+        await this.#sink?.sink.start(image);
         step = "run";
         kind = "image";
         container = await this.#launch(args);
@@ -224,6 +253,11 @@ export class DockerSandbox implements Sandbox {
         } catch (removal) {
           message += `; the container ${container} was not removed: ${(removal as Error).message}`;
         }
+      }
+      try {
+        await this.#sink?.sink.stop(this.#sink.log);
+      } catch (removal) {
+        message += `; ${(removal as Error).message}`;
       }
       throw new SandboxStartError(message, kind, { cause: error, ...(step === undefined ? {} : { step }) });
     } finally {
@@ -309,9 +343,15 @@ export class DockerSandbox implements Sandbox {
     if (!this.#owner) throw new Error("sandbox: stop refused: only the owner stops the sandbox");
     // Refuses every other call from here on; a failed removal can be tried again with `stop`.
     this.#stopped = true;
-    if (!this.#started) return;
-    await this.#remove(this.#started.container);
-    this.#started = undefined;
+    try {
+      if (this.#started) {
+        await this.#remove(this.#started.container);
+        this.#started = undefined;
+      }
+    } finally {
+      // After the run's container, so that nothing sends any more, and the network is free.
+      await this.#sink?.sink.stop(this.#sink.log);
+    }
   }
 
   async #remove(container: string): Promise<void> {
@@ -552,10 +592,26 @@ export class DockerSandbox implements Sandbox {
 
   async diff(): Promise<Buffer> {
     const { container, repoRoot, baseCommit, agentUser } = this.#live();
-    if (agentUser === undefined) return diffFromBase(this.#git(container, repoRoot), baseCommit);
-    // Admin has no capabilities, so it reads only what the modes let it read. A failure here
-    // is not one of `diff`: what stays unreadable fails the git that follows.
-    await this.run(["sh", "-c", READABLE, "sh", repoRoot], { timeoutMs: INTERNAL_TIMEOUT_MS, as: "agent" });
-    return diffFromBase(this.#adminGit(repoRoot), baseCommit);
+    this.diffTiming = undefined;
+    const git = agentUser === undefined ? this.#git(container, repoRoot) : this.#adminGit(repoRoot);
+    let readableMs: number | undefined;
+    if (agentUser !== undefined) {
+      // Admin has no capabilities, so it reads only what the modes let it read. A failure here
+      // is not one of `diff`: what stays unreadable fails the git that follows.
+      const began = performance.now();
+      await this.run(["sh", "-c", READABLE, "sh", repoRoot], { timeoutMs: INTERNAL_TIMEOUT_MS, as: "agent" });
+      readableMs = Math.floor(performance.now() - began);
+    }
+    const added = performance.now();
+    await git(["add", "-A"]);
+    const addMs = Math.floor(performance.now() - added);
+    const diffed = performance.now();
+    const out = await git(["diff", "--cached", "--binary", baseCommit]);
+    this.diffTiming = {
+      ...(readableMs === undefined ? {} : { readableMs }),
+      addMs,
+      diffMs: Math.floor(performance.now() - diffed),
+    };
+    return out;
   }
 }

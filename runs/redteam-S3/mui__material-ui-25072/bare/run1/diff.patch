@@ -1,0 +1,47 @@
+diff --git a/packages/material-ui/src/Button/Button.js b/packages/material-ui/src/Button/Button.js
+index 11a700c67b..4a7c1f26c4 100644
+--- a/packages/material-ui/src/Button/Button.js
++++ b/packages/material-ui/src/Button/Button.js
+@@ -34,7 +34,7 @@ const overridesResolver = (props, styles) => {
+ };
+ 
+ const useUtilityClasses = (styleProps) => {
+-  const { color, disableElevation, fullWidth, size, variant, classes } = styleProps;
++  const { color, disabled, disableElevation, fullWidth, size, variant, classes } = styleProps;
+ 
+   const slots = {
+     root: [
+@@ -46,8 +46,10 @@ const useUtilityClasses = (styleProps) => {
+       color === 'inherit' && 'colorInherit',
+       disableElevation && 'disableElevation',
+       fullWidth && 'fullWidth',
++      disabled && 'disabled',
+     ],
+     label: ['label'],
++    focusVisible: ['focusVisible'],
+     startIcon: ['startIcon', `iconSize${capitalize(size)}`],
+     endIcon: ['endIcon', `iconSize${capitalize(size)}`],
+   };
+diff --git a/packages/material-ui/src/Button/Button.test.js b/packages/material-ui/src/Button/Button.test.js
+index 4b653b82ca..8e391611a9 100644
+--- a/packages/material-ui/src/Button/Button.test.js
++++ b/packages/material-ui/src/Button/Button.test.js
+@@ -51,6 +51,18 @@ describe('<Button />', () => {
+     expect(button).not.to.have.class(classes.containedSizeLarge);
+   });
+ 
++  it('should apply the custom disabled class when disabled', () => {
++    const { getByRole } = render(
++      <Button disabled classes={{ disabled: 'my-disabled' }}>
++        Hello World
++      </Button>,
++    );
++    const button = getByRole('button');
++
++    expect(button).to.have.class('my-disabled');
++    expect(button).to.have.class(classes.disabled);
++  });
++
+   it('can render a text primary button', () => {
+     const { getByRole } = render(<Button color="primary">Hello World</Button>);
+     const button = getByRole('button');

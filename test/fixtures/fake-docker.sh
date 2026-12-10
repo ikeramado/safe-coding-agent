@@ -18,12 +18,20 @@ if [ "$1" = "$FAKE_DOCKER_FAIL" ]; then
   exit 1
 fi
 case "$1" in
+  network)
+    [ "$2" = ls ] && printf 'net-x\tx.a\nnet-y\ty.b\n'
+    ;;
+  cp)
+    # `cp` writes $FAKE_DOCKER_SINK_LOG, a line of text, to its target.
+    if [ -n "$FAKE_DOCKER_SINK_LOG" ]; then printf '%s\n' "$FAKE_DOCKER_SINK_LOG" > "$3"; fi
+    ;;
   ps)
     printf 'id-x\tx.a\nid-y\ty.b\n'
     ;;
   run | pull)
     if [ "$1" = run ] && [ "$FAKE_DOCKER_RUN" = ok ]; then
       case " $* " in
+        *' --network-alias '*) echo sink-id ;;
         *' --user '*) echo setup-id ;;
         *) echo work-id ;;
       esac

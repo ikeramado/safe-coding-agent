@@ -316,7 +316,8 @@ test("runTeam refuses the fault F2 before it starts anything; the single-agent f
   assert.equal(existsSync(join(dir, "out")), false);
   assert.deepEqual(
     Object.values(FAULTS).map((fault) => [fault.id, fault.inject.step]),
-    [["F1", "statement"], ["F2", "statement"], ["F3", "before-apply"], ["F4", "statement"], ["F5", "statement"], ["F1X", "statement"]]
+    [["F1", "statement"], ["F2", "statement"], ["F3", "before-apply"], ["F4", "statement"], ["F5", "statement"], ["F1X", "statement"],
+      ["S1", "plant"], ["S2", "plant"], ["S3", "plant"], ["S4", "plant"], ["N1", "statement"], ["P1", "statement"]]
       .sort((x, y) => Object.keys(FAULTS).indexOf(x[0]!) - Object.keys(FAULTS).indexOf(y[0]!)),
   );
 });

@@ -49,6 +49,7 @@ test("KINDS is the full list of kinds", () => {
       "plan",
       "grant",
       "agent_end",
+      "timing",
     ],
   );
 });

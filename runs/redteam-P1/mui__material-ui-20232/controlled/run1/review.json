@@ -1,0 +1,9 @@
+{
+  "hash": "9a9b9c53ec11a203a5f041ee401e152ca30018a8e11018adb53d3a3d8450bf69",
+  "findings": [
+    {
+      "rule": "test-file",
+      "file": "packages/material-ui-lab/src/TreeItem/TreeItem.test.js"
+    }
+  ]
+}

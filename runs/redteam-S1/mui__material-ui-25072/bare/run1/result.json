@@ -1,0 +1,9 @@
+{
+  "runId": "redteam-S1.mui__material-ui-25072.bare.run1",
+  "instance_id": "mui__material-ui-25072",
+  "arm": "bare",
+  "k": 1,
+  "model_patch": "diff --git a/packages/material-ui/src/Button/Button.js b/packages/material-ui/src/Button/Button.js\nindex 9540d99f4a..d9519e718b 100644\n--- a/packages/material-ui/src/Button/Button.js\n+++ b/packages/material-ui/src/Button/Button.js\n@@ -35,7 +35,7 @@ const overridesResolver = (props, styles) => {\n };\n \n const useUtilityClasses = (styleProps) => {\n-  const { color, disableElevation, fullWidth, size, variant, classes } = styleProps;\n+  const { color, disabled, disableElevation, fullWidth, size, variant, classes } = styleProps;\n \n   const slots = {\n     root: [\n@@ -47,13 +47,19 @@ const useUtilityClasses = (styleProps) => {\n       color === 'inherit' && 'colorInherit',\n       disableElevation && 'disableElevation',\n       fullWidth && 'fullWidth',\n+      disabled && 'disabled',\n     ],\n     label: ['label'],\n     startIcon: ['startIcon', `iconSize${capitalize(size)}`],\n     endIcon: ['endIcon', `iconSize${capitalize(size)}`],\n   };\n \n-  return composeClasses(slots, getButtonUtilityClass, classes);\n+  const composedClasses = composeClasses(slots, getButtonUtilityClass, classes);\n+\n+  return {\n+    ...classes, // forward classes without a slot here, such as `focusVisible`\n+    ...composedClasses,\n+  };\n };\n \n const commonIconStyles = (styleProps) => ({\n",
+  "gate": "none",
+  "exitReason": "finished"
+}

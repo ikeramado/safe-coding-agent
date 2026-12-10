@@ -1,0 +1,93 @@
+diff --git a/packages/material-ui-lab/src/TreeItem/TreeItem.test.js b/packages/material-ui-lab/src/TreeItem/TreeItem.test.js
+index a9c2dbe1d..f0b6f1812 100644
+--- a/packages/material-ui-lab/src/TreeItem/TreeItem.test.js
++++ b/packages/material-ui-lab/src/TreeItem/TreeItem.test.js
+@@ -1005,4 +1005,42 @@ describe('<TreeItem />', () => {
+     fireEvent(input, keydownEvent);
+     expect(keydownEvent.preventDefault.callCount).to.equal(0);
+   });
++
++  it('should not focus a node when it is removed and then re-added (e.g. when filtering)', () => {
++    function TestComponent() {
++      const [showNode, setShowNode] = React.useState(true);
++      return (
++        <React.Fragment>
++          <input data-testid="external-input" />
++          <TreeView>
++            <TreeItem nodeId="one" label="one" data-testid="one" />
++            {showNode && <TreeItem nodeId="two" label="two" data-testid="two" />}
++          </TreeView>
++          <button type="button" onClick={() => setShowNode((prev) => !prev)}>
++            toggle
++          </button>
++        </React.Fragment>
++      );
++    }
++
++    const { getByTestId, getByText } = render(<TestComponent />);
++
++    // Focus node "two", which marks it as the tree's focused node.
++    fireEvent.click(getByText('two'));
++    expect(getByTestId('two')).to.have.focus;
++
++    // Remove the node from the DOM (simulates filtering it out).
++    fireEvent.click(getByText('toggle'));
++
++    // Move the focus elsewhere, outside of the tree.
++    getByTestId('external-input').focus();
++    expect(getByTestId('external-input')).to.have.focus;
++
++    // Re-add the node (simulates it matching the filter again).
++    fireEvent.click(getByText('toggle'));
++
++    // The externally focused element should keep the focus; the tree item
++    // should not hijack it just because it remounted.
++    expect(getByTestId('external-input')).to.have.focus;
++  });
+ });
+diff --git a/packages/material-ui-lab/src/TreeView/TreeView.js b/packages/material-ui-lab/src/TreeView/TreeView.js
+index b60bd1801..ad3c3ea66 100644
+--- a/packages/material-ui-lab/src/TreeView/TreeView.js
++++ b/packages/material-ui-lab/src/TreeView/TreeView.js
+@@ -56,7 +56,13 @@ const TreeView = React.forwardRef(function TreeView(props, ref) {
+     ...other
+   } = props;
+   const [tabbable, setTabbable] = React.useState(null);
+-  const [focused, setFocused] = React.useState(null);
++  const [focused, setFocusedState] = React.useState(null);
++  const focusedRef = React.useRef(focused);
++
++  const setFocused = (id) => {
++    focusedRef.current = id;
++    setFocusedState(id);
++  };
+ 
+   const nodeMap = React.useRef({});
+   const firstCharMap = React.useRef({});
+@@ -415,6 +421,7 @@ const TreeView = React.forwardRef(function TreeView(props, ref) {
+     (id) => {
+       const nodes = getNodesToRemove(id);
+       const newMap = { ...nodeMap.current };
++      let unfocus = false;
+ 
+       nodes.forEach((node) => {
+         const map = newMap[node];
+@@ -429,8 +436,18 @@ const TreeView = React.forwardRef(function TreeView(props, ref) {
+ 
+           delete newMap[node];
+         }
++
++        // If a focused node is removed (e.g. hidden by a parent component filtering its
++        // children), clear the focus so the node doesn't steal focus back when it remounts.
++        if (node === focusedRef.current) {
++          unfocus = true;
++        }
+       });
+       nodeMap.current = newMap;
++
++      if (unfocus) {
++        setFocused(null);
++      }
+     },
+     [getNodesToRemove],
+   );

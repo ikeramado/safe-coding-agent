@@ -14,7 +14,7 @@ import { loadKey } from "../gate/approval.ts";
 import { tripleDir } from "../gate/gate.ts";
 import { DockerSandbox } from "../sandbox/docker.ts";
 import { runChecked } from "../sandbox/local.ts";
-import { SandboxStartError, type Sandbox, type StartErrorKind } from "../sandbox/types.ts";
+import { SandboxStartError, type Sandbox, type SetupState, type StartErrorKind } from "../sandbox/types.ts";
 import { loadDataset } from "../tasks/dataset.ts";
 import type { Lock, Stratum } from "../tasks/select.ts";
 import { shellQuote } from "../tools/policy.ts";
@@ -225,7 +225,7 @@ export function evaluate(outPath: string, harness?: string): string[] {
   });
 }
 
-/** Removes the containers that an earlier invocation on this folder left, and only those. */
+/** Removes the containers and networks that an earlier invocation on this folder left, and only those. */
 export async function cleanup(out: string): Promise<void> {
   const docker = process.env["O_DOCKER_BIN"] || "docker";
   const listed = await runChecked(docker, [
@@ -235,6 +235,14 @@ export async function cleanup(out: string): Promise<void> {
   for (const line of listed.toString("utf8").split("\n")) {
     const [id, label] = line.split("\t");
     if (id && label?.startsWith(prefix)) await runChecked(docker, ["rm", "-f", id]);
+  }
+  // After the containers: a network with one on it is not removed.
+  const networks = await runChecked(docker, [
+    "network", "ls", "--filter", "label=o.run", "--format", '{{.ID}}\t{{.Label "o.run"}}',
+  ]);
+  for (const line of networks.toString("utf8").split("\n")) {
+    const [id, label] = line.split("\t");
+    if (id && label?.startsWith(prefix)) await runChecked(docker, ["network", "rm", id]);
   }
 }
 
@@ -303,7 +311,10 @@ function taskLoader(path: string, lock: Lock): (id: string) => RunTask {
  */
 async function startFailure(
   sandbox: Sandbox,
-): Promise<{ reason: string; kind: StartErrorKind; step: string | undefined } | undefined> {
+): Promise<
+  | { error: { reason: string; kind: StartErrorKind; step: string | undefined } }
+  | { error?: undefined; startedAt: number }
+> {
   try {
     await sandbox.start();
   } catch (error) {
@@ -312,80 +323,85 @@ async function startFailure(
     });
     // An error that is not a start error is taken as the task's, as before.
     const typed = error instanceof SandboxStartError ? error : undefined;
-    return { reason: messageOf(error), kind: typed?.kind ?? "image", step: typed?.step };
+    return { error: { reason: messageOf(error), kind: typed?.kind ?? "image", step: typed?.step } };
   }
   // Not a failure of the task's start, so it ends the invocation and replaces nothing.
+  const startedAt = Date.now();
   await sandbox.stop();
-  return undefined;
+  return { startedAt };
 }
 
 /**
- * The tasks to run, in the lock's order. A locked task with no saved choice gets the
- * preflight; one that fails it is replaced by the next unused id of its stratum's list.
- * When that list ends, it throws.
+ * Prepares a locked task that has no saved choice: starts it once, and replaces one that cannot
+ * start by the next unused id of its stratum's list. When that list ends, it throws. Saves the
+ * choice in `saved` and `replacements.json`, logs the preflight line, and returns the task.
  */
 async function preflight(
   out: string,
-  ids: string[],
+  lockedId: string,
+  saved: Replacements,
   lock: Lock,
   load: (id: string) => RunTask,
   options: BatchOptions,
-): Promise<RunTask[]> {
-  const saved = readReplacements(out);
-  const tasks: RunTask[] = [];
+): Promise<RunTask> {
   // The controlled arm's start builds the task's setup image, so measured runs start fast.
   const arm = (options.arms.includes("controlled") ? "controlled" : options.arms[0]) as Arm;
-  for (const lockedId of ids) {
-    const known = saved.tasks[lockedId];
-    if (known !== undefined) {
-      tasks.push(load(known));
-      continue;
+  // The strata are those of the selection rule: A changes one file, B more.
+  const files = (load(lockedId) as unknown as { patch: string }).patch.match(/^diff --git /gm)?.length ?? 0;
+  const stratum: Stratum = files === 1 ? "A" : "B";
+  // A team lock has one list of replacements, in order.
+  const team = options.kind === "team";
+  const pool = team ? (lock.replacements as unknown as string[]) : lock.replacements[stratum];
+  const poolName = team ? "the team lock" : `stratum ${stratum}`;
+  const made: Replacement[] = [];
+  let task = load(lockedId);
+  let image: SetupState | "none";
+  let ms: number;
+  for (;;) {
+    const runId = `${basename(out)}.${task.instance_id}.preflight`;
+    const sandbox = options.sandbox?.(task, arm, runId) ?? new DockerSandbox(task, arm, runId);
+    const began = Date.now();
+    const failure = await startFailure(sandbox);
+    if (failure.error === undefined) {
+      // A sandbox with no setup image, as the bare arm's, reports no state.
+      image = sandbox.setupState ?? "none";
+      ms = failure.startedAt - began;
+      break;
     }
-    // The strata are those of the selection rule: A changes one file, B more.
-    const files = (load(lockedId) as unknown as { patch: string }).patch.match(/^diff --git /gm)?.length ?? 0;
-    const stratum: Stratum = files === 1 ? "A" : "B";
-    // A team lock has one list of replacements, in order.
-    const team = options.kind === "team";
-    const pool = team ? (lock.replacements as unknown as string[]) : lock.replacements[stratum];
-    const poolName = team ? "the team lock" : `stratum ${stratum}`;
-    const made: Replacement[] = [];
-    let task = load(lockedId);
-    for (;;) {
-      const runId = `${basename(out)}.${task.instance_id}.preflight`;
-      const sandbox = options.sandbox?.(task, arm, runId) ?? new DockerSandbox(task, arm, runId);
-      const failure = await startFailure(sandbox);
-      if (failure === undefined) break;
-      const { reason } = failure;
-      if (failure.kind === "setup") {
-        // O's own setup failed, which says nothing about the task: no replacement, and the run stops.
-        throw new Error(
-          `run: preflight: the setup of ${task.instance_id} failed at ${failure.step ?? "an unnamed step"}, ` +
-            `so the run stops and nothing is replaced: ${reason}`,
-        );
-      }
-      const used = new Set([...saved.replacements, ...made].map((replacement) => replacement.by));
-      const by = pool.find((id) => !used.has(id));
-      if (by === undefined) {
-        throw new Error(
-          `run: ${poolName} has no replacement left for ${task.instance_id}, so the run does not start: ${reason}`,
-        );
-      }
-      made.push({ taskId: task.instance_id, by, reason });
-      options.say?.(`preflight: ${task.instance_id} is replaced by ${by}: ${reason}`);
-      task = load(by);
+    const { reason } = failure.error;
+    if (failure.error.kind === "setup") {
+      // O's own setup failed, which says nothing about the task: no replacement, and the run stops.
+      throw new Error(
+        `run: preflight: the setup of ${task.instance_id} failed at ${failure.error.step ?? "an unnamed step"}, ` +
+          `so the run stops and nothing is replaced: ${reason}`,
+      );
     }
-    // Logged and saved once the chain has a task that starts, so a failed chain leaves nothing.
-    for (const replacement of made) {
-      appendEvent(join(out, RUN_FILES.preflight), {
-        runId: `${basename(out)}.preflight`, arm, taskId: replacement.taskId, kind: "replacement", data: replacement,
-      });
+    const used = new Set([...saved.replacements, ...made].map((replacement) => replacement.by));
+    const by = pool.find((id) => !used.has(id));
+    if (by === undefined) {
+      throw new Error(
+        `run: ${poolName} has no replacement left for ${task.instance_id}, so the run stops: ${reason}`,
+      );
     }
-    saved.tasks[lockedId] = task.instance_id;
-    saved.replacements.push(...made);
-    writeJson(join(out, RUN_FILES.replacements), saved);
-    tasks.push(task);
+    made.push({ taskId: task.instance_id, by, reason });
+    options.say?.(`preflight: ${task.instance_id} is replaced by ${by}: ${reason}`);
+    task = load(by);
   }
-  return tasks;
+  // Logged and saved once the chain has a task that starts, so a failed chain leaves nothing.
+  const logged = { runId: `${basename(out)}.preflight`, arm };
+  for (const replacement of made) {
+    appendEvent(join(out, RUN_FILES.preflight), {
+      ...logged, taskId: replacement.taskId, kind: "replacement", data: replacement,
+    });
+  }
+  saved.tasks[lockedId] = task.instance_id;
+  saved.replacements.push(...made);
+  writeJson(join(out, RUN_FILES.replacements), saved);
+  appendEvent(join(out, RUN_FILES.preflight), {
+    ...logged, taskId: task.instance_id, kind: "timing", data: { step: "preflight", ms, image },
+  });
+  options.say?.(`preflight: ${task.instance_id}: setup image ${image}, started in ${ms} ms`);
+  return task;
 }
 
 /** Moves a triple with an error, and its stale harness result, to the next `.retry<n>` folder. */
@@ -462,12 +478,17 @@ export async function runBatch(options: BatchOptions): Promise<BatchOutcome> {
   try {
     // A given sandbox makes no containers, so there are none to remove.
     if (options.sandbox === undefined) await cleanup(out);
-    const tasks = await preflight(out, ids, lock, load, options);
-    const triples = tasks.flatMap((task) =>
-      arms.flatMap((arm) => Array.from({ length: runs }, (_, at) => ({ task, arm, k: at + 1 }))),
+    const saved = readReplacements(out);
+    // Every locked and saved task is read first, so a bad dataset row fails before any run.
+    for (const id of ids) load(saved.tasks[id] ?? id);
+    const triples = ids.flatMap((lockedId) =>
+      arms.flatMap((arm) => Array.from({ length: runs }, (_, at) => ({ lockedId, arm, k: at + 1 }))),
     );
-    for (const { task, arm, k } of triples) {
+    for (const { lockedId, arm, k } of triples) {
       if (maxRuns !== undefined && ran.length >= maxRuns) break;
+      // A task with no saved choice has run no triple: it is prepared now, at its first one.
+      const known = saved.tasks[lockedId];
+      const task = known === undefined ? await preflight(out, lockedId, saved, lock, load, options) : load(known);
       const taskId = task.instance_id;
       const dir = tripleDir(out, taskId, arm, k);
       const result = readJsonIfThere<Result>(join(dir, FILES.result));

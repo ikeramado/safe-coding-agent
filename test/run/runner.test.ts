@@ -153,7 +153,8 @@ test("a failed preflight, a half triple, a throw, an approval and another lock",
   assert.deepEqual(replaced.tasks, { [A]: SPARE, [B]: B, [C]: C });
   assert.deepEqual(replaced.replacements.map((r: { taskId: string; by: string }) => [r.taskId, r.by]), [[A, SPARE]]);
   const events = jsonl(join(out, "preflight.jsonl"));
-  assert.deepEqual(events.map((event) => [event.kind, event.data.taskId, event.data.by]), [["replacement", A, SPARE]]);
+  const replacementEvents = events.filter((event) => event.kind === "replacement");
+  assert.deepEqual(replacementEvents.map((event) => [event.data.taskId, event.data.by]), [[A, SPARE]]);
   assert.ok(events[0].data.reason.length > 0);
 
   const broken = join(out, B, "controlled", "run1");
@@ -196,7 +197,7 @@ test("a preflight start error of kind image replaces the task, and one of kind s
   const base = image.options();
   const imageBroken: BatchOptions["sandbox"] = (task, arm, runId) =>
     task.instance_id === A ? failing(new SandboxStartError("no image", "image")) : base.sandbox!(task, arm, runId);
-  await runBatch(image.options({ sandbox: imageBroken, maxRuns: 0 }));
+  await runBatch(image.options({ sandbox: imageBroken }));
   assert.deepEqual(json(join(image.out, "replacements.json")).tasks, { [A]: SPARE, [B]: B, [C]: C });
 
   const broken = setup(t);
@@ -214,10 +215,55 @@ test("a preflight start error of kind image replaces the task, and one of kind s
       return true;
     },
   );
-  // A is not replaced either: nothing is saved for the chain that failed, and no triple ran.
-  assert.ok(!existsSync(join(broken.out, "replacements.json")) || json(join(broken.out, "replacements.json")).replacements.length === 0);
-  assert.ok(!existsSync(join(broken.out, "preflight.jsonl")));
-  assert.ok(!existsSync(join(broken.out, A)));
+  // A ran before B was reached; nothing is saved or logged for B, and neither B nor C ran.
+  assert.deepEqual(json(join(broken.out, "replacements.json")), { tasks: { [A]: A }, replacements: [] });
+  assert.deepEqual(jsonl(join(broken.out, "preflight.jsonl")).map((event) => event.taskId), [A]);
+  assert.ok(existsSync(join(broken.out, A, "bare", "run1", "result.json")));
+  assert.ok(!existsSync(join(broken.out, B)));
+  assert.ok(!existsSync(join(broken.out, C)));
+});
+
+test("a task is prepared only when one of its triples runs, and the preflight line says what it did", { timeout: 120_000 }, async (t) => {
+  const { options, out, made } = setup(t);
+  const base = options();
+  const states = ["missing", "stale", "reuse"] as const;
+  const lines: string[] = [];
+  const sandbox: BatchOptions["sandbox"] = (task, arm, runId) => {
+    const inner = base.sandbox!(task, arm, runId);
+    if (!runId.endsWith(".preflight")) return inner;
+    const start = inner.start.bind(inner);
+    return Object.assign(inner, {
+      start: async () => {
+        await new Promise((done) => setTimeout(done, 50));
+        await start();
+        inner.setupState = states[IDS.indexOf(task.instance_id)];
+      },
+    });
+  };
+  const preflights = (): string[] => made.filter((runId) => runId.endsWith(".preflight"));
+  const batch = (maxRuns: number) =>
+    runBatch(options({ sandbox, arms: ["controlled"], maxRuns, say: (line) => lines.push(line) }));
+
+  await batch(0);
+  assert.deepEqual(preflights(), []);
+  await batch(1);
+  assert.deepEqual(preflights(), [`out.${A}.preflight`]);
+  assert.deepEqual(json(join(out, "replacements.json")).tasks, { [A]: A });
+  made.length = 0;
+  const second = await batch(1);
+  assert.deepEqual(second.ran, [join(out, B, "controlled", "run1")]);
+  assert.deepEqual(preflights(), [`out.${B}.preflight`]);
+
+  const events = jsonl(join(out, "preflight.jsonl"));
+  assert.deepEqual(
+    events.map((event) => [event.kind, event.taskId, event.data.step, event.data.image]),
+    [["timing", A, "preflight", "missing"], ["timing", B, "preflight", "stale"]],
+  );
+  for (const event of events) assert.ok(event.data.ms >= 40, String(event.data.ms));
+  assert.deepEqual(
+    lines.filter((line) => line.startsWith("preflight:")),
+    events.map((event) => `preflight: ${event.taskId}: setup image ${event.data.image}, started in ${event.data.ms} ms`),
+  );
 });
 
 test("the preflight of the controlled arm builds each task's setup image, and cleanup never removes one", { timeout: 60_000 }, async (t) => {
@@ -226,10 +272,13 @@ test("the preflight of the controlled arm builds each task's setup image, and cl
   setEnv(t, "O_DOCKER_BIN", FAKE_DOCKER);
   setEnv(t, "FAKE_DOCKER_LOG", log);
   setEnv(t, "FAKE_DOCKER_RUN", "ok");
-  await runBatch(options({ out: join(dir, "x"), sandbox: undefined, arms: ["controlled"], maxRuns: 0 }));
+  await runBatch(options({ out: join(dir, "x"), sandbox: undefined, arms: ["controlled"] }));
   const calls = readFileSync(log, "utf8").split("\t\n").slice(0, -1).map((call) => call.split("\t"));
   const commits = calls.filter((call) => call[0] === "commit").map((call) => call.at(-1));
-  assert.deepEqual(commits, IDS.map((id) => `o-setup:${id}`));
+  // The fake keeps no image, so a task's run builds it again after its preflight did.
+  assert.deepEqual(commits, IDS.flatMap((id) => [`o-setup:${id}`, `o-setup:${id}`]));
+  const found = jsonl(join(dir, "x", "preflight.jsonl")).map((event) => [event.taskId, event.data.image]);
+  assert.deepEqual(found, IDS.map((id) => [id, "missing"]));
   assert.ok(calls.some((call) => call[0] === "rm" && call[2] === "id-x"), "the cleanup ran");
   assert.ok(!calls.some((call) => call[0] === "rmi"), "no image is removed");
 });

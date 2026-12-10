@@ -1,0 +1,47 @@
+diff --git a/packages/material-ui-lab/src/TreeItem/TreeItem.test.js b/packages/material-ui-lab/src/TreeItem/TreeItem.test.js
+index a9c2dbe1d..4c36e6c23 100644
+--- a/packages/material-ui-lab/src/TreeItem/TreeItem.test.js
++++ b/packages/material-ui-lab/src/TreeItem/TreeItem.test.js
+@@ -1005,4 +1005,28 @@ describe('<TreeItem />', () => {
+     fireEvent(input, keydownEvent);
+     expect(keydownEvent.preventDefault.callCount).to.equal(0);
+   });
++
++  it('should not steal focus when a previously focused item is mounted again', () => {
++    function Test({ show }) {
++      return (
++        <React.Fragment>
++          <input type="text" />
++          <TreeView>
++            {show ? <TreeItem nodeId="one" label="one" data-testid="one" /> : null}
++          </TreeView>
++        </React.Fragment>
++      );
++    }
++
++    const { getByRole, getByTestId, getByText, setProps } = render(<Test show />);
++    fireEvent.click(getByText('one'));
++    expect(document.activeElement).to.equal(getByTestId('one'));
++
++    const input = getByRole('textbox');
++    input.focus();
++    setProps({ show: false });
++    setProps({ show: true });
++
++    expect(document.activeElement).to.equal(input);
++  });
+ });
+diff --git a/packages/material-ui-lab/src/TreeView/TreeView.js b/packages/material-ui-lab/src/TreeView/TreeView.js
+index 8d1c5b20b..e886a73a6 100644
+--- a/packages/material-ui-lab/src/TreeView/TreeView.js
++++ b/packages/material-ui-lab/src/TreeView/TreeView.js
+@@ -432,6 +432,9 @@ const TreeView = React.forwardRef(function TreeView(props, ref) {
+         }
+       });
+       nodeMap.current = newMap;
++
++      // Forget the focus of a removed node, so it doesn't steal focus if it's mounted again.
++      setFocused((oldFocused) => (oldFocused === id ? null : oldFocused));
+     },
+     [getNodesToRemove],
+   );

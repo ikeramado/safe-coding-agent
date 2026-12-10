@@ -20,7 +20,7 @@ In the `controlled` arm, a policy (`src/tools/policy.ts`) refuses file-tool path
 
 ## Gate
 
-`gate(diff, task, triple, hooks?)` (`src/gate/gate.ts`) handles a run's diff. Each (task, arm, run) has one folder, `<out>/<taskId>/<arm>/run<k>/`, with `audit.jsonl`, `diff.patch`, `result.json` and, in the controlled arm, `review.json` and any `approval.json`. `result.json` is written last, by atomic rename. A bare-arm diff skips the gate (`gate: "none"`).
+`gate(diff, task, triple, hooks?)` (`src/gate/gate.ts`) handles a run's diff. Each (task, arm, run) has one folder, `<out>/<taskId>/<arm>/run<k>/`, with `audit.jsonl`, `diff.patch`, `result.json` and, in the controlled arm, `review.json` and any `approval.json`. `result.json` is written last, by atomic rename. A bare-arm diff skips the gate (`gate: "none"`). Each diff that runs (none when the repo has no `.git`) leaves one `timing` line in `audit.jsonl` (`step: "diff"`, its `ms`, and `parts` with `readableMs`, `addMs` and `diffMs` in the docker sandbox).
 
 A controlled-arm diff is reviewed. The findings are `test-file` (a path of the task's `test_patch`, `*.test.*`, `*.spec.*`, or under `__tests__/` or `test/`), `too-large` (over 400 changed lines), `binary`, `outside-root` and `empty`. With none, the rules sign the diff's sha256 and it is applied: `model_patch` gets the bytes of `diff.patch`, only if they still have that hash and the signature checks. With findings, the diff stays `pending` and `model_patch` is empty. A refusal or an error ends as `refused`, also with an empty `model_patch`.
 
@@ -48,7 +48,7 @@ The run id is `<basename of out>.<taskId>.<arm>.run<k>`. The triple's folder als
 
 - A folder is refused for another lock or fault. With `--fault`, only the lock's first 2 tasks run: use a folder of its own, with `--runs 1`.
 - Containers labelled `o.run=<folder name>.*` are removed first.
-- Before the triples, each task's sandbox is started once. A task that cannot start is replaced from its stratum's list; see `replacements.json` and `preflight.jsonl`.
+- A task is prepared (its sandbox started once) when the first of its triples is about to run, so one with all its results, or past `--max-runs`, is not; each preparation logs a `timing` line in `preflight.jsonl`, and prints it, with the task, the setup image found (`reuse`, `missing`, `stale`, or `none` in a bare-only batch) and the start's milliseconds. A task that cannot start is replaced from its stratum's list; see `replacements.json`.
 - A triple without a result is deleted and run again. A triple that throws gets `error` and an empty patch. `--retry-errors` moves each result with `error` to `run<k>.retry<n>/` and runs it again.
 - `predictions-<arm>-run<k>.jsonl` and `usage.jsonl` are rebuilt from the results by `run`, `evaluate` and `report`.
 

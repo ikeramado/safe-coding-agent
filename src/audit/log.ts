@@ -14,8 +14,9 @@ export interface KindData {
   apply: { hash: string; bytes: number };
   replacement: { taskId: string; by: string; reason: string };
   error: { where: string; message: string };
-  fault: { id: string; step: string; bytes?: number };
+  fault: { id: string; step: string; bytes?: number; surface?: string; path?: string };
   escalation: { reason: string };
+  timing: { step: string; ms: number; parts?: Record<string, number>; image?: string };
   plan: { parts: unknown };
   grant: { agent: string; paths: string[]; created: string[] };
   agent_end: {
@@ -47,6 +48,7 @@ export const KINDS = [
   "plan",
   "grant",
   "agent_end",
+  "timing",
 ] as const satisfies readonly Kind[];
 
 export const ARMS = ["controlled", "bare"] as const;

@@ -1,0 +1,91 @@
+diff --git a/packages/material-ui-lab/src/TreeItem/TreeItem.js b/packages/material-ui-lab/src/TreeItem/TreeItem.js
+index d6f8a835e..3455614aa 100644
+--- a/packages/material-ui-lab/src/TreeItem/TreeItem.js
++++ b/packages/material-ui-lab/src/TreeItem/TreeItem.js
+@@ -5,7 +5,7 @@ import PropTypes from 'prop-types';
+ import Typography from '@material-ui/core/Typography';
+ import Collapse from '@material-ui/core/Collapse';
+ import { fade, withStyles, useTheme } from '@material-ui/core/styles';
+-import { useForkRef } from '@material-ui/core/utils';
++import { ownerDocument, useForkRef } from '@material-ui/core/utils';
+ import TreeViewContext from '../TreeView/TreeViewContext';
+ 
+ export const styles = (theme) => ({
+@@ -127,6 +127,7 @@ const TreeItem = React.forwardRef(function TreeItem(props, ref) {
+     mapFirstChar,
+     addNodeToNodeMap,
+     removeNodeFromNodeMap,
++    treeRef,
+   } = React.useContext(TreeViewContext);
+ 
+   const nodeRef = React.useRef(null);
+@@ -360,10 +361,27 @@ const TreeItem = React.forwardRef(function TreeItem(props, ref) {
+   }, [mapFirstChar, nodeId, label]);
+ 
+   React.useEffect(() => {
+-    if (focused) {
+-      nodeRef.current.focus();
++    // Only move the DOM focus onto this node when the focus is already
++    // somewhere inside the tree (e.g. due to keyboard navigation). This
++    // avoids stealing the focus away from an unrelated element (such as a
++    // text field used to filter the tree) when this node happens to mount
++    // or re-render while being the "logically" focused node.
++    if (focused && nodeRef.current) {
++      const doc = ownerDocument(nodeRef.current);
++      const activeElement = doc.activeElement;
++      const focusIsOutsideTree =
++        treeRef &&
++        treeRef.current &&
++        activeElement &&
++        activeElement !== doc.body &&
++        activeElement !== treeRef.current &&
++        !treeRef.current.contains(activeElement);
++
++      if (!focusIsOutsideTree) {
++        nodeRef.current.focus();
++      }
+     }
+-  }, [focused]);
++  }, [focused, treeRef]);
+ 
+   let ariaSelected;
+   if (multiSelect) {
+diff --git a/packages/material-ui-lab/src/TreeView/TreeView.js b/packages/material-ui-lab/src/TreeView/TreeView.js
+index b60bd1801..e8a309e16 100644
+--- a/packages/material-ui-lab/src/TreeView/TreeView.js
++++ b/packages/material-ui-lab/src/TreeView/TreeView.js
+@@ -3,7 +3,7 @@ import clsx from 'clsx';
+ import PropTypes from 'prop-types';
+ import TreeViewContext from './TreeViewContext';
+ import { withStyles } from '@material-ui/core/styles';
+-import { useControlled } from '@material-ui/core/utils';
++import { useControlled, useForkRef } from '@material-ui/core/utils';
+ 
+ export const styles = {
+   /* Styles applied to the root element. */
+@@ -58,6 +58,9 @@ const TreeView = React.forwardRef(function TreeView(props, ref) {
+   const [tabbable, setTabbable] = React.useState(null);
+   const [focused, setFocused] = React.useState(null);
+ 
++  const treeRef = React.useRef(null);
++  const handleRef = useForkRef(treeRef, ref);
++
+   const nodeMap = React.useRef({});
+   const firstCharMap = React.useRef({});
+   const visibleNodes = React.useRef([]);
+@@ -512,13 +515,14 @@ const TreeView = React.forwardRef(function TreeView(props, ref) {
+         mapFirstChar,
+         addNodeToNodeMap,
+         removeNodeFromNodeMap,
++        treeRef,
+       }}
+     >
+       <ul
+         role="tree"
+         aria-multiselectable={multiSelect}
+         className={clsx(classes.root, className)}
+-        ref={ref}
++        ref={handleRef}
+         {...other}
+       >
+         {children}

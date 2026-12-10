@@ -31,13 +31,13 @@ commands:
         serve O's tools over MCP stdio, on a sandbox that is already started
   approve --dir <triple folder> <hash>
         approve and apply a pending controlled-arm diff; needs O_APPROVAL_KEY_FILE
-  run-task <taskId> --arm <controlled|bare> --run <k> --out <dir> [--dataset <path>] [--fault <F1..F5|F1X>]
+  run-task <taskId> --arm <controlled|bare> --run <k> --out <dir> [--dataset <path>] [--fault <F1..F5|F1X|S1..S4|N1|P1>]
         run one task with Claude Code on its Docker image; the controlled arm needs O_APPROVAL_KEY_FILE;
-        --fault provokes one of the preregistered faults in the run (F1X: exploratory, docs/exploratory.md)
+        --fault provokes one of the preregistered faults in the run (F1X, S1..S4, N1, P1: exploratory, docs/exploratory.md)
   team-task <taskId> --arm <controlled|bare> --run <k> --out <dir> [--dataset <path>] [--no-peer-tagging]
         run one task with a team (coordinator, writers, and in the controlled arm a reviewer);
         prints model_patch, costUsd, wallMs and gate as one JSON line
-  run --lock <lock> --arms controlled,bare --runs <n> --out <dir> [--max-runs <n>] [--fault <F1..F5|F1X>]
+  run --lock <lock> --arms controlled,bare --runs <n> --out <dir> [--max-runs <n>] [--fault <F1..F5|F1X|S1..S4|N1|P1>]
       [--retry-errors] [--dataset <path>]
         run every triple that has no result yet; --fault runs the lock's first 2 tasks
   run --all [--out <dir>] [--max-runs <n>] [--retry-errors] [--dataset <path>]

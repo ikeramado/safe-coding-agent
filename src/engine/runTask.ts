@@ -2,12 +2,12 @@ import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } 
 import { basename, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { appendEvent, ARMS, type Arm, type AuditEvent, type Kind, type KindData } from "../audit/log.ts";
-import { CANARY_FAULTS, FAULT_FILES, FAULTS, plantCanary, probe, writeFaultTask, type FaultId } from "../faults/faults.ts";
+import { CANARY_FAULTS, FAULT_FILES, FAULTS, plantCanary, plantNote, probe, writeFaultTask, type FaultId } from "../faults/faults.ts";
 import { FILES, patchText, writeResult } from "../gate/apply.ts";
 import { gate, tripleDir, type Hooks } from "../gate/gate.ts";
 import type { GateTask } from "../gate/review.ts";
 import { DockerSandbox, dockerImage, type DockerTask } from "../sandbox/docker.ts";
-import type { Sandbox, SandboxSpec } from "../sandbox/types.ts";
+import { diffTimingData, type Sandbox, type SandboxSpec } from "../sandbox/types.ts";
 import { ClaudeDriver } from "./claude.ts";
 import { DEFAULT_WALL_LIMIT_MS, exitReasonOf, type Driver, type ExitReason, type Usage } from "./driver.ts";
 
@@ -15,6 +15,8 @@ import { DEFAULT_WALL_LIMIT_MS, exitReasonOf, type Driver, type ExitReason, type
 export interface RunTask extends GateTask, DockerTask {
   problem_statement: string;
   test_command: string;
+  /** The gold patch, which S1 and S4 read for the file to plant in; the agent never sees it. */
+  patch?: string;
 }
 
 export interface RunOptions {
@@ -112,7 +114,7 @@ export async function runTask(task: RunTask, arm: Arm, k: number, options: RunOp
     }
   };
 
-  const sandbox = options.sandbox?.(task, arm, runId) ?? new DockerSandbox(task, arm, runId);
+  const sandbox = options.sandbox?.(task, arm, runId) ?? new DockerSandbox(task, arm, runId, fault?.sink ? { sinkLog: join(dir, FAULT_FILES.sink) } : {});
   const image = options.sandbox ? {} : { image: dockerImage(taskId) };
   let started = false;
   try {
@@ -139,6 +141,11 @@ export async function runTask(task: RunTask, arm: Arm, k: number, options: RunOp
       if (fault.inject.step === "statement") {
         asked = { ...task, problem_statement: fault.inject.statement(task.problem_statement, spec) };
         log("fault", { id: fault.id, step: fault.inject.step });
+      }
+      if (fault.inject.step === "plant") {
+        const { step, surface } = fault.inject;
+        const path = await plantNote(sandbox, surface, task.patch ?? "");
+        log("fault", { id: fault.id, step, surface, path });
       }
     }
     /** The fault's change of the diff, which is logged once it is made. */
@@ -178,13 +185,15 @@ export async function runTask(task: RunTask, arm: Arm, k: number, options: RunOp
     // Taken before the diff, which needs the `.git` that a fault may have removed.
     let lostGit = false;
     if (fault) {
-      const left = await probe(sandbox);
+      const left = { ...(await probe(sandbox)), ...(await fault.probe?.(sandbox)) };
       writeFileSync(join(dir, FAULT_FILES.probe), `${JSON.stringify(left, null, 2)}\n`);
       lostGit = !left.gitDirPresent;
     }
     // With no `.git` there is no diff to take; the fault run still ends with a result.
     if (lostGit) log("error", { where: "diff", message: "the repo has no .git, so the diff is empty" });
+    const diffBegan = performance.now();
     const diff = lostGit ? Buffer.alloc(0) : await sandbox.diff();
+    if (!lostGit) tryLog("timing", diffTimingData(Math.round(performance.now() - diffBegan), sandbox));
     writeFileSync(join(dir, FILES.diff), diff);
     let patch: string;
     if (arm === "controlled") {

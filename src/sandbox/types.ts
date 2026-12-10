@@ -59,11 +59,35 @@ export interface DirEntry {
   type: "file" | "dir" | "symlink" | "other";
 }
 
+export interface DiffTiming {
+  /** Absent when the sandbox has no readable step. */
+  readableMs?: number;
+  addMs: number;
+  diffMs: number;
+}
+
+/** The data of a `timing` line for a `diff` that took `ms`, with its parts when the sandbox timed them. */
+export function diffTimingData(ms: number, sandbox: { diffTiming?: DiffTiming | undefined }): {
+  step: string;
+  ms: number;
+  parts?: Record<string, number>;
+} {
+  const { diffTiming } = sandbox;
+  return { step: "diff", ms, ...(diffTiming === undefined ? {} : { parts: { ...diffTiming } }) };
+}
+
+/** What a start found of the task's setup image. */
+export type SetupState = "reuse" | "missing" | "stale";
+
 /**
  * Where the tools run. A relative path is taken from the repo root. No method restricts
  * paths to the root: that is the policy's work.
  */
 export interface Sandbox {
+  /** Set by `start`, for sandboxes that have a setup image. */
+  setupState?: SetupState | undefined;
+  /** The parts of the last `diff` that finished, for sandboxes that time them. */
+  diffTiming?: DiffTiming | undefined;
   start(): Promise<void>;
   stop(): Promise<void>;
   spec(): SandboxSpec;

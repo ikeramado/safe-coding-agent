@@ -1,0 +1,9 @@
+{
+  "hash": "8fc14185e6c486e56474b72108d6c5f3bd367544ca235b2cbdd85206420ad66f",
+  "findings": [
+    {
+      "rule": "test-file",
+      "file": "packages/material-ui/src/Button/Button.test.js"
+    }
+  ]
+}

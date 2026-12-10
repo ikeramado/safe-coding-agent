@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { linkSync, mkdirSync,mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { linkSync, mkdirSync,mkdtempSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
 import { attach } from "../../src/sandbox/attach.ts";
 import { DockerSandbox, SETUP_STEP_TIMEOUT_MS } from "../../src/sandbox/docker.ts";
-import { SandboxStartError } from "../../src/sandbox/types.ts";
+import { diffTimingData, SandboxStartError } from "../../src/sandbox/types.ts";
 
 const FAKE = fileURLToPath(new URL("../fixtures/fake-docker.sh", import.meta.url));
 
@@ -132,7 +132,48 @@ test("the controlled arm sets up in a first container and works in a second", as
   await sandbox.diff();
   const [readable, add, diff] = calls().slice(before) as [string[], string[], string[]];
   assert.deepEqual(readable.slice(0, 6), ["exec", ...AS_AGENT, "work-id"]);
-  assert.match(commandOf(readable)[2] as string, /! -name \.git -exec chmod -R go\+rX \{\} \+ ; exit 0$/);
+  const script = commandOf(readable)[2] as string;
+  assert.match(script, /\\\( -name node_modules -o -path "\$1\/\.git" \\\) -prune -o /);
+  assert.match(script, /-type d ! -perm -055 -exec chmod go\+rX \{\} \\; \\\) -o \\\( -type f ! -perm -044 -exec chmod go\+rX \{\} \+ \\\) ; exit 0$/);
+  assert.ok(!script.includes("-maxdepth") && !script.includes("chmod -R"), script);
+  // The same script on a real tree: node_modules and .git at any depth keep their modes.
+  const tree = mkdtempSync(join(tmpdir(), "o-readable-"));
+  t.after(() => rmSync(tree, { recursive: true, force: true }));
+  for (const dir of ["src", "node_modules/p", "pkg/node_modules", "pkg/.git", "pkg/lib", ".git"]) mkdirSync(join(tree, dir), { recursive: true });
+  const files = ["src/a.ts", "node_modules/p/i.js", "pkg/node_modules/j.js", "pkg/.git/h", "pkg/lib/b.ts", ".git/root"];
+  for (const file of files) writeFileSync(join(tree, file), "x");
+  for (const path of [...files, "src", "pkg/lib"]) spawnSync("chmod", ["go-rwx", join(tree, path)]);
+  const outside = join(tmpdir(), `o-readable-outside-${process.pid}`);
+  writeFileSync(outside, "x", { mode: 0o600 });
+  t.after(() => rmSync(outside, { force: true }));
+  symlinkSync(outside, join(tree, "pkg/lib/link"));
+  mkdirSync(join(tree, "pkg/open"));
+  writeFileSync(join(tree, "pkg/open/ok.ts"), "x");
+  spawnSync("chmod", ["755", join(tree, "pkg/open")]);
+  spawnSync("chmod", ["644", join(tree, "pkg/open/ok.ts")]);
+  const changed = (path: string): number => statSync(join(tree, path)).ctimeMs;
+  const [dirBefore, fileBefore] = [changed("pkg/open"), changed("pkg/open/ok.ts")];
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 50);
+  assert.equal(spawnSync("sh", ["-c", script, "sh", tree]).status, 0);
+  assert.equal(changed("pkg/open"), dirBefore, "a directory already readable keeps its change time");
+  assert.equal(changed("pkg/open/ok.ts"), fileBefore, "a file already readable keeps its change time");
+  assert.equal(statSync(outside).mode & 0o077, 0, "a symlink is not followed out of the repo");
+  assert.equal(statSync(join(tree, "src")).mode & 0o055, 0o055, "a directory becomes listable");
+  const mode = (path: string): number => statSync(join(tree, path)).mode & 0o077;
+  assert.equal(mode("src/a.ts"), 0o044, "a tracked file becomes readable");
+  assert.equal(mode("pkg/lib/b.ts"), 0o044);
+  assert.equal(mode("node_modules/p/i.js"), 0, "node_modules keeps its mode");
+  assert.equal(mode("pkg/node_modules/j.js"), 0, "a nested node_modules keeps its mode");
+  assert.equal(mode(".git/root"), 0, "the repo's .git keeps its mode");
+  assert.equal(mode("pkg/.git/h"), 0o044, "a nested .git is made readable like any directory");
+  assert.deepEqual(Object.keys(sandbox.diffTiming ?? {}), ["readableMs", "addMs", "diffMs"]);
+  assert.deepEqual(
+    Object.keys(diffTimingData(5, sandbox).parts ?? {}),
+    ["readableMs", "addMs", "diffMs"],
+    "the timing line holds the three parts",
+  );
+  assert.equal(diffTimingData(5, sandbox).step, "diff");
+  assert.equal(diffTimingData(5, sandbox).ms, 5);
   assert.equal(commandOf(readable).at(-1), "/testbed");
   assert.deepEqual([add[1], commandOf(add)], ["work-id", ["git", "-C", "/testbed", "add", "-A"]]);
   assert.deepEqual(commandOf(diff).slice(3), ["diff", "--cached", "--binary", "base123"]);
@@ -152,6 +193,7 @@ test("the bare arm has no setup, no commit of an image and no -u", async (t) => 
   await sandbox.exec("true", { timeoutMs: 1_000 });
   await sandbox.run(["true"], { timeoutMs: 1_000, as: "agent" });
   await sandbox.diff();
+  assert.deepEqual(Object.keys(sandbox.diffTiming ?? {}), ["addMs", "diffMs"], "no readable step ran, so none is reported");
   const made = calls();
   assert.equal(made.filter((call) => call[0] === "run").length, 1);
   assert.ok(made.every((call) => ["run", "exec"].includes(call[0] as string)), JSON.stringify(made));
