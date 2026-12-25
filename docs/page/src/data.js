@@ -1,0 +1,2 @@
+// The 40 changes behind the layer, in the order they were made; test/docs/page.test.ts checks them against runs/measure. Each pair is one real change: [lines changed, 1 if it waited for a person].
+export const JOBS = [[6, 0], [10, 0], [3, 0], [3, 0], [50, 1], [32, 1], [2, 0], [2, 0], [15, 0], [29, 0], [31, 1], [27, 1], [2, 0], [2, 0], [27, 1], [23, 1], [4, 0], [4, 0], [3, 0], [2, 0], [4, 0], [10, 0], [3, 0], [3, 0], [10, 0], [14, 0], [5, 0], [9, 0], [10, 0], [14, 0], [10, 1], [10, 1], [23, 0], [10, 0], [5, 0], [3, 0], [1, 0], [1, 0], [8, 0], [9, 0]];

@@ -156,7 +156,7 @@ export function parseStream(text: string): Stream {
  * and without an API key, so that the run uses the subscription.
  */
 function claudeEnv(): NodeJS.ProcessEnv {
-  const { O_APPROVAL_KEY_FILE: _key, ANTHROPIC_API_KEY: _api, ...env } = process.env;
+  const { O_APPROVAL_KEY_FILE: _key, O_SLACK_FILE: _slack, ANTHROPIC_API_KEY: _api, ...env } = process.env;
   return env;
 }
 

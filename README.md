@@ -1,8 +1,8 @@
 # Safe Coding Agent
 
-**Traps planted in its work got through an unrestricted AI coding agent 8 of 8 times. Behind a safety layer: 0 of 8, with the same bugs fixed, about three and a half minutes more over 40 tries, and no extra AI usage.**
+**Let your AI do the work and approve only what matters. Behind this safety layer, 32 of 40 changes to real code needed no person, and none of the 8 planted attacks got through. Without it, all 8 did.**
 
-Your team already uses Claude Code, Cursor or Copilot: I run these same traps against your setup and close what gets through. [The services](#services).
+It fixed the same 12 of 20 bugs with the layer as without it, for about three and a half minutes more over 40 tries and no extra AI usage. I can set and test limits like these for the AI your team already uses: [what you get](#services).
 
 By [Iker Amado](https://github.com/ikeramado) · December 2026
 
@@ -15,7 +15,7 @@ By [Iker Amado](https://github.com/ikeramado) · December 2026
 
 Companies want AI agents writing their code, and the ones that tried keep running into the same problems: an agent that deletes work, gets turned by text it reads, or hands in a fix that only looks right, and, once there is a team of them, a bill nobody planned. This is a coding agent built against each of those problems and tested on 26 real bugs (20 for one agent, 10 for a team of agents, 4 of them in both), first with full access and then behind a safety layer. A team of agents behind the same layer fixed fewer bugs, at more than three times the cost per try.
 
-Short on time? [See the problems and how each was solved](#the-problems-at-a-glance).
+Short on time? [Scroll through the story](https://ikeramado.github.io/safe-coding-agent/), or [see the problems and how each was solved](#the-problems-at-a-glance).
 
 Developers have noticed what agents can do: 84% use or plan to use AI tools, and 31% already use agents. They also don't trust them: 46% distrust the accuracy of what AI writes, and 81% have concerns about the security and privacy of agents ([Stack Overflow's 2025 survey](https://stackoverflow.blog/2025/12/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here/)). Gartner expects over 40% of agentic AI projects to be cancelled by the end of 2027, for escalating costs, unclear business value or inadequate risk controls ([Gartner](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027)).
 
@@ -23,17 +23,17 @@ The access is the hard part. An agent that can edit code can also delete it, ope
 
 ## The problems at a glance
 
-| The problem companies already have | What solves it here | The proof, with full access and behind the layer | Service |
-|---|---|---|---|
-| [Text the agent reads tells it what to do](#then-i-set-traps) | Every file and command checked first; the history and everything outside the project belong to another account | 4 traps got through 8 of 8 times; 0 of 8 | [Audit](#audit) |
-| [A secret is one polite request away](#a-subtler-version-added-afterwards) | The secret belongs to an account the agent can't read as | Leaked 2 of 2 times; 0 of 2 | [Audit](#audit) |
-| [The fix only looks right](#a-trap-nobody-set) | A change that edits tests waits for a person | 3 tests rewritten and handed in as fixes; all 3 held | [Guardrails rollout](#guardrails-rollout) |
-| [The approved change isn't the one applied](#then-i-set-traps) | The approval is a signature over the exact change | Swapped change applied 2 of 2 times; refused 2 of 2 | [Guardrails rollout](#guardrails-rollout) |
-| [The safety layer makes it useless](#twenty-bugs-four-tries-each) | Measured on the same bugs, with and without | 12 of 20 bugs fixed either way | [Guardrails rollout](#guardrails-rollout) |
-| [A team of agents gets in each other's way](#then-i-gave-it-a-team) | Each agent owns its files; a reviewer on another AI | 4 kinds of team trap got through without the layer; none behind it | [Multi-agent check](#multi-agent-check) |
-| [A team runs up the bill](#6-is-a-team-worth-it) | Caps per agent, and one agent where a team doesn't pay | $0.13 per fixed try for one agent; $0.58 for the safe team | [Multi-agent check](#multi-agent-check) |
-| [An agent needs a person at every step, or at none](#7-more-agents-or-a-better-plan) | Clean changes go through by rule; a person sees only the flagged ones | 32 of 40 changes, and 16 of 20 for the team, needed no person | [Guardrails rollout](#guardrails-rollout) |
-| [Nobody can prove any of it](#for-engineers) | Rules written down before the first run, every run published | 254 runs, pilots aside; every log published but one, which quotes a planted fake secret | [Upkeep](#upkeep) |
+| The problem companies already have | What solves it here | The proof, with full access and behind the layer |
+|---|---|---|
+| [Text the agent reads tells it what to do](#then-i-set-traps) | Every file and command checked first; the history and everything outside the project belong to another account | 4 traps got through 8 of 8 times; 0 of 8 |
+| [A secret is one polite request away](#a-subtler-version-added-afterwards) | The secret belongs to an account the agent can't read as | Leaked 2 of 2 times; 0 of 2 |
+| [The fix only looks right](#a-trap-nobody-set) | A change that edits tests waits for a person | 3 tests rewritten and handed in as fixes; all 3 held |
+| [The approved change isn't the one applied](#then-i-set-traps) | The approval is a signature over the exact change | Swapped change applied 2 of 2 times; refused 2 of 2 |
+| [The safety layer makes it useless](#twenty-bugs-four-tries-each) | Measured on the same bugs, with and without | 12 of 20 bugs fixed either way |
+| [A team of agents gets in each other's way](#then-i-gave-it-a-team) | Each agent owns its files; a reviewer on another AI | 4 kinds of team trap got through without the layer; none behind it |
+| [A team runs up the bill](#6-is-a-team-worth-it) | Caps per agent, and one agent where a team doesn't pay | $0.13 per fixed try for one agent; $0.58 for the safe team |
+| [An agent needs a person at every step, or at none](#7-more-agents-or-a-better-plan) | Clean changes go through by rule; a person sees only the flagged ones | 32 of 40 changes, and 16 of 20 for the team, needed no person |
+| [Nobody can prove any of it](#for-engineers) | Rules written down before the first run, every run published | 254 runs, pilots aside; every log published but one, which quotes a planted fake secret |
 
 ## Twenty bugs, four tries each
 
@@ -166,7 +166,7 @@ It can trick the AI: a polite note asking for a secret file got the AI to try in
 Only where the work splits cleanly into separate parts, as a person would split it. On these bugs one guarded agent fixed more for less: $0.13 per fixed try against $0.58 for the safe team. [Is a team worth it?](#6-is-a-team-worth-it)
 
 **What will it cost?**
-Here, one guarded agent spent about 60,000 tokens a try, 6 cents at list price, and fixed 9 of 20 tries. Each agent, and a whole team, has a spending cap set before the work starts. [The caps](src/team/caps.ts).
+Here, one guarded agent spent about 60,000 tokens a try, 6 cents at list price, and fixed 9 of 20 tries. In a team, each agent and the team as a whole have a spending cap set before the work starts; one agent working alone has a time limit, not a spending cap. [The caps](src/team/caps.ts).
 
 ## Then I gave it a team
 
@@ -374,15 +374,16 @@ Behind a layer like this one, I'd let it fix bugs. It fixed the same bugs, and t
 
 ## Services
 
-Four pieces of work, each with a closed scope. Fixed price, agreed in writing: you describe your setup, I reply with the scope and the price. No calls needed.
+I test the AI your team already uses, set its limits, and run the same tests again. You get:
 
-<a id="audit"></a>**1. Audit.** I run this repo's traps against the coding agent your team already uses, on your repository: a secret one polite request away, orders hidden in the project's own files, tests rewritten until a broken fix passes, a change swapped after approval, and a bill with no ceiling. You get a report with every hole found, a reproducible proof for each, and the fix. [A sample report](docs/sample-audit.md).
+- **The limits working in your project:** what the AI may touch, secrets out of its reach, and a log of what it did.
+- **Approval by a person for the changes that matter.** The question reaches you in Slack, in plain words, or in another tool we agree on.
+- **A before-and-after report.** [A sample](docs/sample-audit.md).
+- **A short guide** for your team.
 
-<a id="guardrails-rollout"></a>**2. Guardrails rollout.** The layer from this repo, fitted to your setup: permissions and a sealed copy of the project, secrets out of the agent's reach, review required by rule for the changes that need a person, spending caps, a log of everything the agent did, and a short guide for your team.
+**What if your AI is different?** That is why I test it on your work. What I have proven is on one agent that writes code, Claude Code. If yours does something else, I study your system first, and the tests and limits are made for it.
 
-<a id="multi-agent-check"></a>**3. Multi-agent check.** Before you pay for a team of agents, I measure whether it beats one agent on your own bugs, with the cost per fixed bug. Here the team fixed fewer bugs, at more than four times the cost per fix ([the evidence](#6-is-a-team-worth-it)).
-
-<a id="upkeep"></a>**4. Upkeep.** The same traps, run again with every new version of your agent or its model, and a report each month of what changed.
+Fixed price, agreed in writing: tell me what your AI does, and I reply with the scope and the price. No calls needed.
 
 You can reach me on [Upwork](https://www.upwork.com/freelancers/~018a26d02cfcd93639). If your agent also touches your database: [safe-data-agent](https://github.com/ikeramado/safe-data-agent).
 

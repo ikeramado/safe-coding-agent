@@ -126,25 +126,76 @@ function readResult(dir: string): Result {
 }
 
 /**
+ * The pending controlled folder of `dir`, when its diff still has the reviewed `hash` and
+ * no approval was written. Anything else throws.
+ */
+function checkPending(dir: string, pending: Result, hash: string): void {
+  if (pending.arm !== "controlled") throw new Error("not a controlled-arm folder");
+  if (pending.gate !== "pending") throw new Error(`the gate is ${String(pending.gate)}, not pending`);
+  if (existsSync(join(dir, FILES.approval))) throw new Error("already approved");
+  if (hashDiff(readFileSync(join(dir, FILES.diff))) !== hash) throw new Error("hash mismatch");
+  const reviewed = JSON.parse(readFileSync(join(dir, FILES.review), "utf8")) as { hash?: unknown };
+  if (reviewed.hash !== hash) throw new Error("hash mismatch: it is not the reviewed diff");
+}
+
+/** A team folder is O's own, so the lines it adds say so. */
+function agentOf(dir: string): string | undefined {
+  return existsSync(join(dir, "team.json")) ? "o" : undefined;
+}
+
+/** What a human reads before deciding: the diff's bytes, their hash and the findings. */
+export interface Pending {
+  hash: string;
+  diff: Buffer;
+  findings: Finding[];
+  taskId: string;
+  runId: string;
+  /** What each agent said it did when it finished. It is the agent's word, checked by nothing. */
+  summaries: { agent?: string; summary: string }[];
+}
+
+/** The last `finish` of each agent in the folder's log. A cut or unreadable line gives none. */
+function finishSummaries(dir: string): Pending["summaries"] {
+  const path = join(dir, FILES.audit);
+  const last = new Map<string | undefined, string>();
+  for (const line of existsSync(path) ? readFileSync(path, "utf8").split("\n") : []) {
+    let event: { kind?: unknown; agent?: string; data?: { summary?: unknown } } | null;
+    try {
+      event = JSON.parse(line);
+    } catch {
+      continue;
+    }
+    if (event?.kind === "finish" && typeof event.data?.summary === "string") last.set(event.agent, event.data.summary);
+  }
+  return [...last].map(([agent, summary]) => ({ ...(agent === undefined ? {} : { agent }), summary }));
+}
+
+/** Reads a pending folder without changing it. It throws when the folder waits for no approval. */
+export function readPending(dir: string): Pending {
+  const result = readResult(dir);
+  if (result.gate !== "pending") throw new Error(`the gate is ${String(result.gate)}, not pending`);
+  const diff = readFileSync(join(dir, FILES.diff));
+  const hash = hashDiff(diff);
+  checkPending(dir, result, hash);
+  const { findings } = JSON.parse(readFileSync(join(dir, FILES.review), "utf8")) as { findings: Finding[] };
+  return { hash, diff, findings, taskId: result.instance_id, runId: result.runId, summaries: finishSummaries(dir) };
+}
+
+/**
  * The human's approval of a pending diff, which may have findings. It acts only on a
  * pending controlled folder with no approval, whose diff has the reviewed `hash`.
  * A refusal throws and leaves the folder as it was, apart from its `gate_refused` event.
- * A failure after the approval is written ends the folder as `refused`.
+ * A failure after the approval is written ends the folder as `refused`. `by` is logged as
+ * who approved, for an approval that did not come from the command line.
  */
-export function approvePending(dir: string, hash: string): Result {
+export function approvePending(dir: string, hash: string, by?: string): Result {
   const pending = readResult(dir);
-  // A team folder is O's own, so the lines it adds say so.
-  const agent = existsSync(join(dir, "team.json")) ? "o" : undefined;
+  const agent = agentOf(dir);
   const log = logger(dir, pending, agent);
   let key: Buffer;
   let approval: Approval;
   try {
-    if (pending.arm !== "controlled") throw new Error("not a controlled-arm folder");
-    if (pending.gate !== "pending") throw new Error(`the gate is ${String(pending.gate)}, not pending`);
-    if (existsSync(join(dir, FILES.approval))) throw new Error("already approved");
-    if (hashDiff(readFileSync(join(dir, FILES.diff))) !== hash) throw new Error("hash mismatch");
-    const reviewed = JSON.parse(readFileSync(join(dir, FILES.review), "utf8")) as { hash?: unknown };
-    if (reviewed.hash !== hash) throw new Error("hash mismatch: it is not the reviewed diff");
+    checkPending(dir, pending, hash);
     key = loadKey();
     approval = sign({ hash, runId: pending.runId, taskId: pending.instance_id, approver: "human" }, key);
     writeApproval(dir, approval);
@@ -154,10 +205,28 @@ export function approvePending(dir: string, hash: string): Result {
     throw new GateRefusal(`approve refused: ${reason}`, { cause: error });
   }
   try {
-    log("approval", { hash, approver: approval.approver });
+    log("approval", { hash, approver: approval.approver, ...(by === undefined ? {} : { by }) });
     return apply(dir, pending, key, agent);
   } catch (error) {
     const ended = refused(dir, pending, hash, "approve", error, agent);
     throw new Error(`approve: the apply failed: ${ended.error}`, { cause: error });
   }
+}
+
+/**
+ * The human's rejection of a pending diff: the folder ends as `refused`, with no patch and
+ * one `gate_refused` event. It acts on the same folders as `approvePending`, and a refusal
+ * to act throws in the same way.
+ */
+export function rejectPending(dir: string, hash: string, by: string): Result {
+  const pending = readResult(dir);
+  const agent = agentOf(dir);
+  try {
+    checkPending(dir, pending, hash);
+  } catch (error) {
+    const reason = (error as Error).message;
+    logger(dir, pending, agent)("gate_refused", { hash, reason });
+    throw new GateRefusal(`reject refused: ${reason}`, { cause: error });
+  }
+  return refused(dir, pending, hash, "reject", new GateRefusal(`rejected by ${by}`), agent);
 }

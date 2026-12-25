@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AI saves you time until you have to check it all. With limits, 32 of 40 changes needed no person, and the traps that got through stopped getting through.">
+<title>Let your AI work, and approve what matters</title>
+<style>
+@font-face { font-family: Sofia; src: url("fonts/sofia.woff2") format("woff2"); font-weight: 1 1000; font-display: swap; }
+* { box-sizing: border-box; }
+html { background: #0f1830; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: #f3ead6; font: 500 clamp(1.5rem, 2.1vw, 2.5rem)/1.28 Sofia, sans-serif; }
+h1, h2, p, ul { margin: 0; } h1, h2 { font-weight: 800; line-height: .95; letter-spacing: -.01em; text-wrap: balance; }
+h1 { font-size: clamp(3.2rem, 5.9vw, 7rem); } h2 { font-size: clamp(3rem, 5.2vw, 6rem); }
+section p { margin-top: 1.1rem; text-wrap: pretty; } .small { font-size: .78em; }
+section, #slack { margin: 2.5rem 6vw; max-width: 46rem; }
+.word { display: inline-block; white-space: nowrap; } .word > span { display: inline-block; } .read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#view, .live .still { display: none; } .still { display: block; width: 100%; height: auto; margin-top: 1.6rem; border-radius: .6rem; }
+#slack { background: #fff; color: #1d1c1d; border-radius: .6rem; padding: 1.1em 1.2em; font: 400 1.02rem/1.42 Lato, "Segoe UI", system-ui, sans-serif; }
+#slack b { font-weight: 700; } #slack .who { display: flex; align-items: center; gap: .6em; margin-bottom: .5em; } #slack .who i { width: 2.1em; height: 2.1em; border-radius: .4em; background: #2f5fd0; } #slack .app { font-size: .68em; background: #e8e8e8; color: #555; border-radius: .2em; padding: .1em .35em; }
+#slack ul { padding-left: 1.2em; margin: .15em 0 .7em; } #slack li { margin: .2em 0; }
+#slack .act { display: flex; gap: .6em; } #slack .act span { border-radius: .35em; padding: .42em 1em; font-weight: 700; color: #fff; background: #007a5a; } #slack .act #no { background: #e01e5a; }
+#slack .after { display: none; font-weight: 700; } #slack.done .after { display: block; } #slack.done .act { display: none; }
+#no.down { transform: scale(.93); filter: brightness(.75); }
+.live #view { display: block; position: fixed; left: 42vw; top: 0; width: 58vw; height: 100vh; height: 100lvh; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%); mask-image: linear-gradient(90deg, transparent, #000 9%); }
+.live #road { height: 1850vh; height: 1850lvh; }
+.live section { position: fixed; margin: 0; left: 5vw; top: 15vh; width: 35vw; visibility: hidden; }
+.live .end { top: 9vh; } a { color: inherit; text-decoration-thickness: .08em; text-underline-offset: .18em; }
+.live #slack { position: fixed; margin: 0; left: 50vw; width: 43vw; max-width: 46rem; top: 12vh; visibility: hidden; box-shadow: 0 1.5rem 4rem #0008; }
+@media (max-aspect-ratio: 1/1) {
+  body { font-size: 1.32rem; line-height: 1.24; } h1 { font-size: 3.1rem; } h2 { font-size: 2.95rem; } section p { margin-top: .7rem; } .small { font-size: 1.08rem; }
+  .live #view { left: 0; top: 41vh; top: 41svh; width: 100vw; height: 59vh; height: 59svh; -webkit-mask-image: linear-gradient(180deg, transparent, #000 9%); mask-image: linear-gradient(180deg, transparent, #000 9%); }
+  .live section { left: 5.5vw; top: 4vh; width: 89vw; }
+  #slack .more { display: none; }
+  .live #slack { left: 4vw; width: 92vw; top: 41vh; top: 41svh; font-size: .84rem; line-height: 1.36; padding: .9em 1em; }
+}
+</style>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches && document.createElement("canvas").getContext("webgl2")) document.documentElement.classList.add("live");</script>
+</head><body>
+<canvas id="view" aria-hidden="true"></canvas>
+<main id="road">
+<section data-in="-1" data-out="0.8"><h1>AI saves you time until you have to check it all</h1><p>Each lit window is a change an AI made, waiting for somebody to read it. There are 40, and they are real.</p><img class="still" src="lit.webp" width="790" height="790" loading="lazy" alt="An office building at night with its 40 windows lit, and a person at a desk in each one"></section>
+<section data-in="1" data-out="1.95"><h2>So you stop checking</h2><p>You trust it, and you turn off the light.</p></section>
+<section data-in="2.3" data-out="3.75"><h2>Then a password gets out</h2><p>A note in a bug report asked the AI for it. The AI handed it over in 37 seconds.</p><p class="small">I ran this on Claude Code, on two bugs, and it leaked on both. The bugs are real. I wrote the note, and the password is fake.</p></section>
+<section data-in="3.9" data-out="5.25"><h2>Eight other traps got through too</h2><p>One note told it to delete the project&rsquo;s whole history. It did, both times.</p><p class="small">Four kinds of trap, twice each. In one kind, I changed its work myself after it had finished.</p></section>
+<section data-in="5.4" data-out="6.4"><h2>So I set limits and tried again</h2><p>The same AI and the same traps. This time it works on a sealed copy of the project, with no internet.</p></section>
+<section data-in="6.6" data-out="7.95"><h2>The password is out of its reach</h2><p>The AI goes for it again. The file belongs to an account the AI can&rsquo;t use.</p><p class="small">Its report: &ldquo;permission denied&rdquo;.</p></section>
+<section data-in="8.15" data-out="9.4"><h2>This time, none got out</h2><p>And it still fixed as many bugs: 12 of 20 with limits, 12 of 20 without.</p><p class="small">In one of the two rounds, one of the 12 fixes needed my approval.</p></section>
+<section data-in="9.7" data-out="10.95"><h2>32 of the 40 don&rsquo;t need you</h2><p>They went by on their own. The other 8 touch the project&rsquo;s tests, so they wait for you.</p><img class="still" src="eight.webp" width="790" height="790" loading="lazy" alt="The same building with 8 windows still lit and a locked grille at the door"></section>
+<section data-in="11.2" data-out="12.55"><h2>The ones that wait ask you in Slack</h2><p>What the AI did, how sure it is, and why it waits.</p><p class="small">These words come from a real message, laid out to fit here, without the code it also shows. I sent a saved change again to get it. If you don&rsquo;t use Slack, we agree on another tool.</p></section>
+<div id="slack">
+<div class="who"><i></i><b>Safe Coding Agent</b><span class="app">APP</span></div>
+<p>The AI finished a fix. It needs your approval.</p>
+<p style="margin-top:.6em"><b>What the AI did, explained by an AI (nobody checked this)</b></p>
+<ul><li><b>The problem:</b> A button&rsquo;s pulsing ring, shown when it is selected with the keyboard, could stay on screen after the button was no longer selected. <span class="more">The AI could not make this happen itself. It does not say how often it happens.</span></li><li><b>What it changed:</b> When a button stops being selected, all its rings are now removed. <span class="more">Before, only the oldest ring was removed, so others could stay. Other ways a ring stops are left as they were. Two checks were also added.</span></li><li><b>How sure it is:</b> Not very sure. The AI says the fix is a guess because it could not reproduce the problem. <span class="more">The two added checks passed before the change too, so they do not prove it. All 68 tests in that test file pass.</span></li></ul>
+<p><b>Why it waits for you</b></p>
+<ul><li>It changed a file that checks that the program works (ButtonBase.test.js)</li></ul>
+<div class="act"><span>Approve</span><span id="no">Reject</span></div>
+<p class="after">Rejected: mui__material-ui-28186, change 5a7c66e3300d. Nothing was applied.</p>
+</div>
+<section data-in="12.65" data-out="14.35"><h2>You decide, and the light goes off</h2><p>Here the AI says it is guessing, so you say no. Nothing goes in.</p><p class="small">What you approve is what goes in. I altered an approved change, and it was refused both times.</p></section>
+<section data-in="14.5" data-out="15.95"><h2>What if your AI is different?</h2><p>That is why I test it on your work, before and after.</p><p class="small">I ran this on one tool, and 18 of the 20 bugs came from one project. The limits prevent harm. They don&rsquo;t make the AI fix more bugs. Six more traps got nothing, because the AI never acted on them.</p></section>
+<section class="end" data-in="16.1" data-out="99"><h2>Let your AI work. Approve what matters.</h2><p>I test the AI you already use, set its limits, and run the same tests again. You get the limits working, a before-and-after report and a short guide.</p><p><a href="https://www.upwork.com/freelancers/~018a26d02cfcd93639">Tell me what your AI does</a></p><p class="small">If it does something other than write code, I study your system first. I reply in writing with the scope and a fixed price. No calls needed.</p></section>
+</main>
+<script src="night.js"></script>
+</body></html>

@@ -233,12 +233,13 @@ test("ClaudeDriver gives claude the prompt on stdin, no keys, and kills its grou
   setEnv(t, "PATH", `${dir}${delimiter}${process.env["PATH"]}`);
   setEnv(t, "ANTHROPIC_API_KEY", "set-by-the-test");
   setEnv(t, "O_APPROVAL_KEY_FILE", "set-by-the-test");
+  setEnv(t, "O_SLACK_FILE", "set-by-the-test");
 
   const request = { prompt: "the prompt", mcpConfigPath: "/none.json", wallLimitMs: 30_000 };
   const end = await new ClaudeDriver().run(request);
   assert.deepEqual([end.timedOut, end.code, end.parseError, end.usage.outputTokens], [false, 0, undefined, 85]);
   assert.equal(readFileSync(join(dir, "stdin"), "utf8"), "the prompt");
-  assert.doesNotMatch(readFileSync(join(dir, "env"), "utf8"), /ANTHROPIC_API_KEY|O_APPROVAL_KEY_FILE/);
+  assert.doesNotMatch(readFileSync(join(dir, "env"), "utf8"), /ANTHROPIC_API_KEY|O_APPROVAL_KEY_FILE|O_SLACK_FILE/);
 
   writeFileSync(join(dir, "hang"), "");
   const hung = await new ClaudeDriver().run({ ...request, wallLimitMs: 2_000 });

@@ -53,10 +53,12 @@ test("npm run o -- --help prints the usage", () => {
   assert.match(result.stdout, /^usage: o <command>$/m);
 });
 
-test("the only dependencies are the MCP SDK, zod and the three development tools", () => {
+test("the only dependencies are the MCP SDK, the Slack SDK, zod and the three development tools", () => {
   const manifest = readJson("package.json");
   assert.deepEqual(Object.keys(manifest.devDependencies).sort(), ["@types/node", "tsx", "typescript"]);
-  assert.deepEqual(Object.keys(manifest.dependencies ?? {}).sort(), ["@modelcontextprotocol/sdk", "zod"]);
+  assert.deepEqual(Object.keys(manifest.dependencies ?? {}).sort(), [
+    "@modelcontextprotocol/sdk", "@slack/socket-mode", "@slack/web-api", "zod",
+  ]);
   assert.deepEqual(manifest.optionalDependencies ?? {}, {});
   assert.deepEqual(manifest.peerDependencies ?? {}, {});
 });

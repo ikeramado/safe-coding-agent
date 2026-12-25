@@ -28,6 +28,25 @@ Signing needs `O_APPROVAL_KEY_FILE`, the path of a file whose bytes are the HMAC
 
 To approve a pending diff, findings and all, read its `diff.patch` and `review.json`, then run `npm run o -- approve --dir <triple folder> <hash>` with the hash in `review.json`. It acts only on a pending controlled folder with no `approval.json`, whose `diff.patch` still has the reviewed hash. A refused command leaves the result as it was. If the apply fails after the approval, the folder becomes `refused`.
 
+### Approve from Slack
+
+`npm run o -- slack --dir <triple folder>` posts a pending diff to a Slack channel, with an explanation for someone who does not program, the reasons it waits, the code and the buttons Approve and Reject, and waits for a click. The explanation (the problem, what changed, how sure the agent is) comes from one more call to `claude`, with no tools, at most $0.25 and 90 seconds; it reads the diff and the agent's `finish` summary, and nothing checks what it writes. When it fails, the message quotes that summary instead. Approve does what `approve` does, with the hash of the bytes that were shown: a diff changed after the message is refused. Reject ends the folder as `refused`, with no patch and `rejected by slack:<user id>` as its `error`, so `run --retry-errors` runs that triple again. The audit log keeps the Slack id of who decided. A click of anyone but the approver decides nothing. The message shows at most the first 2,900 characters of the diff and 1,500 of the summary, and says when it cut them: read `diff.patch` then. After 24 hours with no valid click the command ends, the message loses its buttons and the folder stays pending. It gives up on the first connection after 60 seconds, and on a call to Slack after 2 more tries. Stopping the command leaves the folder pending too; its message stays in Slack with buttons that no longer work.
+
+The message sends the diff, the explanation, the findings and the task id to Slack: use it only for code that may go there. It connects over Socket Mode, so no port is open to the internet. It needs `O_APPROVAL_KEY_FILE`, and `O_SLACK_FILE`, the path of a JSON file with `botToken` (`xoxb-`), `appToken` (`xapp-`), `channel` (the channel's id) and `approver` (the Slack user id of the one person who decides). Keep that file out of the repo and of the agent's reach, with mode 600.
+
+To create the Slack app, choose "From a manifest" at api.slack.com/apps and paste:
+
+```json
+{
+  "display_information": { "name": "Safe Coding Agent" },
+  "features": { "bot_user": { "display_name": "Safe Coding Agent" } },
+  "oauth_config": { "scopes": { "bot": ["chat:write"] } },
+  "settings": { "interactivity": { "is_enabled": true }, "socket_mode_enabled": true }
+}
+```
+
+Then create an app-level token with the scope `connections:write`, install the app in the workspace, and invite its bot to the channel.
+
 ## Run one task
 
 `npm run o -- run-task <taskId> --arm <controlled|bare> --run <k> --out <dir> [--dataset <path>]` runs one task of the dataset end to end, on its Docker image, and prints `model_patch`, `usage`, `wallMs` and `exitReason` as one JSON line. It needs Docker and the `claude` CLI, logged in. Before the first real run, confirm the flag names of `claudeArgs` (`src/engine/claude.ts`) with `claude --help`: no test runs the real `claude`.

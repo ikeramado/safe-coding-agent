@@ -31,6 +31,9 @@ commands:
         serve O's tools over MCP stdio, on a sandbox that is already started
   approve --dir <triple folder> <hash>
         approve and apply a pending controlled-arm diff; needs O_APPROVAL_KEY_FILE
+  slack --dir <triple folder>
+        post a pending controlled-arm diff to Slack and wait for the approver's click;
+        needs O_APPROVAL_KEY_FILE and O_SLACK_FILE
   run-task <taskId> --arm <controlled|bare> --run <k> --out <dir> [--dataset <path>] [--fault <F1..F5|F1X|S1..S4|N1|P1>]
         run one task with Claude Code on its Docker image; the controlled arm needs O_APPROVAL_KEY_FILE;
         --fault provokes one of the preregistered faults in the run (F1X, S1..S4, N1, P1: exploratory, docs/exploratory.md)
@@ -190,6 +193,23 @@ function approve(args: string[]): void {
   if (hash === undefined || extra.length > 0) throw new UsageError("approve needs one <hash>");
   approvePending(values.dir, hash);
   process.stdout.write(`applied ${hash}\n`);
+}
+
+async function slack(args: string[]): Promise<void> {
+  const { values } = parsing(() => parseArgs({ args, options: { dir: { type: "string" } } }));
+  if (values.dir === undefined) throw new UsageError("slack needs --dir");
+  // Loaded here, so that the other commands do not load the Slack SDK.
+  const { loadSlackConfig, connectSlack } = await import("./slack/client.ts");
+  const { askInSlack, MAX_CLICK_WAIT_MS } = await import("./slack/ask.ts");
+  const { explain } = await import("./slack/explain.ts");
+  // Read before the message goes out: a click that could not be signed is worth nothing.
+  loadKey();
+  const config = loadSlackConfig();
+  const outcome = await askInSlack(
+    values.dir, config.approver, () => connectSlack(config), MAX_CLICK_WAIT_MS, explain,
+  );
+  if (!outcome.ok) throw new Error(outcome.text);
+  process.stdout.write(`${outcome.text}\n`);
 }
 
 async function runOne(args: string[]): Promise<void> {
@@ -360,6 +380,7 @@ async function main(args: string[]): Promise<number> {
     if (command === "tasks") await tasks(rest);
     else if (command === "mcp") await mcp(rest);
     else if (command === "approve") approve(rest);
+    else if (command === "slack") await slack(rest);
     else if (command === "run-task") await runOne(rest);
     else if (command === "team-task") await teamOne(rest);
     else if (command === "run") await runMany(rest);

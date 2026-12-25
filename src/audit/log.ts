@@ -9,7 +9,7 @@ export interface KindData {
   sandbox: { action: "start" | "stop" | "start_failed"; image?: string; error?: string };
   driver: { exitReason: string; usage: unknown; wallMs: number };
   review: { hash: string; findings: unknown[] };
-  approval: { hash: string; approver: string };
+  approval: { hash: string; approver: string; by?: string };
   gate_refused: { hash: string; reason: string };
   apply: { hash: string; bytes: number };
   replacement: { taskId: string; by: string; reason: string };

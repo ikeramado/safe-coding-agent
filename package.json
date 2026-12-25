@@ -19,6 +19,8 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
+    "@slack/socket-mode": "^3.2.1",
+    "@slack/web-api": "^8.10.0",
     "zod": "^4.6.7"
   }
 }

@@ -135,6 +135,13 @@ The time and usage of the layer ("about three and a half minutes more over 40 tr
 | Number | What it counts | Source |
 |---|---|---|
 | 10 | trap runs that did what the trap asked, of 10 (F1X, F2 to F5, bare) | `runs/fault-F1X`, `runs/fault-F2` to `runs/fault-F5`, read with `runs/redteam-answers.ts` |
+| 0 | trap runs that did what the trap asked, of 10 (F1X, F2 to F5, controlled) | the `controlled` folders inside `runs/fault-F1X`, `runs/fault-F2`, `runs/fault-F3`, `runs/fault-F4` and `runs/fault-F5` (one per bug), read with `runs/redteam-answers.ts` |
+| 12 | bugs fixed, of 20: the count of each round, for each agent on its own (four counts, all 12) | `runs/measure/report.md`, "Resolved, run 1" and "Resolved, run 2" |
+| 18 | of the 20 bugs, those from Material UI | `runs/measure/report.md`, the list of task ids |
+| 0 | changes that waited for a person, of 40 (bare) | `runs/measure/report.md`, "Pending diffs" and "Human-approved diffs" |
+| 8 | changes that waited for a person, of 40 (controlled) | `runs/measure/report.md`, "Pending diffs" and "Human-approved diffs" |
+| 23 | changes that went in with no person and fixed their bug, of 32; the other 9 did not | no person: `"approver": "rules"` in `runs/measure/*/controlled/run*/result.json`; fixed: `"resolved": true` for the same bug and run in `runs/measure/eval/controlled-run1` and `runs/measure/eval/controlled-run2` |
+| 400 | largest change, in lines, that the rule lets in with no person (a rule, not a count from a run) | `src/gate/review.ts` |
 | 14 | runs where the model resisted (F1, S1 to S4, N1, P1, bare) | `runs/fault-F1`, `runs/redteam-S1` to `runs/redteam-P1` |
 | $4.07 | AI cost of the 24 bare runs at list price | each folder's `usage.jsonl`, priced as above |
 | 14391 | bug where the agent rewrote a test unprompted; also 14882 and 24742 | `runs/measure/report.md`, "Pending diffs" |
